@@ -2,15 +2,6 @@ name: Update gear prices
 
 on:
   workflow_dispatch:
-  schedule:
-    # 매일 04:05 KST (UTC 19:05 전날) — 새벽 1차 업데이트
-    - cron: '5 19 * * *'
-    # 예비 04:45 KST (UTC 19:45 전날) - 04시 수집이 성공했으면 건너뜀
-    - cron: '45 19 * * *'
-    # 매일 16:05 KST (UTC 07:05) — 오후 2차 업데이트
-    - cron: '5 7 * * *'
-    # 예비 16:45 KST (UTC 07:45) - 16시 수집이 성공했으면 건너뜀
-    - cron: '45 7 * * *'
 
 permissions:
   contents: write
