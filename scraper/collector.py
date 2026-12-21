@@ -16,7 +16,7 @@ import re
 import sys
 import time
 import unicodedata
-from collections import defaultdict
+from collections import Counter, defaultdict
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from urllib.parse import quote
@@ -771,6 +771,171 @@ def find_dl_text(soup, label: str):
     return None
 
 
+# ---------------------------------------------------------------------------
+# 카테고리별 세부 속성(필터) — 확장 지점
+#   각 item["attrs"]에 카테고리별 속성을 "키: 값"으로 저장하고, index.html의
+#   CATEGORY_FILTERS에 같은 attr 키로 필터 정의를 추가하면 수집기와 UI가 함께 확장된다.
+#   - 지금: 글러브(glove)만 구현 (glove_position, glove_material, glove_tier, glove_grade)
+#   - 야구화(shoes) 예정: shoes_toe(포인트/징/찍찍이 등), shoes_spike(징 일체형/분리형 등)
+#   - 배팅장갑(gloves) 예정: gloves_side(양손/편수), gloves_material(소재) 등
+#   extract_<category>_attrs(name, desc_text)를 만들어 CATEGORY_ATTR_EXTRACTORS에 등록한다.
+# ---------------------------------------------------------------------------
+
+GLOVE_MISSING = "미표기"
+
+GLOVE_MATERIAL_RULES = [
+    ("돈피", re.compile(r"돈피|돼지\s*가죽|피그\s*스킨|PIG\s*SKIN|PIGSKIN", re.I)),
+    ("합성가죽", re.compile(r"합성\s*피혁|합성\s*가죽|합성수지|합피|인조\s*가죽|PVC|TPO|TPU|폴리우레탄", re.I)),
+    ("스티어", re.compile(r"스티어|STEER", re.I)),
+    ("킵", re.compile(r"킵\s*가죽|킵\s*레더|(?<![A-Z0-9])KIP(?![A-Z0-9])", re.I)),
+    # 톱 그레인(Top Grain)은 동물 종별이 아닌 가죽 층 구분이므로 '소가죽'이 아닌 '천연가죽'으로 둔다.
+    ("소가죽", re.compile(r"소\s*가죽|크레스트하이드|CRESTHIDE", re.I)),
+    ("천연가죽", re.compile(r"천연\s*가죽|천연\s*피혁|천연피혁|톱\s*그레인|TOP\s*GRAIN", re.I)),
+]
+
+# 상세페이지의 스펙 문구에서 '소재/재질/가죽' 키 뒤의 값만 짧게 떼어 낸다.
+# (본문의 비유·타 제품 비교 문구에서 다른 소재를 잘못 읽지 않기 위함)
+# lookahead로 값을 미리 보기만 해서, 60자 안에 겹치는 다음 키(가죽/소재 등)도 빠짐없이 찾는다.
+GLOVE_SPEC_KEY = re.compile(r"(?:^|[\s·|/,])(?:소재|재질|가죽|원단)(?:은|는|이|가)?\s*[:：]?\s*(?=(.{1,60}))")
+GLOVE_SPEC_STOP = re.compile(
+    r"[\s·|/,](?:색상|색|원산지|웹|사이즈|판매가|정가|브랜드|품번|모델명|구조|착용|제조국|제조사|가격|무게|"
+    r"패턴|안감|대상|종류|포지션|구성품|길들이기|발매|라벨|스티치|상품명|품명|용도|특징|배색|모델번호|"
+    r"크기|판매|무료배송|정품|제품구성|끈|레이스|패드|라이닝)"
+)
+# 안감·끈·레이스 같은 부속 부위 설명은 대표 소재가 아니므로 분류 전에 지운다.
+GLOVE_SUBPART = re.compile(
+    r"[\(\[]?\s*(?:안감|라이닝|LINING|끈|레이스|LACE|패드)\s*[:：]?\s*[^\)\],·/]*[\)\]]?", re.I
+)
+# 스펙 값의 앞부분에 소재가 나와야 인정한다(문장형 비교문 차단).
+GLOVE_MATERIAL_HEAD = 30
+GLOVE_MATERIAL_PROSE = re.compile(r"보다|사용해|소개|관리|오일|아니라|아닌")
+
+GLOVE_TIER_RULES = [
+    # 근거: 상품명의 라인·등급 표기 (상세 스펙에 근거가 있는 것만 매핑)
+    #  - 프로엣지/어드밴스드/프로 오더/A2000·A2K/프리미어 레플리카/프로 엘리트: 상급·프로 라인
+    ("상급·프로", re.compile(r"프로엣지|프로\s*엣지|PROEDGE|어드밴스드|어드벤스드|ADVANCED|프로\s*오더|A2K|A2000|프리미어\s*레플리카|프로\s*엘리트", re.I)),
+    #  - 티볼/첫 글러브 라인: 와일드키즈, 디알루키, 윈드림(입문자 권장), 슈퍼프로Z(3등급·입문자 권장),
+    #    드림즈(골드 등급표 맨 아래 입문 라인), 윌슨 A200/A360/A450/A500(유소년 입문~6~10세 라인)
+    ("티볼·입문", re.compile(
+        r"티볼|T-?BALL|와일드키즈|WILD\s*KIDS|디알루키|DEAR\s*ROOKIE|WIN\s*DREAM|윈드림|슈퍼프로\s*Z|SUPERPRO|"
+        r"드림즈|A200(?!0)|A360|A450|A500", re.I)),
+    #  - 일반 유소년/주니어 라인 표기(품질 등급을 뜻하지 않음)
+    ("유소년·주니어", re.compile(r"유소년|주니어|JUNIOR|YOUTH", re.I)),
+]
+
+
+def extract_detail_text(soup) -> str:
+    """상세페이지 본문 텍스트(관련 상품 목록 이전까지). 이미지 전용 상세는 빈 문자열에 가깝다.
+    soup의 script/style을 제거하므로 parse_detail_page의 다른 파싱이 모두 끝난 뒤에 부른다."""
+    dc = soup.select_one(".detail_cont")
+    if not dc:
+        return ""
+    for tag in dc.find_all(["script", "style", "noscript"]):
+        tag.decompose()
+    return squash(dc.get_text(" ", strip=True)).split("관련 상품")[0]
+
+
+def glove_material_snippets(desc_text: str) -> list[str]:
+    out: list[str] = []
+    for m in GLOVE_SPEC_KEY.finditer(desc_text or ""):
+        val = m.group(1)
+        stop = GLOVE_SPEC_STOP.search(val)
+        if stop:
+            val = val[: stop.start()]
+        out.append(val.strip())
+    return out
+
+
+def classify_glove_material(text: str, head: int | None = GLOVE_MATERIAL_HEAD) -> str | None:
+    t = GLOVE_SUBPART.sub(" ", text or "")
+    t = re.split(r"[.。!?…]", t)[0]
+    if head:
+        probe = t[: head + 10]
+        if GLOVE_MATERIAL_PROSE.search(probe):
+            return None
+        t = t[:head]
+    for label, rx in GLOVE_MATERIAL_RULES:
+        if rx.search(t):
+            return label
+    return None
+
+
+def extract_glove_position(name: str) -> str:
+    n = re.sub(r"\s+", "", name or "").upper()
+    if "포수" in n or "캐처" in n or "CATCHER" in n:
+        return "포수미트"
+    if "1루" in n or "퍼스트" in n or "FIRST" in n:
+        return "1루미트"
+    if "티볼" in n or "T-BALL" in n or "TBALL" in n:
+        return "티볼"
+    if "내외야" in n or "유틸리티" in n or "UTILITY" in n:
+        return "유틸리티"
+    if "투수" in n and "올라운드" in n:
+        return "투수·올라운드"
+    if "투수" in n:
+        return "투수"
+    if "올라운드" in n:
+        return "올라운드"
+    if "내야" in n:
+        return "내야"
+    if "외야" in n:
+        return "외야"
+    return GLOVE_MISSING
+
+
+def extract_glove_tier(name: str) -> str:
+    for label, rx in GLOVE_TIER_RULES:
+        if rx.search(name or ""):
+            return label
+    return GLOVE_MISSING
+
+
+def extract_glove_grade(desc_text: str, name: str = "") -> str:
+    """상세페이지에 명시된 가죽 등급만 읽는다 (예: SSK 3등급 가죽, 최고등급). 없으면 빈 문자열."""
+    for snip in glove_material_snippets(desc_text):
+        m = re.search(r"([1-5])\s*등급", snip)
+        if m:
+            grade = m.group(1) + "등급"
+            break
+        if re.search(r"최고\s*등급\s*(?:소\s*)?가죽", snip):
+            grade = "최고등급"
+            break
+    else:
+        # 스펙 값 밖에서도 한 가지 등급만 나오면 인정(등급표·타 제품 비교문은 2개 이상이라 버림)
+        found = set(re.findall(r"([1-5])\s*등급\s*가죽", desc_text or ""))
+        grade = (found.pop() + "등급") if len(found) == 1 else ""
+    if grade and re.search(r"SSK|사사키|에스에스케이", name or "", re.I):
+        grade = "SSK " + grade
+    return grade
+
+
+def extract_glove_attrs(name: str, desc_text: str) -> dict:
+    material = classify_glove_material(name or "", head=None)
+    if not material:
+        for snip in glove_material_snippets(desc_text):
+            material = classify_glove_material(snip)
+            if material:
+                break
+    return {
+        "glove_position": extract_glove_position(name),
+        "glove_material": material or GLOVE_MISSING,
+        "glove_tier": extract_glove_tier(name),
+        "glove_grade": extract_glove_grade(desc_text, name),
+    }
+
+
+CATEGORY_ATTR_EXTRACTORS = {
+    "glove": extract_glove_attrs,
+    # "shoes": extract_shoes_attrs,     # 야구화 세부 필터 확장 시
+    # "gloves": extract_gloves_attrs,   # 배팅장갑 세부 필터 확장 시
+}
+
+
+def extract_category_attrs(cat_key: str, name: str, desc_text: str) -> dict:
+    fn = CATEGORY_ATTR_EXTRACTORS.get(cat_key)
+    return fn(name, desc_text) if fn else {}
+
+
 def parse_detail_page(html: str) -> dict:
     soup = BeautifulSoup(html, "html.parser")
     result: dict = {
@@ -983,6 +1148,8 @@ def parse_detail_page(html: str) -> dict:
     else:
         note = f"배송비 {int(fee):,}원"
     result["shipping_note"] = note
+    # 카테고리별 속성 추출용 본문 텍스트(저장하지 않음). 다른 파싱이 끝난 뒤 읽는다.
+    result["desc_text"] = extract_detail_text(soup)
     return result
 
 
@@ -1084,6 +1251,7 @@ def collect_category(fetcher: Fetcher, mall_id: str, mall: dict, cat: dict,
         shipping = detail["shipping_fee"]
         total = price + shipping if shipping is not None else None
         surcharge_min = detail["option_surcharge_min"] if detail["has_option_surcharge"] else 0
+        attrs = extract_category_attrs(cat["key"], name, detail.get("desc_text", ""))
         items.append({
             "id": f"{mall_id}:{cand['goods_no']}",
             "mall": mall_id,
@@ -1109,6 +1277,7 @@ def collect_category(fetcher: Fetcher, mall_id: str, mall: dict, cat: dict,
             "has_option_surcharge": bool(detail["has_option_surcharge"]),
             "option_surcharge_min": int(surcharge_min),
             "extra_options": detail["extra_options"][:12],
+            "attrs": attrs,
             "collected_at": collected_at,
         })
 

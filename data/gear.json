@@ -105,7 +105,13 @@
       "lowest_total": 52000,
       "is_lowest": false,
       "brand_norm": "롤링스",
-      "group_id": "glove:item:baseballmeta:1000002767"
+      "group_id": "glove:item:baseballmeta:1000002767",
+      "attrs": {
+        "glove_position": "투수·올라운드",
+        "glove_material": "미표기",
+        "glove_tier": "유소년·주니어",
+        "glove_grade": ""
+      }
     },
     {
       "id": "baseballmeta:1000002768",
@@ -156,7 +162,13 @@
       "lowest_total": 52000,
       "is_lowest": false,
       "brand_norm": "롤링스",
-      "group_id": "glove:item:baseballmeta:1000002768"
+      "group_id": "glove:item:baseballmeta:1000002768",
+      "attrs": {
+        "glove_position": "투수·올라운드",
+        "glove_material": "미표기",
+        "glove_tier": "유소년·주니어",
+        "glove_grade": ""
+      }
     },
     {
       "id": "baseballmeta:1000002769",
@@ -207,7 +219,13 @@
       "lowest_total": 52000,
       "is_lowest": false,
       "brand_norm": "롤링스",
-      "group_id": "glove:item:baseballmeta:1000002769"
+      "group_id": "glove:item:baseballmeta:1000002769",
+      "attrs": {
+        "glove_position": "투수·올라운드",
+        "glove_material": "미표기",
+        "glove_tier": "유소년·주니어",
+        "glove_grade": ""
+      }
     },
     {
       "id": "baseballmeta:1000002770",
@@ -258,7 +276,13 @@
       "lowest_total": 52000,
       "is_lowest": false,
       "brand_norm": "롤링스",
-      "group_id": "glove:item:baseballmeta:1000002770"
+      "group_id": "glove:item:baseballmeta:1000002770",
+      "attrs": {
+        "glove_position": "투수·올라운드",
+        "glove_material": "미표기",
+        "glove_tier": "유소년·주니어",
+        "glove_grade": ""
+      }
     },
     {
       "id": "baseballmeta:1000001224",
@@ -311,7 +335,13 @@
       "lowest_total": 59000,
       "is_lowest": false,
       "brand_norm": "데상트",
-      "group_id": "glove:SO421Z"
+      "group_id": "glove:SO421Z",
+      "attrs": {
+        "glove_position": "미표기",
+        "glove_material": "돈피",
+        "glove_tier": "유소년·주니어",
+        "glove_grade": ""
+      }
     },
     {
       "id": "baseballmeta:1000000525",
@@ -363,7 +393,13 @@
       "lowest_total": 70000,
       "is_lowest": false,
       "brand_norm": "윌슨",
-      "group_id": "glove:WBK2436BL01115"
+      "group_id": "glove:WBK2436BL01115",
+      "attrs": {
+        "glove_position": "올라운드",
+        "glove_material": "미표기",
+        "glove_tier": "티볼·입문",
+        "glove_grade": ""
+      }
     },
     {
       "id": "baseballmeta:1000000523",
@@ -415,7 +451,13 @@
       "lowest_total": 70000,
       "is_lowest": false,
       "brand_norm": "윌슨",
-      "group_id": "glove:WBK2436BL0111"
+      "group_id": "glove:WBK2436BL0111",
+      "attrs": {
+        "glove_position": "올라운드",
+        "glove_material": "미표기",
+        "glove_tier": "티볼·입문",
+        "glove_grade": ""
+      }
     },
     {
       "id": "baseballmeta:1000000524",
@@ -467,7 +509,13 @@
       "lowest_total": 70000,
       "is_lowest": false,
       "brand_norm": "윌슨",
-      "group_id": "glove:WBK2436BL0112"
+      "group_id": "glove:WBK2436BL0112",
+      "attrs": {
+        "glove_position": "올라운드",
+        "glove_material": "미표기",
+        "glove_tier": "티볼·입문",
+        "glove_grade": ""
+      }
     },
     {
       "id": "baseballmeta:1000000528",
@@ -519,7 +567,13 @@
       "lowest_total": 70000,
       "is_lowest": false,
       "brand_norm": "윌슨",
-      "group_id": "glove:WBW100189125"
+      "group_id": "glove:WBW100189125",
+      "attrs": {
+        "glove_position": "투수·올라운드",
+        "glove_material": "미표기",
+        "glove_tier": "티볼·입문",
+        "glove_grade": ""
+      }
     },
     {
       "id": "baseballmeta:1000000527",
@@ -572,7 +626,13 @@
       "lowest_total": 70000,
       "is_lowest": false,
       "brand_norm": "윌슨",
-      "group_id": "glove:WBW10018712"
+      "group_id": "glove:WBW10018712",
+      "attrs": {
+        "glove_position": "투수·올라운드",
+        "glove_material": "미표기",
+        "glove_tier": "티볼·입문",
+        "glove_grade": ""
+      }
     },
     {
       "id": "baseballmeta:1000000529",
@@ -624,7 +684,13 @@
       "lowest_total": 70000,
       "is_lowest": false,
       "brand_norm": "윌슨",
-      "group_id": "glove:WBW100190315"
+      "group_id": "glove:WBW100190315",
+      "attrs": {
+        "glove_position": "포수미트",
+        "glove_material": "미표기",
+        "glove_tier": "티볼·입문",
+        "glove_grade": ""
+      }
     },
     {
       "id": "baseballmeta:1000000526",
@@ -676,7 +742,13 @@
       "lowest_total": 70000,
       "is_lowest": false,
       "brand_norm": "윌슨",
-      "group_id": "glove:WBK2436BL01315"
+      "group_id": "glove:WBK2436BL01315",
+      "attrs": {
+        "glove_position": "포수미트",
+        "glove_material": "미표기",
+        "glove_tier": "티볼·입문",
+        "glove_grade": ""
+      }
     },
     {
       "id": "baseballmeta:1000000522",
@@ -729,7 +801,13 @@
       "lowest_total": 80000,
       "is_lowest": false,
       "brand_norm": "윌슨",
-      "group_id": "glove:WBW1014711075"
+      "group_id": "glove:WBW1014711075",
+      "attrs": {
+        "glove_position": "내야",
+        "glove_material": "미표기",
+        "glove_tier": "티볼·입문",
+        "glove_grade": ""
+      }
     },
     {
       "id": "baseballmeta:1000000521",
@@ -781,7 +859,13 @@
       "lowest_total": 80000,
       "is_lowest": false,
       "brand_norm": "윌슨",
-      "group_id": "glove:WBW101474115"
+      "group_id": "glove:WBW101474115",
+      "attrs": {
+        "glove_position": "내야",
+        "glove_material": "미표기",
+        "glove_tier": "티볼·입문",
+        "glove_grade": ""
+      }
     },
     {
       "id": "baseballmeta:1000000520",
@@ -833,7 +917,13 @@
       "lowest_total": 80000,
       "is_lowest": false,
       "brand_norm": "윌슨",
-      "group_id": "glove:WBW10147211"
+      "group_id": "glove:WBW10147211",
+      "attrs": {
+        "glove_position": "내야",
+        "glove_material": "미표기",
+        "glove_tier": "티볼·입문",
+        "glove_grade": ""
+      }
     },
     {
       "id": "baseballmeta:1000000537",
@@ -885,7 +975,13 @@
       "lowest_total": 80000,
       "is_lowest": false,
       "brand_norm": "윌슨",
-      "group_id": "glove:WBW10147612"
+      "group_id": "glove:WBW10147612",
+      "attrs": {
+        "glove_position": "외야",
+        "glove_material": "미표기",
+        "glove_tier": "티볼·입문",
+        "glove_grade": ""
+      }
     },
     {
       "id": "baseballmeta:1000001784",
@@ -936,7 +1032,13 @@
       "lowest_total": 84000,
       "is_lowest": false,
       "brand_norm": "윌슨",
-      "group_id": "glove:WBK2445BLRY"
+      "group_id": "glove:WBK2445BLRY",
+      "attrs": {
+        "glove_position": "투수·올라운드",
+        "glove_material": "미표기",
+        "glove_tier": "티볼·입문",
+        "glove_grade": ""
+      }
     },
     {
       "id": "baseballmeta:1000000341",
@@ -987,7 +1089,13 @@
       "lowest_total": 99000,
       "is_lowest": false,
       "brand_norm": "롤링스",
-      "group_id": "glove:SPL110NA"
+      "group_id": "glove:SPL110NA",
+      "attrs": {
+        "glove_position": "내야",
+        "glove_material": "소가죽",
+        "glove_tier": "유소년·주니어",
+        "glove_grade": ""
+      }
     },
     {
       "id": "baseballmeta:1000000518",
@@ -1039,7 +1147,13 @@
       "lowest_total": 105000,
       "is_lowest": false,
       "brand_norm": "윌슨",
-      "group_id": "glove:WBW102540115"
+      "group_id": "glove:WBW102540115",
+      "attrs": {
+        "glove_position": "내야",
+        "glove_material": "미표기",
+        "glove_tier": "티볼·입문",
+        "glove_grade": ""
+      }
     },
     {
       "id": "baseballmeta:1000000515",
@@ -1091,7 +1205,13 @@
       "lowest_total": 105000,
       "is_lowest": false,
       "brand_norm": "윌슨",
-      "group_id": "glove:WBW10253811"
+      "group_id": "glove:WBW10253811",
+      "attrs": {
+        "glove_position": "내야",
+        "glove_material": "미표기",
+        "glove_tier": "티볼·입문",
+        "glove_grade": ""
+      }
     },
     {
       "id": "baseballmeta:1000000516",
@@ -1144,7 +1264,13 @@
       "lowest_total": 105000,
       "is_lowest": false,
       "brand_norm": "윌슨",
-      "group_id": "glove:WBW10254212"
+      "group_id": "glove:WBW10254212",
+      "attrs": {
+        "glove_position": "올라운드",
+        "glove_material": "미표기",
+        "glove_tier": "티볼·입문",
+        "glove_grade": ""
+      }
     },
     {
       "id": "baseballmeta:1000000519",
@@ -1196,7 +1322,13 @@
       "lowest_total": 105000,
       "is_lowest": false,
       "brand_norm": "윌슨",
-      "group_id": "glove:WBW102544125"
+      "group_id": "glove:WBW102544125",
+      "attrs": {
+        "glove_position": "외야",
+        "glove_material": "미표기",
+        "glove_tier": "티볼·입문",
+        "glove_grade": ""
+      }
     },
     {
       "id": "baseballmeta:1000000517",
@@ -1247,7 +1379,13 @@
       "lowest_total": 105000,
       "is_lowest": false,
       "brand_norm": "윌슨",
-      "group_id": "glove:WBW10254632"
+      "group_id": "glove:WBW10254632",
+      "attrs": {
+        "glove_position": "포수미트",
+        "glove_material": "미표기",
+        "glove_tier": "티볼·입문",
+        "glove_grade": ""
+      }
     },
     {
       "id": "baseballmeta:1000000340",
@@ -1300,7 +1438,13 @@
       "lowest_total": 129000,
       "is_lowest": false,
       "brand_norm": "롤링스",
-      "group_id": "glove:SPL120BHC"
+      "group_id": "glove:SPL120BHC",
+      "attrs": {
+        "glove_position": "외야",
+        "glove_material": "소가죽",
+        "glove_tier": "유소년·주니어",
+        "glove_grade": ""
+      }
     },
     {
       "id": "baseballmeta:1000002848",
@@ -1353,7 +1497,13 @@
       "lowest_total": 159000,
       "is_lowest": false,
       "brand_norm": "스톰",
-      "group_id": "glove:item:baseballmeta:1000002848"
+      "group_id": "glove:item:baseballmeta:1000002848",
+      "attrs": {
+        "glove_position": "투수·올라운드",
+        "glove_material": "미표기",
+        "glove_tier": "미표기",
+        "glove_grade": ""
+      }
     },
     {
       "id": "baseballmeta:1000002847",
@@ -1405,7 +1555,13 @@
       "lowest_total": 159000,
       "is_lowest": false,
       "brand_norm": "스톰",
-      "group_id": "glove:item:baseballmeta:1000002847"
+      "group_id": "glove:item:baseballmeta:1000002847",
+      "attrs": {
+        "glove_position": "투수·올라운드",
+        "glove_material": "미표기",
+        "glove_tier": "미표기",
+        "glove_grade": ""
+      }
     },
     {
       "id": "baseballmeta:1000002863",
@@ -1456,7 +1612,13 @@
       "lowest_total": 169000,
       "is_lowest": false,
       "brand_norm": "스톰",
-      "group_id": "glove:item:baseballmeta:1000002863"
+      "group_id": "glove:item:baseballmeta:1000002863",
+      "attrs": {
+        "glove_position": "내야",
+        "glove_material": "미표기",
+        "glove_tier": "미표기",
+        "glove_grade": ""
+      }
     },
     {
       "id": "baseballmeta:1000002865",
@@ -1507,7 +1669,13 @@
       "lowest_total": 169000,
       "is_lowest": false,
       "brand_norm": "스톰",
-      "group_id": "glove:item:baseballmeta:1000002865"
+      "group_id": "glove:item:baseballmeta:1000002865",
+      "attrs": {
+        "glove_position": "내야",
+        "glove_material": "미표기",
+        "glove_tier": "미표기",
+        "glove_grade": ""
+      }
     },
     {
       "id": "baseballmeta:1000002866",
@@ -1558,7 +1726,13 @@
       "lowest_total": 169000,
       "is_lowest": false,
       "brand_norm": "스톰",
-      "group_id": "glove:item:baseballmeta:1000002866"
+      "group_id": "glove:item:baseballmeta:1000002866",
+      "attrs": {
+        "glove_position": "내야",
+        "glove_material": "미표기",
+        "glove_tier": "미표기",
+        "glove_grade": ""
+      }
     },
     {
       "id": "baseballmeta:1000002864",
@@ -1609,7 +1783,13 @@
       "lowest_total": 169000,
       "is_lowest": false,
       "brand_norm": "스톰",
-      "group_id": "glove:item:baseballmeta:1000002864"
+      "group_id": "glove:item:baseballmeta:1000002864",
+      "attrs": {
+        "glove_position": "내야",
+        "glove_material": "미표기",
+        "glove_tier": "미표기",
+        "glove_grade": ""
+      }
     },
     {
       "id": "baseballmeta:1000002861",
@@ -1660,7 +1840,13 @@
       "lowest_total": 169000,
       "is_lowest": false,
       "brand_norm": "스톰",
-      "group_id": "glove:item:baseballmeta:1000002861"
+      "group_id": "glove:item:baseballmeta:1000002861",
+      "attrs": {
+        "glove_position": "내야",
+        "glove_material": "미표기",
+        "glove_tier": "미표기",
+        "glove_grade": ""
+      }
     },
     {
       "id": "baseballmeta:1000002862",
@@ -1711,7 +1897,13 @@
       "lowest_total": 169000,
       "is_lowest": false,
       "brand_norm": "스톰",
-      "group_id": "glove:item:baseballmeta:1000002862"
+      "group_id": "glove:item:baseballmeta:1000002862",
+      "attrs": {
+        "glove_position": "내야",
+        "glove_material": "미표기",
+        "glove_tier": "미표기",
+        "glove_grade": ""
+      }
     },
     {
       "id": "baseballmeta:1000002860",
@@ -1762,7 +1954,13 @@
       "lowest_total": 169000,
       "is_lowest": false,
       "brand_norm": "스톰",
-      "group_id": "glove:item:baseballmeta:1000002860"
+      "group_id": "glove:item:baseballmeta:1000002860",
+      "attrs": {
+        "glove_position": "내야",
+        "glove_material": "미표기",
+        "glove_tier": "미표기",
+        "glove_grade": ""
+      }
     },
     {
       "id": "baseballmeta:1000002856",
@@ -1813,7 +2011,13 @@
       "lowest_total": 169000,
       "is_lowest": false,
       "brand_norm": "스톰",
-      "group_id": "glove:item:baseballmeta:1000002856"
+      "group_id": "glove:item:baseballmeta:1000002856",
+      "attrs": {
+        "glove_position": "외야",
+        "glove_material": "미표기",
+        "glove_tier": "미표기",
+        "glove_grade": ""
+      }
     },
     {
       "id": "baseballmeta:1000002858",
@@ -1864,7 +2068,13 @@
       "lowest_total": 169000,
       "is_lowest": false,
       "brand_norm": "스톰",
-      "group_id": "glove:item:baseballmeta:1000002858"
+      "group_id": "glove:item:baseballmeta:1000002858",
+      "attrs": {
+        "glove_position": "외야",
+        "glove_material": "미표기",
+        "glove_tier": "미표기",
+        "glove_grade": ""
+      }
     },
     {
       "id": "baseballmeta:1000002859",
@@ -1915,7 +2125,13 @@
       "lowest_total": 169000,
       "is_lowest": false,
       "brand_norm": "스톰",
-      "group_id": "glove:item:baseballmeta:1000002859"
+      "group_id": "glove:item:baseballmeta:1000002859",
+      "attrs": {
+        "glove_position": "외야",
+        "glove_material": "미표기",
+        "glove_tier": "미표기",
+        "glove_grade": ""
+      }
     },
     {
       "id": "baseballmeta:1000002857",
@@ -1967,7 +2183,13 @@
       "lowest_total": 169000,
       "is_lowest": false,
       "brand_norm": "스톰",
-      "group_id": "glove:item:baseballmeta:1000002857"
+      "group_id": "glove:item:baseballmeta:1000002857",
+      "attrs": {
+        "glove_position": "외야",
+        "glove_material": "미표기",
+        "glove_tier": "미표기",
+        "glove_grade": ""
+      }
     },
     {
       "id": "baseballmeta:1000002855",
@@ -2018,7 +2240,13 @@
       "lowest_total": 169000,
       "is_lowest": false,
       "brand_norm": "스톰",
-      "group_id": "glove:item:baseballmeta:1000002855"
+      "group_id": "glove:item:baseballmeta:1000002855",
+      "attrs": {
+        "glove_position": "외야",
+        "glove_material": "미표기",
+        "glove_tier": "미표기",
+        "glove_grade": ""
+      }
     },
     {
       "id": "baseballmeta:1000002854",
@@ -2069,7 +2297,13 @@
       "lowest_total": 169000,
       "is_lowest": false,
       "brand_norm": "스톰",
-      "group_id": "glove:item:baseballmeta:1000002854"
+      "group_id": "glove:item:baseballmeta:1000002854",
+      "attrs": {
+        "glove_position": "외야",
+        "glove_material": "미표기",
+        "glove_tier": "미표기",
+        "glove_grade": ""
+      }
     },
     {
       "id": "baseballmeta:1000002870",
@@ -2120,7 +2354,13 @@
       "lowest_total": 169000,
       "is_lowest": false,
       "brand_norm": "스톰",
-      "group_id": "glove:item:baseballmeta:1000002870"
+      "group_id": "glove:item:baseballmeta:1000002870",
+      "attrs": {
+        "glove_position": "투수·올라운드",
+        "glove_material": "미표기",
+        "glove_tier": "미표기",
+        "glove_grade": ""
+      }
     },
     {
       "id": "baseballmeta:1000002872",
@@ -2171,7 +2411,13 @@
       "lowest_total": 169000,
       "is_lowest": false,
       "brand_norm": "스톰",
-      "group_id": "glove:item:baseballmeta:1000002872"
+      "group_id": "glove:item:baseballmeta:1000002872",
+      "attrs": {
+        "glove_position": "투수·올라운드",
+        "glove_material": "미표기",
+        "glove_tier": "미표기",
+        "glove_grade": ""
+      }
     },
     {
       "id": "baseballmeta:1000002873",
@@ -2222,7 +2468,13 @@
       "lowest_total": 169000,
       "is_lowest": false,
       "brand_norm": "스톰",
-      "group_id": "glove:item:baseballmeta:1000002873"
+      "group_id": "glove:item:baseballmeta:1000002873",
+      "attrs": {
+        "glove_position": "투수·올라운드",
+        "glove_material": "미표기",
+        "glove_tier": "미표기",
+        "glove_grade": ""
+      }
     },
     {
       "id": "baseballmeta:1000002871",
@@ -2273,7 +2525,13 @@
       "lowest_total": 169000,
       "is_lowest": false,
       "brand_norm": "스톰",
-      "group_id": "glove:item:baseballmeta:1000002871"
+      "group_id": "glove:item:baseballmeta:1000002871",
+      "attrs": {
+        "glove_position": "투수·올라운드",
+        "glove_material": "미표기",
+        "glove_tier": "미표기",
+        "glove_grade": ""
+      }
     },
     {
       "id": "baseballmeta:1000002867",
@@ -2326,7 +2584,13 @@
       "lowest_total": 169000,
       "is_lowest": false,
       "brand_norm": "스톰",
-      "group_id": "glove:item:baseballmeta:1000002867"
+      "group_id": "glove:item:baseballmeta:1000002867",
+      "attrs": {
+        "glove_position": "투수·올라운드",
+        "glove_material": "미표기",
+        "glove_tier": "미표기",
+        "glove_grade": ""
+      }
     },
     {
       "id": "baseballmeta:1000002869",
@@ -2379,7 +2643,13 @@
       "lowest_total": 169000,
       "is_lowest": false,
       "brand_norm": "스톰",
-      "group_id": "glove:item:baseballmeta:1000002869"
+      "group_id": "glove:item:baseballmeta:1000002869",
+      "attrs": {
+        "glove_position": "투수·올라운드",
+        "glove_material": "미표기",
+        "glove_tier": "미표기",
+        "glove_grade": ""
+      }
     },
     {
       "id": "baseballmeta:1000002868",
@@ -2432,7 +2702,13 @@
       "lowest_total": 169000,
       "is_lowest": false,
       "brand_norm": "스톰",
-      "group_id": "glove:item:baseballmeta:1000002868"
+      "group_id": "glove:item:baseballmeta:1000002868",
+      "attrs": {
+        "glove_position": "투수·올라운드",
+        "glove_material": "미표기",
+        "glove_tier": "미표기",
+        "glove_grade": ""
+      }
     },
     {
       "id": "baseballmeta:1000002851",
@@ -2483,7 +2759,13 @@
       "lowest_total": 175000,
       "is_lowest": false,
       "brand_norm": "스톰",
-      "group_id": "glove:item:baseballmeta:1000002851"
+      "group_id": "glove:item:baseballmeta:1000002851",
+      "attrs": {
+        "glove_position": "1루미트",
+        "glove_material": "미표기",
+        "glove_tier": "미표기",
+        "glove_grade": ""
+      }
     },
     {
       "id": "baseballmeta:1000002850",
@@ -2534,7 +2816,13 @@
       "lowest_total": 175000,
       "is_lowest": false,
       "brand_norm": "스톰",
-      "group_id": "glove:item:baseballmeta:1000002850"
+      "group_id": "glove:item:baseballmeta:1000002850",
+      "attrs": {
+        "glove_position": "1루미트",
+        "glove_material": "미표기",
+        "glove_tier": "미표기",
+        "glove_grade": ""
+      }
     },
     {
       "id": "baseballmeta:1000002849",
@@ -2585,7 +2873,13 @@
       "lowest_total": 175000,
       "is_lowest": false,
       "brand_norm": "스톰",
-      "group_id": "glove:item:baseballmeta:1000002849"
+      "group_id": "glove:item:baseballmeta:1000002849",
+      "attrs": {
+        "glove_position": "1루미트",
+        "glove_material": "미표기",
+        "glove_tier": "미표기",
+        "glove_grade": ""
+      }
     },
     {
       "id": "baseballmeta:1000002852",
@@ -2636,7 +2930,13 @@
       "lowest_total": 175000,
       "is_lowest": false,
       "brand_norm": "스톰",
-      "group_id": "glove:item:baseballmeta:1000002852"
+      "group_id": "glove:item:baseballmeta:1000002852",
+      "attrs": {
+        "glove_position": "포수미트",
+        "glove_material": "미표기",
+        "glove_tier": "미표기",
+        "glove_grade": ""
+      }
     },
     {
       "id": "baseballmeta:1000002853",
@@ -2687,7 +2987,13 @@
       "lowest_total": 175000,
       "is_lowest": false,
       "brand_norm": "스톰",
-      "group_id": "glove:item:baseballmeta:1000002853"
+      "group_id": "glove:item:baseballmeta:1000002853",
+      "attrs": {
+        "glove_position": "포수미트",
+        "glove_material": "미표기",
+        "glove_tier": "미표기",
+        "glove_grade": ""
+      }
     },
     {
       "id": "baseballmeta:1000002746",
@@ -2739,7 +3045,13 @@
       "lowest_total": 205000,
       "is_lowest": false,
       "brand_norm": "롤링스",
-      "group_id": "glove:item:baseballmeta:1000002746"
+      "group_id": "glove:item:baseballmeta:1000002746",
+      "attrs": {
+        "glove_position": "올라운드",
+        "glove_material": "미표기",
+        "glove_tier": "유소년·주니어",
+        "glove_grade": ""
+      }
     },
     {
       "id": "baseballmeta:1000002745",
@@ -2790,7 +3102,13 @@
       "lowest_total": 205000,
       "is_lowest": false,
       "brand_norm": "롤링스",
-      "group_id": "glove:item:baseballmeta:1000002745"
+      "group_id": "glove:item:baseballmeta:1000002745",
+      "attrs": {
+        "glove_position": "올라운드",
+        "glove_material": "미표기",
+        "glove_tier": "유소년·주니어",
+        "glove_grade": ""
+      }
     },
     {
       "id": "baseballmeta:1000002751",
@@ -2842,7 +3160,13 @@
       "lowest_total": 205000,
       "is_lowest": false,
       "brand_norm": "롤링스",
-      "group_id": "glove:item:baseballmeta:1000002751"
+      "group_id": "glove:item:baseballmeta:1000002751",
+      "attrs": {
+        "glove_position": "올라운드",
+        "glove_material": "미표기",
+        "glove_tier": "유소년·주니어",
+        "glove_grade": ""
+      }
     },
     {
       "id": "baseballmeta:1000002752",
@@ -2894,7 +3218,13 @@
       "lowest_total": 205000,
       "is_lowest": false,
       "brand_norm": "롤링스",
-      "group_id": "glove:item:baseballmeta:1000002752"
+      "group_id": "glove:item:baseballmeta:1000002752",
+      "attrs": {
+        "glove_position": "올라운드",
+        "glove_material": "미표기",
+        "glove_tier": "유소년·주니어",
+        "glove_grade": ""
+      }
     },
     {
       "id": "baseballmeta:1000002743",
@@ -2945,7 +3275,13 @@
       "lowest_total": 205000,
       "is_lowest": false,
       "brand_norm": "롤링스",
-      "group_id": "glove:item:baseballmeta:1000002743"
+      "group_id": "glove:item:baseballmeta:1000002743",
+      "attrs": {
+        "glove_position": "올라운드",
+        "glove_material": "미표기",
+        "glove_tier": "유소년·주니어",
+        "glove_grade": ""
+      }
     },
     {
       "id": "baseballmeta:1000002742",
@@ -2996,7 +3332,13 @@
       "lowest_total": 205000,
       "is_lowest": false,
       "brand_norm": "롤링스",
-      "group_id": "glove:item:baseballmeta:1000002742"
+      "group_id": "glove:item:baseballmeta:1000002742",
+      "attrs": {
+        "glove_position": "올라운드",
+        "glove_material": "미표기",
+        "glove_tier": "유소년·주니어",
+        "glove_grade": ""
+      }
     },
     {
       "id": "baseballmeta:1000002744",
@@ -3047,7 +3389,13 @@
       "lowest_total": 205000,
       "is_lowest": false,
       "brand_norm": "롤링스",
-      "group_id": "glove:item:baseballmeta:1000002744"
+      "group_id": "glove:item:baseballmeta:1000002744",
+      "attrs": {
+        "glove_position": "올라운드",
+        "glove_material": "미표기",
+        "glove_tier": "유소년·주니어",
+        "glove_grade": ""
+      }
     },
     {
       "id": "baseballmeta:1000002739",
@@ -3099,7 +3447,13 @@
       "lowest_total": 205000,
       "is_lowest": false,
       "brand_norm": "롤링스",
-      "group_id": "glove:item:baseballmeta:1000002739"
+      "group_id": "glove:item:baseballmeta:1000002739",
+      "attrs": {
+        "glove_position": "올라운드",
+        "glove_material": "미표기",
+        "glove_tier": "유소년·주니어",
+        "glove_grade": ""
+      }
     },
     {
       "id": "baseballmeta:1000002738",
@@ -3151,7 +3505,13 @@
       "lowest_total": 205000,
       "is_lowest": false,
       "brand_norm": "롤링스",
-      "group_id": "glove:item:baseballmeta:1000002738"
+      "group_id": "glove:item:baseballmeta:1000002738",
+      "attrs": {
+        "glove_position": "올라운드",
+        "glove_material": "미표기",
+        "glove_tier": "유소년·주니어",
+        "glove_grade": ""
+      }
     },
     {
       "id": "baseballmeta:1000002740",
@@ -3203,7 +3563,13 @@
       "lowest_total": 205000,
       "is_lowest": false,
       "brand_norm": "롤링스",
-      "group_id": "glove:item:baseballmeta:1000002740"
+      "group_id": "glove:item:baseballmeta:1000002740",
+      "attrs": {
+        "glove_position": "올라운드",
+        "glove_material": "미표기",
+        "glove_tier": "유소년·주니어",
+        "glove_grade": ""
+      }
     },
     {
       "id": "baseballmeta:1000002741",
@@ -3255,7 +3621,13 @@
       "lowest_total": 205000,
       "is_lowest": false,
       "brand_norm": "롤링스",
-      "group_id": "glove:item:baseballmeta:1000002741"
+      "group_id": "glove:item:baseballmeta:1000002741",
+      "attrs": {
+        "glove_position": "올라운드",
+        "glove_material": "미표기",
+        "glove_tier": "유소년·주니어",
+        "glove_grade": ""
+      }
     },
     {
       "id": "baseballmeta:1000000635",
@@ -3306,7 +3678,13 @@
       "lowest_total": 300000,
       "is_lowest": false,
       "brand_norm": "윌슨",
-      "group_id": "glove:WBW10039711"
+      "group_id": "glove:WBW10039711",
+      "attrs": {
+        "glove_position": "내야",
+        "glove_material": "미표기",
+        "glove_tier": "상급·프로",
+        "glove_grade": ""
+      }
     },
     {
       "id": "baseballmeta:1000002880",
@@ -3346,7 +3724,13 @@
       "lowest_total": 490000,
       "is_lowest": false,
       "brand_norm": "섀도우",
-      "group_id": "glove:item:baseballmeta:1000002880"
+      "group_id": "glove:item:baseballmeta:1000002880",
+      "attrs": {
+        "glove_position": "내야",
+        "glove_material": "킵",
+        "glove_tier": "미표기",
+        "glove_grade": ""
+      }
     },
     {
       "id": "baseballmeta:1000002877",
@@ -3397,7 +3781,13 @@
       "lowest_total": 590000,
       "is_lowest": false,
       "brand_norm": "미즈노",
-      "group_id": "glove:item:baseballmeta:1000002877"
+      "group_id": "glove:item:baseballmeta:1000002877",
+      "attrs": {
+        "glove_position": "내야",
+        "glove_material": "미표기",
+        "glove_tier": "상급·프로",
+        "glove_grade": ""
+      }
     },
     {
       "id": "baseballmeta:1000002879",
@@ -3448,7 +3838,13 @@
       "lowest_total": 590000,
       "is_lowest": false,
       "brand_norm": "미즈노",
-      "group_id": "glove:item:baseballmeta:1000002879"
+      "group_id": "glove:item:baseballmeta:1000002879",
+      "attrs": {
+        "glove_position": "외야",
+        "glove_material": "미표기",
+        "glove_tier": "상급·프로",
+        "glove_grade": ""
+      }
     },
     {
       "id": "baseballmeta:1000002878",
@@ -3499,7 +3895,13 @@
       "lowest_total": 590000,
       "is_lowest": false,
       "brand_norm": "미즈노",
-      "group_id": "glove:item:baseballmeta:1000002878"
+      "group_id": "glove:item:baseballmeta:1000002878",
+      "attrs": {
+        "glove_position": "외야",
+        "glove_material": "미표기",
+        "glove_tier": "상급·프로",
+        "glove_grade": ""
+      }
     },
     {
       "id": "baseballmeta:1000002874",
@@ -3550,7 +3952,13 @@
       "lowest_total": 790000,
       "is_lowest": false,
       "brand_norm": "고릴라",
-      "group_id": "glove:item:baseballmeta:1000002874"
+      "group_id": "glove:item:baseballmeta:1000002874",
+      "attrs": {
+        "glove_position": "내야",
+        "glove_material": "스티어",
+        "glove_tier": "미표기",
+        "glove_grade": ""
+      }
     },
     {
       "id": "baseballmeta:1000002875",
@@ -3601,7 +4009,13 @@
       "lowest_total": 790000,
       "is_lowest": false,
       "brand_norm": "고릴라",
-      "group_id": "glove:item:baseballmeta:1000002875"
+      "group_id": "glove:item:baseballmeta:1000002875",
+      "attrs": {
+        "glove_position": "외야",
+        "glove_material": "스티어",
+        "glove_tier": "미표기",
+        "glove_grade": ""
+      }
     },
     {
       "id": "baseballmeta:1000002876",
@@ -3652,7 +4066,13 @@
       "lowest_total": 790000,
       "is_lowest": false,
       "brand_norm": "고릴라",
-      "group_id": "glove:item:baseballmeta:1000002876"
+      "group_id": "glove:item:baseballmeta:1000002876",
+      "attrs": {
+        "glove_position": "투수",
+        "glove_material": "스티어",
+        "glove_tier": "미표기",
+        "glove_grade": ""
+      }
     },
     {
       "id": "jjangbaseball:54788",
@@ -3704,7 +4124,13 @@
       "lowest_total": 47800,
       "is_lowest": false,
       "brand_norm": "윌슨",
-      "group_id": "glove:WBG00901RT10"
+      "group_id": "glove:WBG00901RT10",
+      "attrs": {
+        "glove_position": "티볼",
+        "glove_material": "합성가죽",
+        "glove_tier": "티볼·입문",
+        "glove_grade": ""
+      }
     },
     {
       "id": "jjangbaseball:54633",
@@ -3755,7 +4181,13 @@
       "lowest_total": 79000,
       "is_lowest": false,
       "brand_norm": "미즈노",
-      "group_id": "glove:00910"
+      "group_id": "glove:00910",
+      "attrs": {
+        "glove_position": "올라운드",
+        "glove_material": "돈피",
+        "glove_tier": "티볼·입문",
+        "glove_grade": ""
+      }
     },
     {
       "id": "jjangbaseball:52963",
@@ -3807,7 +4239,13 @@
       "lowest_total": 80000,
       "is_lowest": false,
       "brand_norm": "윌슨",
-      "group_id": "glove:WBW10397811"
+      "group_id": "glove:WBW10397811",
+      "attrs": {
+        "glove_position": "내야",
+        "glove_material": "미표기",
+        "glove_tier": "티볼·입문",
+        "glove_grade": ""
+      }
     },
     {
       "id": "jjangbaseball:52962",
@@ -3859,7 +4297,13 @@
       "lowest_total": 80000,
       "is_lowest": false,
       "brand_norm": "윌슨",
-      "group_id": "glove:WBW103980115"
+      "group_id": "glove:WBW103980115",
+      "attrs": {
+        "glove_position": "올라운드",
+        "glove_material": "미표기",
+        "glove_tier": "티볼·입문",
+        "glove_grade": ""
+      }
     },
     {
       "id": "jjangbaseball:52961",
@@ -3911,7 +4355,13 @@
       "lowest_total": 80000,
       "is_lowest": false,
       "brand_norm": "윌슨",
-      "group_id": "glove:WBW10147612"
+      "group_id": "glove:WBW10147612",
+      "attrs": {
+        "glove_position": "올라운드",
+        "glove_material": "미표기",
+        "glove_tier": "티볼·입문",
+        "glove_grade": ""
+      }
     },
     {
       "id": "jjangbaseball:53474",
@@ -3962,7 +4412,13 @@
       "lowest_total": 98100,
       "is_lowest": false,
       "brand_norm": "미즈노",
-      "group_id": "glove:21300"
+      "group_id": "glove:21300",
+      "attrs": {
+        "glove_position": "올라운드",
+        "glove_material": "돈피",
+        "glove_tier": "티볼·입문",
+        "glove_grade": ""
+      }
     },
     {
       "id": "jjangbaseball:54147",
@@ -4018,7 +4474,13 @@
       "lowest_total": 103000,
       "is_lowest": false,
       "brand_norm": "SSK",
-      "group_id": "glove:item:jjangbaseball:54147"
+      "group_id": "glove:item:jjangbaseball:54147",
+      "attrs": {
+        "glove_position": "올라운드",
+        "glove_material": "소가죽",
+        "glove_tier": "유소년·주니어",
+        "glove_grade": ""
+      }
     },
     {
       "id": "jjangbaseball:54146",
@@ -4074,7 +4536,13 @@
       "lowest_total": 103000,
       "is_lowest": false,
       "brand_norm": "SSK",
-      "group_id": "glove:item:jjangbaseball:54146"
+      "group_id": "glove:item:jjangbaseball:54146",
+      "attrs": {
+        "glove_position": "올라운드",
+        "glove_material": "소가죽",
+        "glove_tier": "유소년·주니어",
+        "glove_grade": ""
+      }
     },
     {
       "id": "jjangbaseball:54149",
@@ -4129,7 +4597,13 @@
       "lowest_total": 103000,
       "is_lowest": false,
       "brand_norm": "SSK",
-      "group_id": "glove:item:jjangbaseball:54149"
+      "group_id": "glove:item:jjangbaseball:54149",
+      "attrs": {
+        "glove_position": "올라운드",
+        "glove_material": "소가죽",
+        "glove_tier": "유소년·주니어",
+        "glove_grade": ""
+      }
     },
     {
       "id": "jjangbaseball:54148",
@@ -4184,7 +4658,13 @@
       "lowest_total": 103000,
       "is_lowest": false,
       "brand_norm": "SSK",
-      "group_id": "glove:item:jjangbaseball:54148"
+      "group_id": "glove:item:jjangbaseball:54148",
+      "attrs": {
+        "glove_position": "올라운드",
+        "glove_material": "소가죽",
+        "glove_tier": "유소년·주니어",
+        "glove_grade": ""
+      }
     },
     {
       "id": "jjangbaseball:55088",
@@ -4237,7 +4717,13 @@
       "lowest_total": 125000,
       "is_lowest": false,
       "brand_norm": "윌슨",
-      "group_id": "glove:WBG08601RT115"
+      "group_id": "glove:WBG08601RT115",
+      "attrs": {
+        "glove_position": "내야",
+        "glove_material": "천연가죽",
+        "glove_tier": "티볼·입문",
+        "glove_grade": ""
+      }
     },
     {
       "id": "jjangbaseball:55087",
@@ -4289,7 +4775,13 @@
       "lowest_total": 125000,
       "is_lowest": false,
       "brand_norm": "윌슨",
-      "group_id": "glove:WBG08501RT11"
+      "group_id": "glove:WBG08501RT11",
+      "attrs": {
+        "glove_position": "내야",
+        "glove_material": "천연가죽",
+        "glove_tier": "티볼·입문",
+        "glove_grade": ""
+      }
     },
     {
       "id": "jjangbaseball:55090",
@@ -4341,7 +4833,13 @@
       "lowest_total": 125000,
       "is_lowest": false,
       "brand_norm": "윌슨",
-      "group_id": "glove:WBG08801RT125"
+      "group_id": "glove:WBG08801RT125",
+      "attrs": {
+        "glove_position": "외야",
+        "glove_material": "천연가죽",
+        "glove_tier": "티볼·입문",
+        "glove_grade": ""
+      }
     },
     {
       "id": "jjangbaseball:55089",
@@ -4394,7 +4892,13 @@
       "lowest_total": 125000,
       "is_lowest": false,
       "brand_norm": "윌슨",
-      "group_id": "glove:WBG08701RT12"
+      "group_id": "glove:WBG08701RT12",
+      "attrs": {
+        "glove_position": "유틸리티",
+        "glove_material": "천연가죽",
+        "glove_tier": "티볼·입문",
+        "glove_grade": ""
+      }
     },
     {
       "id": "jjangbaseball:52611",
@@ -4446,7 +4950,13 @@
       "lowest_total": 148000,
       "is_lowest": false,
       "brand_norm": "SSK",
-      "group_id": "glove:ZY0202"
+      "group_id": "glove:ZY0202",
+      "attrs": {
+        "glove_position": "올라운드",
+        "glove_material": "미표기",
+        "glove_tier": "티볼·입문",
+        "glove_grade": ""
+      }
     },
     {
       "id": "jjangbaseball:52615",
@@ -4498,7 +5008,13 @@
       "lowest_total": 148000,
       "is_lowest": false,
       "brand_norm": "SSK",
-      "group_id": "glove:ZY0204"
+      "group_id": "glove:ZY0204",
+      "attrs": {
+        "glove_position": "올라운드",
+        "glove_material": "소가죽",
+        "glove_tier": "티볼·입문",
+        "glove_grade": ""
+      }
     },
     {
       "id": "jjangbaseball:52613",
@@ -4550,7 +5066,13 @@
       "lowest_total": 148000,
       "is_lowest": false,
       "brand_norm": "SSK",
-      "group_id": "glove:ZY0208"
+      "group_id": "glove:ZY0208",
+      "attrs": {
+        "glove_position": "올라운드",
+        "glove_material": "미표기",
+        "glove_tier": "티볼·입문",
+        "glove_grade": ""
+      }
     },
     {
       "id": "jjangbaseball:52612",
@@ -4602,7 +5124,13 @@
       "lowest_total": 148000,
       "is_lowest": false,
       "brand_norm": "SSK",
-      "group_id": "glove:ZY0302"
+      "group_id": "glove:ZY0302",
+      "attrs": {
+        "glove_position": "올라운드",
+        "glove_material": "미표기",
+        "glove_tier": "티볼·입문",
+        "glove_grade": ""
+      }
     },
     {
       "id": "jjangbaseball:52614",
@@ -4654,7 +5182,13 @@
       "lowest_total": 148000,
       "is_lowest": false,
       "brand_norm": "SSK",
-      "group_id": "glove:ZY0308"
+      "group_id": "glove:ZY0308",
+      "attrs": {
+        "glove_position": "올라운드",
+        "glove_material": "미표기",
+        "glove_tier": "티볼·입문",
+        "glove_grade": ""
+      }
     },
     {
       "id": "jjangbaseball:52610",
@@ -4705,7 +5239,13 @@
       "lowest_total": 148000,
       "is_lowest": false,
       "brand_norm": "SSK",
-      "group_id": "glove:ZY0310"
+      "group_id": "glove:ZY0310",
+      "attrs": {
+        "glove_position": "올라운드",
+        "glove_material": "미표기",
+        "glove_tier": "티볼·입문",
+        "glove_grade": ""
+      }
     },
     {
       "id": "jjangbaseball:54265",
@@ -4758,7 +5298,13 @@
       "lowest_total": 148000,
       "is_lowest": false,
       "brand_norm": "SSK",
-      "group_id": "glove:item:jjangbaseball:54265"
+      "group_id": "glove:item:jjangbaseball:54265",
+      "attrs": {
+        "glove_position": "내야",
+        "glove_material": "소가죽",
+        "glove_tier": "티볼·입문",
+        "glove_grade": ""
+      }
     },
     {
       "id": "jjangbaseball:54264",
@@ -4811,7 +5357,13 @@
       "lowest_total": 148000,
       "is_lowest": false,
       "brand_norm": "SSK",
-      "group_id": "glove:item:jjangbaseball:54264"
+      "group_id": "glove:item:jjangbaseball:54264",
+      "attrs": {
+        "glove_position": "내야",
+        "glove_material": "소가죽",
+        "glove_tier": "티볼·입문",
+        "glove_grade": ""
+      }
     },
     {
       "id": "jjangbaseball:54263",
@@ -4863,7 +5415,13 @@
       "lowest_total": 148000,
       "is_lowest": false,
       "brand_norm": "SSK",
-      "group_id": "glove:item:jjangbaseball:54263"
+      "group_id": "glove:item:jjangbaseball:54263",
+      "attrs": {
+        "glove_position": "내야",
+        "glove_material": "소가죽",
+        "glove_tier": "티볼·입문",
+        "glove_grade": ""
+      }
     },
     {
       "id": "jjangbaseball:54266",
@@ -4916,7 +5474,13 @@
       "lowest_total": 148000,
       "is_lowest": false,
       "brand_norm": "SSK",
-      "group_id": "glove:item:jjangbaseball:54266"
+      "group_id": "glove:item:jjangbaseball:54266",
+      "attrs": {
+        "glove_position": "올라운드",
+        "glove_material": "소가죽",
+        "glove_tier": "티볼·입문",
+        "glove_grade": ""
+      }
     },
     {
       "id": "jjangbaseball:54267",
@@ -4969,7 +5533,13 @@
       "lowest_total": 148000,
       "is_lowest": false,
       "brand_norm": "SSK",
-      "group_id": "glove:item:jjangbaseball:54267"
+      "group_id": "glove:item:jjangbaseball:54267",
+      "attrs": {
+        "glove_position": "올라운드",
+        "glove_material": "소가죽",
+        "glove_tier": "티볼·입문",
+        "glove_grade": ""
+      }
     },
     {
       "id": "jjangbaseball:55666",
@@ -5021,7 +5591,13 @@
       "lowest_total": 148000,
       "is_lowest": false,
       "brand_norm": "SSK",
-      "group_id": "glove:ZY0201"
+      "group_id": "glove:ZY0201",
+      "attrs": {
+        "glove_position": "올라운드",
+        "glove_material": "소가죽",
+        "glove_tier": "티볼·입문",
+        "glove_grade": "SSK 3등급"
+      }
     },
     {
       "id": "jjangbaseball:55665",
@@ -5073,7 +5649,13 @@
       "lowest_total": 148000,
       "is_lowest": false,
       "brand_norm": "SSK",
-      "group_id": "glove:ZY0209"
+      "group_id": "glove:ZY0209",
+      "attrs": {
+        "glove_position": "올라운드",
+        "glove_material": "소가죽",
+        "glove_tier": "티볼·입문",
+        "glove_grade": "SSK 3등급"
+      }
     },
     {
       "id": "jjangbaseball:55664",
@@ -5125,7 +5707,13 @@
       "lowest_total": 148000,
       "is_lowest": false,
       "brand_norm": "SSK",
-      "group_id": "glove:ZY0210"
+      "group_id": "glove:ZY0210",
+      "attrs": {
+        "glove_position": "올라운드",
+        "glove_material": "소가죽",
+        "glove_tier": "티볼·입문",
+        "glove_grade": "SSK 3등급"
+      }
     },
     {
       "id": "jjangbaseball:55661",
@@ -5177,7 +5765,13 @@
       "lowest_total": 148000,
       "is_lowest": false,
       "brand_norm": "SSK",
-      "group_id": "glove:ZY0305"
+      "group_id": "glove:ZY0305",
+      "attrs": {
+        "glove_position": "올라운드",
+        "glove_material": "소가죽",
+        "glove_tier": "티볼·입문",
+        "glove_grade": "SSK 3등급"
+      }
     },
     {
       "id": "jjangbaseball:55663",
@@ -5229,7 +5823,13 @@
       "lowest_total": 148000,
       "is_lowest": false,
       "brand_norm": "SSK",
-      "group_id": "glove:ZY0306"
+      "group_id": "glove:ZY0306",
+      "attrs": {
+        "glove_position": "올라운드",
+        "glove_material": "소가죽",
+        "glove_tier": "티볼·입문",
+        "glove_grade": "SSK 3등급"
+      }
     },
     {
       "id": "jjangbaseball:55662",
@@ -5281,7 +5881,13 @@
       "lowest_total": 148000,
       "is_lowest": false,
       "brand_norm": "SSK",
-      "group_id": "glove:ZY0307"
+      "group_id": "glove:ZY0307",
+      "attrs": {
+        "glove_position": "올라운드",
+        "glove_material": "소가죽",
+        "glove_tier": "티볼·입문",
+        "glove_grade": "SSK 3등급"
+      }
     },
     {
       "id": "jjangbaseball:55660",
@@ -5333,7 +5939,13 @@
       "lowest_total": 148000,
       "is_lowest": false,
       "brand_norm": "SSK",
-      "group_id": "glove:ZY0309"
+      "group_id": "glove:ZY0309",
+      "attrs": {
+        "glove_position": "올라운드",
+        "glove_material": "소가죽",
+        "glove_tier": "티볼·입문",
+        "glove_grade": "SSK 3등급"
+      }
     },
     {
       "id": "jjangbaseball:54994",
@@ -5384,7 +5996,13 @@
       "lowest_total": 148000,
       "is_lowest": false,
       "brand_norm": "SSK",
-      "group_id": "glove:item:jjangbaseball:54994"
+      "group_id": "glove:item:jjangbaseball:54994",
+      "attrs": {
+        "glove_position": "내야",
+        "glove_material": "소가죽",
+        "glove_tier": "티볼·입문",
+        "glove_grade": ""
+      }
     },
     {
       "id": "jjangbaseball:54993",
@@ -5435,7 +6053,13 @@
       "lowest_total": 148000,
       "is_lowest": false,
       "brand_norm": "SSK",
-      "group_id": "glove:item:jjangbaseball:54993"
+      "group_id": "glove:item:jjangbaseball:54993",
+      "attrs": {
+        "glove_position": "내야",
+        "glove_material": "소가죽",
+        "glove_tier": "티볼·입문",
+        "glove_grade": ""
+      }
     },
     {
       "id": "jjangbaseball:54992",
@@ -5486,7 +6110,13 @@
       "lowest_total": 148000,
       "is_lowest": false,
       "brand_norm": "SSK",
-      "group_id": "glove:item:jjangbaseball:54992"
+      "group_id": "glove:item:jjangbaseball:54992",
+      "attrs": {
+        "glove_position": "내야",
+        "glove_material": "소가죽",
+        "glove_tier": "티볼·입문",
+        "glove_grade": ""
+      }
     },
     {
       "id": "jjangbaseball:54996",
@@ -5537,7 +6167,13 @@
       "lowest_total": 148000,
       "is_lowest": false,
       "brand_norm": "SSK",
-      "group_id": "glove:item:jjangbaseball:54996"
+      "group_id": "glove:item:jjangbaseball:54996",
+      "attrs": {
+        "glove_position": "올라운드",
+        "glove_material": "소가죽",
+        "glove_tier": "티볼·입문",
+        "glove_grade": ""
+      }
     },
     {
       "id": "jjangbaseball:53955",
@@ -5588,7 +6224,13 @@
       "lowest_total": 175000,
       "is_lowest": false,
       "brand_norm": "롤링스",
-      "group_id": "glove:GJ6R9N6LB"
+      "group_id": "glove:GJ6R9N6LB",
+      "attrs": {
+        "glove_position": "투수·올라운드",
+        "glove_material": "천연가죽",
+        "glove_tier": "유소년·주니어",
+        "glove_grade": ""
+      }
     },
     {
       "id": "jjangbaseball:53960",
@@ -5639,7 +6281,13 @@
       "lowest_total": 175000,
       "is_lowest": false,
       "brand_norm": "롤링스",
-      "group_id": "glove:GJ6R9N6LIND"
+      "group_id": "glove:GJ6R9N6LIND",
+      "attrs": {
+        "glove_position": "투수·올라운드",
+        "glove_material": "천연가죽",
+        "glove_tier": "유소년·주니어",
+        "glove_grade": ""
+      }
     },
     {
       "id": "jjangbaseball:53956",
@@ -5691,7 +6339,13 @@
       "lowest_total": 175000,
       "is_lowest": false,
       "brand_norm": "롤링스",
-      "group_id": "glove:GJ6R9N6L1B"
+      "group_id": "glove:GJ6R9N6L1B",
+      "attrs": {
+        "glove_position": "투수·올라운드",
+        "glove_material": "천연가죽",
+        "glove_tier": "유소년·주니어",
+        "glove_grade": ""
+      }
     },
     {
       "id": "jjangbaseball:53961",
@@ -5743,7 +6397,13 @@
       "lowest_total": 175000,
       "is_lowest": false,
       "brand_norm": "롤링스",
-      "group_id": "glove:GJ6R9N6L1IND"
+      "group_id": "glove:GJ6R9N6L1IND",
+      "attrs": {
+        "glove_position": "투수·올라운드",
+        "glove_material": "천연가죽",
+        "glove_tier": "유소년·주니어",
+        "glove_grade": ""
+      }
     },
     {
       "id": "jjangbaseball:53954",
@@ -5795,7 +6455,13 @@
       "lowest_total": 175000,
       "is_lowest": false,
       "brand_norm": "롤링스",
-      "group_id": "glove:GJ6R9N8LB"
+      "group_id": "glove:GJ6R9N8LB",
+      "attrs": {
+        "glove_position": "투수·올라운드",
+        "glove_material": "천연가죽",
+        "glove_tier": "유소년·주니어",
+        "glove_grade": ""
+      }
     },
     {
       "id": "jjangbaseball:53959",
@@ -5847,7 +6513,13 @@
       "lowest_total": 175000,
       "is_lowest": false,
       "brand_norm": "롤링스",
-      "group_id": "glove:GJ6R9N8LIND"
+      "group_id": "glove:GJ6R9N8LIND",
+      "attrs": {
+        "glove_position": "투수·올라운드",
+        "glove_material": "천연가죽",
+        "glove_tier": "유소년·주니어",
+        "glove_grade": ""
+      }
     },
     {
       "id": "jjangbaseball:53958",
@@ -5899,7 +6571,13 @@
       "lowest_total": 185000,
       "is_lowest": false,
       "brand_norm": "롤링스",
-      "group_id": "glove:GJ6R93ACDSIND"
+      "group_id": "glove:GJ6R93ACDSIND",
+      "attrs": {
+        "glove_position": "1루미트",
+        "glove_material": "천연가죽",
+        "glove_tier": "유소년·주니어",
+        "glove_grade": ""
+      }
     },
     {
       "id": "jjangbaseball:53957",
@@ -5950,7 +6628,13 @@
       "lowest_total": 185000,
       "is_lowest": false,
       "brand_norm": "롤링스",
-      "group_id": "glove:GJ6R92AFSIND"
+      "group_id": "glove:GJ6R92AFSIND",
+      "attrs": {
+        "glove_position": "포수미트",
+        "glove_material": "천연가죽",
+        "glove_tier": "유소년·주니어",
+        "glove_grade": ""
+      }
     },
     {
       "id": "jjangbaseball:54426",
@@ -6001,7 +6685,13 @@
       "lowest_total": 199000,
       "is_lowest": false,
       "brand_norm": "골드",
-      "group_id": "glove:item:jjangbaseball:54426"
+      "group_id": "glove:item:jjangbaseball:54426",
+      "attrs": {
+        "glove_position": "내야",
+        "glove_material": "미표기",
+        "glove_tier": "티볼·입문",
+        "glove_grade": ""
+      }
     },
     {
       "id": "jjangbaseball:54007",
@@ -6052,7 +6742,13 @@
       "lowest_total": 206100,
       "is_lowest": false,
       "brand_norm": "미즈노",
-      "group_id": "glove:35710"
+      "group_id": "glove:35710",
+      "attrs": {
+        "glove_position": "올라운드",
+        "glove_material": "미표기",
+        "glove_tier": "유소년·주니어",
+        "glove_grade": ""
+      }
     },
     {
       "id": "jjangbaseball:54008",
@@ -6104,7 +6800,13 @@
       "lowest_total": 206100,
       "is_lowest": false,
       "brand_norm": "미즈노",
-      "group_id": "glove:35720"
+      "group_id": "glove:35720",
+      "attrs": {
+        "glove_position": "올라운드",
+        "glove_material": "소가죽",
+        "glove_tier": "유소년·주니어",
+        "glove_grade": ""
+      }
     },
     {
       "id": "jjangbaseball:54015",
@@ -6155,7 +6857,13 @@
       "lowest_total": 206100,
       "is_lowest": false,
       "brand_norm": "미즈노",
-      "group_id": "glove:item:jjangbaseball:54015"
+      "group_id": "glove:item:jjangbaseball:54015",
+      "attrs": {
+        "glove_position": "올라운드",
+        "glove_material": "미표기",
+        "glove_tier": "유소년·주니어",
+        "glove_grade": ""
+      }
     },
     {
       "id": "jjangbaseball:54009",
@@ -6207,7 +6915,13 @@
       "lowest_total": 206100,
       "is_lowest": false,
       "brand_norm": "미즈노",
-      "group_id": "glove:item:jjangbaseball:54009"
+      "group_id": "glove:item:jjangbaseball:54009",
+      "attrs": {
+        "glove_position": "올라운드",
+        "glove_material": "미표기",
+        "glove_tier": "유소년·주니어",
+        "glove_grade": ""
+      }
     },
     {
       "id": "jjangbaseball:54017",
@@ -6258,7 +6972,13 @@
       "lowest_total": 206100,
       "is_lowest": false,
       "brand_norm": "미즈노",
-      "group_id": "glove:35740"
+      "group_id": "glove:35740",
+      "attrs": {
+        "glove_position": "올라운드",
+        "glove_material": "소가죽",
+        "glove_tier": "유소년·주니어",
+        "glove_grade": ""
+      }
     },
     {
       "id": "jjangbaseball:55207",
@@ -6309,7 +7029,13 @@
       "lowest_total": 219000,
       "is_lowest": false,
       "brand_norm": "다비드",
-      "group_id": "glove:IF23"
+      "group_id": "glove:IF23",
+      "attrs": {
+        "glove_position": "내야",
+        "glove_material": "스티어",
+        "glove_tier": "유소년·주니어",
+        "glove_grade": ""
+      }
     },
     {
       "id": "jjangbaseball:52679",
@@ -6361,7 +7087,13 @@
       "lowest_total": 219000,
       "is_lowest": false,
       "brand_norm": "다비드",
-      "group_id": "glove:AP41"
+      "group_id": "glove:AP41",
+      "attrs": {
+        "glove_position": "투수",
+        "glove_material": "미표기",
+        "glove_tier": "유소년·주니어",
+        "glove_grade": ""
+      }
     },
     {
       "id": "jjangbaseball:54571",
@@ -6413,7 +7145,13 @@
       "lowest_total": 224100,
       "is_lowest": false,
       "brand_norm": "미즈노",
-      "group_id": "glove:item:jjangbaseball:54571"
+      "group_id": "glove:item:jjangbaseball:54571",
+      "attrs": {
+        "glove_position": "올라운드",
+        "glove_material": "소가죽",
+        "glove_tier": "유소년·주니어",
+        "glove_grade": ""
+      }
     },
     {
       "id": "jjangbaseball:54572",
@@ -6465,7 +7203,13 @@
       "lowest_total": 224100,
       "is_lowest": false,
       "brand_norm": "미즈노",
-      "group_id": "glove:item:jjangbaseball:54572"
+      "group_id": "glove:item:jjangbaseball:54572",
+      "attrs": {
+        "glove_position": "올라운드",
+        "glove_material": "소가죽",
+        "glove_tier": "유소년·주니어",
+        "glove_grade": ""
+      }
     },
     {
       "id": "jjangbaseball:54569",
@@ -6516,7 +7260,13 @@
       "lowest_total": 224100,
       "is_lowest": false,
       "brand_norm": "미즈노",
-      "group_id": "glove:item:jjangbaseball:54569"
+      "group_id": "glove:item:jjangbaseball:54569",
+      "attrs": {
+        "glove_position": "올라운드",
+        "glove_material": "소가죽",
+        "glove_tier": "유소년·주니어",
+        "glove_grade": ""
+      }
     },
     {
       "id": "jjangbaseball:54570",
@@ -6567,7 +7317,13 @@
       "lowest_total": 224100,
       "is_lowest": false,
       "brand_norm": "미즈노",
-      "group_id": "glove:item:jjangbaseball:54570"
+      "group_id": "glove:item:jjangbaseball:54570",
+      "attrs": {
+        "glove_position": "올라운드",
+        "glove_material": "소가죽",
+        "glove_tier": "유소년·주니어",
+        "glove_grade": ""
+      }
     },
     {
       "id": "jjangbaseball:54567",
@@ -6618,7 +7374,13 @@
       "lowest_total": 224100,
       "is_lowest": false,
       "brand_norm": "미즈노",
-      "group_id": "glove:item:jjangbaseball:54567"
+      "group_id": "glove:item:jjangbaseball:54567",
+      "attrs": {
+        "glove_position": "올라운드",
+        "glove_material": "소가죽",
+        "glove_tier": "유소년·주니어",
+        "glove_grade": ""
+      }
     },
     {
       "id": "jjangbaseball:54568",
@@ -6669,7 +7431,13 @@
       "lowest_total": 224100,
       "is_lowest": false,
       "brand_norm": "미즈노",
-      "group_id": "glove:item:jjangbaseball:54568"
+      "group_id": "glove:item:jjangbaseball:54568",
+      "attrs": {
+        "glove_position": "올라운드",
+        "glove_material": "소가죽",
+        "glove_tier": "유소년·주니어",
+        "glove_grade": ""
+      }
     },
     {
       "id": "jjangbaseball:52604",
@@ -6720,7 +7488,13 @@
       "lowest_total": 235000,
       "is_lowest": false,
       "brand_norm": "구보타슬러거",
-      "group_id": "glove:KSNJ4A"
+      "group_id": "glove:KSNJ4A",
+      "attrs": {
+        "glove_position": "올라운드",
+        "glove_material": "천연가죽",
+        "glove_tier": "유소년·주니어",
+        "glove_grade": ""
+      }
     },
     {
       "id": "jjangbaseball:55657",
@@ -6771,7 +7545,13 @@
       "lowest_total": 250000,
       "is_lowest": false,
       "brand_norm": "SSK",
-      "group_id": "glove:AJB3"
+      "group_id": "glove:AJB3",
+      "attrs": {
+        "glove_position": "내야",
+        "glove_material": "스티어",
+        "glove_tier": "상급·프로",
+        "glove_grade": "SSK 1등급"
+      }
     },
     {
       "id": "jjangbaseball:55656",
@@ -6822,7 +7602,13 @@
       "lowest_total": 250000,
       "is_lowest": false,
       "brand_norm": "SSK",
-      "group_id": "glove:AJB4"
+      "group_id": "glove:AJB4",
+      "attrs": {
+        "glove_position": "올라운드",
+        "glove_material": "스티어",
+        "glove_tier": "상급·프로",
+        "glove_grade": "SSK 1등급"
+      }
     },
     {
       "id": "jjangbaseball:54180",
@@ -6873,7 +7659,13 @@
       "lowest_total": 251100,
       "is_lowest": false,
       "brand_norm": "미즈노",
-      "group_id": "glove:35500"
+      "group_id": "glove:35500",
+      "attrs": {
+        "glove_position": "올라운드",
+        "glove_material": "소가죽",
+        "glove_tier": "유소년·주니어",
+        "glove_grade": ""
+      }
     },
     {
       "id": "jjangbaseball:54179",
@@ -6925,7 +7717,13 @@
       "lowest_total": 251100,
       "is_lowest": false,
       "brand_norm": "미즈노",
-      "group_id": "glove:35510"
+      "group_id": "glove:35510",
+      "attrs": {
+        "glove_position": "올라운드",
+        "glove_material": "소가죽",
+        "glove_tier": "유소년·주니어",
+        "glove_grade": ""
+      }
     },
     {
       "id": "jjangbaseball:54186",
@@ -6977,7 +7775,13 @@
       "lowest_total": 251100,
       "is_lowest": false,
       "brand_norm": "미즈노",
-      "group_id": "glove:35520"
+      "group_id": "glove:35520",
+      "attrs": {
+        "glove_position": "올라운드",
+        "glove_material": "소가죽",
+        "glove_tier": "유소년·주니어",
+        "glove_grade": ""
+      }
     },
     {
       "id": "jjangbaseball:54185",
@@ -7028,7 +7832,13 @@
       "lowest_total": 251100,
       "is_lowest": false,
       "brand_norm": "미즈노",
-      "group_id": "glove:35530"
+      "group_id": "glove:35530",
+      "attrs": {
+        "glove_position": "올라운드",
+        "glove_material": "소가죽",
+        "glove_tier": "유소년·주니어",
+        "glove_grade": ""
+      }
     },
     {
       "id": "jjangbaseball:54175",
@@ -7079,7 +7889,13 @@
       "lowest_total": 251100,
       "is_lowest": false,
       "brand_norm": "미즈노",
-      "group_id": "glove:35540"
+      "group_id": "glove:35540",
+      "attrs": {
+        "glove_position": "올라운드",
+        "glove_material": "미표기",
+        "glove_tier": "유소년·주니어",
+        "glove_grade": ""
+      }
     },
     {
       "id": "jjangbaseball:54178",
@@ -7131,7 +7947,13 @@
       "lowest_total": 251100,
       "is_lowest": false,
       "brand_norm": "미즈노",
-      "group_id": "glove:35550"
+      "group_id": "glove:35550",
+      "attrs": {
+        "glove_position": "올라운드",
+        "glove_material": "소가죽",
+        "glove_tier": "유소년·주니어",
+        "glove_grade": ""
+      }
     },
     {
       "id": "jjangbaseball:52618",
@@ -7182,7 +8004,13 @@
       "lowest_total": 290000,
       "is_lowest": false,
       "brand_norm": "SSK",
-      "group_id": "glove:PEJ4SP"
+      "group_id": "glove:PEJ4SP",
+      "attrs": {
+        "glove_position": "내야",
+        "glove_material": "미표기",
+        "glove_tier": "상급·프로",
+        "glove_grade": ""
+      }
     },
     {
       "id": "jjangbaseball:54630",
@@ -7233,7 +8061,13 @@
       "lowest_total": 290000,
       "is_lowest": false,
       "brand_norm": "SSK",
-      "group_id": "glove:PJB4"
+      "group_id": "glove:PJB4",
+      "attrs": {
+        "glove_position": "올라운드",
+        "glove_material": "소가죽",
+        "glove_tier": "상급·프로",
+        "glove_grade": "SSK 최고등급"
+      }
     },
     {
       "id": "jjangbaseball:54631",
@@ -7284,7 +8118,13 @@
       "lowest_total": 290000,
       "is_lowest": false,
       "brand_norm": "SSK",
-      "group_id": "glove:PJB6"
+      "group_id": "glove:PJB6",
+      "attrs": {
+        "glove_position": "투수",
+        "glove_material": "미표기",
+        "glove_tier": "상급·프로",
+        "glove_grade": "SSK 최고등급"
+      }
     },
     {
       "id": "yagooshop:1000019498",
@@ -7335,7 +8175,13 @@
       "lowest_total": 42000,
       "is_lowest": false,
       "brand_norm": "KBO",
-      "group_id": "glove:item:yagooshop:1000019498"
+      "group_id": "glove:item:yagooshop:1000019498",
+      "attrs": {
+        "glove_position": "미표기",
+        "glove_material": "합성가죽",
+        "glove_tier": "유소년·주니어",
+        "glove_grade": ""
+      }
     },
     {
       "id": "yagooshop:1000019497",
@@ -7386,7 +8232,13 @@
       "lowest_total": 42000,
       "is_lowest": false,
       "brand_norm": "KBO",
-      "group_id": "glove:item:yagooshop:1000019497"
+      "group_id": "glove:item:yagooshop:1000019497",
+      "attrs": {
+        "glove_position": "미표기",
+        "glove_material": "합성가죽",
+        "glove_tier": "유소년·주니어",
+        "glove_grade": ""
+      }
     },
     {
       "id": "yagooshop:1000019511",
@@ -7437,7 +8289,13 @@
       "lowest_total": 48000,
       "is_lowest": false,
       "brand_norm": "윌슨",
-      "group_id": "glove:WBG00901RT10"
+      "group_id": "glove:WBG00901RT10",
+      "attrs": {
+        "glove_position": "티볼",
+        "glove_material": "미표기",
+        "glove_tier": "티볼·입문",
+        "glove_grade": ""
+      }
     },
     {
       "id": "yagooshop:1000019510",
@@ -7488,7 +8346,13 @@
       "lowest_total": 48000,
       "is_lowest": false,
       "brand_norm": "윌슨",
-      "group_id": "glove:WBG00801RT10"
+      "group_id": "glove:WBG00801RT10",
+      "attrs": {
+        "glove_position": "티볼",
+        "glove_material": "미표기",
+        "glove_tier": "티볼·입문",
+        "glove_grade": ""
+      }
     },
     {
       "id": "yagooshop:1000019496",
@@ -7539,7 +8403,13 @@
       "lowest_total": 59000,
       "is_lowest": false,
       "brand_norm": "KBO",
-      "group_id": "glove:item:yagooshop:1000019496"
+      "group_id": "glove:item:yagooshop:1000019496",
+      "attrs": {
+        "glove_position": "미표기",
+        "glove_material": "돈피",
+        "glove_tier": "유소년·주니어",
+        "glove_grade": ""
+      }
     },
     {
       "id": "yagooshop:1000019495",
@@ -7590,7 +8460,13 @@
       "lowest_total": 59000,
       "is_lowest": false,
       "brand_norm": "KBO",
-      "group_id": "glove:item:yagooshop:1000019495"
+      "group_id": "glove:item:yagooshop:1000019495",
+      "attrs": {
+        "glove_position": "미표기",
+        "glove_material": "돈피",
+        "glove_tier": "유소년·주니어",
+        "glove_grade": ""
+      }
     },
     {
       "id": "yagooshop:1000019811",
@@ -7641,7 +8517,13 @@
       "lowest_total": 79000,
       "is_lowest": false,
       "brand_norm": "모리모토",
-      "group_id": "glove:M70033GR"
+      "group_id": "glove:M70033GR",
+      "attrs": {
+        "glove_position": "포수미트",
+        "glove_material": "돈피",
+        "glove_tier": "유소년·주니어",
+        "glove_grade": ""
+      }
     },
     {
       "id": "yagooshop:1000019815",
@@ -7692,7 +8574,13 @@
       "lowest_total": 79000,
       "is_lowest": false,
       "brand_norm": "모리모토",
-      "group_id": "glove:M70033NVOR"
+      "group_id": "glove:M70033NVOR",
+      "attrs": {
+        "glove_position": "포수미트",
+        "glove_material": "돈피",
+        "glove_tier": "유소년·주니어",
+        "glove_grade": ""
+      }
     },
     {
       "id": "yagooshop:1000019819",
@@ -7743,7 +8631,13 @@
       "lowest_total": 79000,
       "is_lowest": false,
       "brand_norm": "모리모토",
-      "group_id": "glove:M70033NVBD"
+      "group_id": "glove:M70033NVBD",
+      "attrs": {
+        "glove_position": "포수미트",
+        "glove_material": "돈피",
+        "glove_tier": "유소년·주니어",
+        "glove_grade": ""
+      }
     },
     {
       "id": "yagooshop:1000019813",
@@ -7794,7 +8688,13 @@
       "lowest_total": 79000,
       "is_lowest": false,
       "brand_norm": "모리모토",
-      "group_id": "glove:M70033BDSCR"
+      "group_id": "glove:M70033BDSCR",
+      "attrs": {
+        "glove_position": "포수미트",
+        "glove_material": "돈피",
+        "glove_tier": "유소년·주니어",
+        "glove_grade": ""
+      }
     },
     {
       "id": "yagooshop:1000019812",
@@ -7845,7 +8745,13 @@
       "lowest_total": 79000,
       "is_lowest": false,
       "brand_norm": "모리모토",
-      "group_id": "glove:M70033BDMT"
+      "group_id": "glove:M70033BDMT",
+      "attrs": {
+        "glove_position": "포수미트",
+        "glove_material": "돈피",
+        "glove_tier": "유소년·주니어",
+        "glove_grade": ""
+      }
     },
     {
       "id": "yagooshop:1000019816",
@@ -7896,7 +8802,13 @@
       "lowest_total": 79000,
       "is_lowest": false,
       "brand_norm": "모리모토",
-      "group_id": "glove:M70033BWBD"
+      "group_id": "glove:M70033BWBD",
+      "attrs": {
+        "glove_position": "포수미트",
+        "glove_material": "돈피",
+        "glove_tier": "유소년·주니어",
+        "glove_grade": ""
+      }
     },
     {
       "id": "yagooshop:1000019818",
@@ -7947,7 +8859,13 @@
       "lowest_total": 79000,
       "is_lowest": false,
       "brand_norm": "모리모토",
-      "group_id": "glove:M70033RBBD"
+      "group_id": "glove:M70033RBBD",
+      "attrs": {
+        "glove_position": "포수미트",
+        "glove_material": "돈피",
+        "glove_tier": "유소년·주니어",
+        "glove_grade": ""
+      }
     },
     {
       "id": "yagooshop:1000019817",
@@ -7998,7 +8916,13 @@
       "lowest_total": 79000,
       "is_lowest": false,
       "brand_norm": "모리모토",
-      "group_id": "glove:M70033SBBD"
+      "group_id": "glove:M70033SBBD",
+      "attrs": {
+        "glove_position": "포수미트",
+        "glove_material": "돈피",
+        "glove_tier": "유소년·주니어",
+        "glove_grade": ""
+      }
     },
     {
       "id": "yagooshop:1000019814",
@@ -8049,7 +8973,13 @@
       "lowest_total": 79000,
       "is_lowest": false,
       "brand_norm": "모리모토",
-      "group_id": "glove:M70033PPBD"
+      "group_id": "glove:M70033PPBD",
+      "attrs": {
+        "glove_position": "포수미트",
+        "glove_material": "돈피",
+        "glove_tier": "유소년·주니어",
+        "glove_grade": ""
+      }
     },
     {
       "id": "yagooshop:1000019810",
@@ -8100,7 +9030,13 @@
       "lowest_total": 79000,
       "is_lowest": false,
       "brand_norm": "모리모토",
-      "group_id": "glove:M70033WHRB"
+      "group_id": "glove:M70033WHRB",
+      "attrs": {
+        "glove_position": "포수미트",
+        "glove_material": "돈피",
+        "glove_tier": "유소년·주니어",
+        "glove_grade": ""
+      }
     },
     {
       "id": "yagooshop:1000018390",
@@ -8155,7 +9091,13 @@
       "lowest_total": 103000,
       "is_lowest": false,
       "brand_norm": "SSK",
-      "group_id": "glove:ANY2641"
+      "group_id": "glove:ANY2641",
+      "attrs": {
+        "glove_position": "올라운드",
+        "glove_material": "미표기",
+        "glove_tier": "유소년·주니어",
+        "glove_grade": ""
+      }
     },
     {
       "id": "yagooshop:1000018389",
@@ -8210,7 +9152,13 @@
       "lowest_total": 103000,
       "is_lowest": false,
       "brand_norm": "SSK",
-      "group_id": "glove:ANY2637"
+      "group_id": "glove:ANY2637",
+      "attrs": {
+        "glove_position": "올라운드",
+        "glove_material": "미표기",
+        "glove_tier": "유소년·주니어",
+        "glove_grade": ""
+      }
     },
     {
       "id": "yagooshop:1000019500",
@@ -8263,7 +9211,13 @@
       "lowest_total": 125000,
       "is_lowest": false,
       "brand_norm": "윌슨",
-      "group_id": "glove:WBG08401RT105"
+      "group_id": "glove:WBG08401RT105",
+      "attrs": {
+        "glove_position": "내야",
+        "glove_material": "미표기",
+        "glove_tier": "티볼·입문",
+        "glove_grade": ""
+      }
     },
     {
       "id": "yagooshop:1000019502",
@@ -8315,7 +9269,13 @@
       "lowest_total": 125000,
       "is_lowest": false,
       "brand_norm": "윌슨",
-      "group_id": "glove:WBG08601RT115"
+      "group_id": "glove:WBG08601RT115",
+      "attrs": {
+        "glove_position": "내야",
+        "glove_material": "미표기",
+        "glove_tier": "티볼·입문",
+        "glove_grade": ""
+      }
     },
     {
       "id": "yagooshop:1000019501",
@@ -8367,7 +9327,13 @@
       "lowest_total": 125000,
       "is_lowest": false,
       "brand_norm": "윌슨",
-      "group_id": "glove:WBG08501RT11"
+      "group_id": "glove:WBG08501RT11",
+      "attrs": {
+        "glove_position": "내야",
+        "glove_material": "미표기",
+        "glove_tier": "티볼·입문",
+        "glove_grade": ""
+      }
     },
     {
       "id": "yagooshop:1000019503",
@@ -8419,7 +9385,13 @@
       "lowest_total": 125000,
       "is_lowest": false,
       "brand_norm": "윌슨",
-      "group_id": "glove:WBG08701RT12"
+      "group_id": "glove:WBG08701RT12",
+      "attrs": {
+        "glove_position": "내야",
+        "glove_material": "미표기",
+        "glove_tier": "티볼·입문",
+        "glove_grade": ""
+      }
     },
     {
       "id": "yagooshop:1000019504",
@@ -8471,7 +9443,13 @@
       "lowest_total": 125000,
       "is_lowest": false,
       "brand_norm": "윌슨",
-      "group_id": "glove:WBG08801RT125"
+      "group_id": "glove:WBG08801RT125",
+      "attrs": {
+        "glove_position": "외야",
+        "glove_material": "미표기",
+        "glove_tier": "티볼·입문",
+        "glove_grade": ""
+      }
     },
     {
       "id": "yagooshop:1000019505",
@@ -8522,7 +9500,13 @@
       "lowest_total": 125000,
       "is_lowest": false,
       "brand_norm": "윌슨",
-      "group_id": "glove:WBG08901RT32"
+      "group_id": "glove:WBG08901RT32",
+      "attrs": {
+        "glove_position": "포수미트",
+        "glove_material": "미표기",
+        "glove_tier": "티볼·입문",
+        "glove_grade": ""
+      }
     },
     {
       "id": "yagooshop:1000019307",
@@ -8573,7 +9557,13 @@
       "lowest_total": 148000,
       "is_lowest": false,
       "brand_norm": "SSK",
-      "group_id": "glove:item:yagooshop:1000019307"
+      "group_id": "glove:item:yagooshop:1000019307",
+      "attrs": {
+        "glove_position": "1루미트",
+        "glove_material": "미표기",
+        "glove_tier": "티볼·입문",
+        "glove_grade": ""
+      }
     },
     {
       "id": "yagooshop:1000018459",
@@ -8624,7 +9614,13 @@
       "lowest_total": 148000,
       "is_lowest": false,
       "brand_norm": "SSK",
-      "group_id": "glove:item:yagooshop:1000018459"
+      "group_id": "glove:item:yagooshop:1000018459",
+      "attrs": {
+        "glove_position": "1루미트",
+        "glove_material": "미표기",
+        "glove_tier": "티볼·입문",
+        "glove_grade": ""
+      }
     },
     {
       "id": "yagooshop:1000019304",
@@ -8675,7 +9671,13 @@
       "lowest_total": 148000,
       "is_lowest": false,
       "brand_norm": "SSK",
-      "group_id": "glove:item:yagooshop:1000019304"
+      "group_id": "glove:item:yagooshop:1000019304",
+      "attrs": {
+        "glove_position": "내야",
+        "glove_material": "미표기",
+        "glove_tier": "티볼·입문",
+        "glove_grade": ""
+      }
     },
     {
       "id": "yagooshop:1000018455",
@@ -8728,7 +9730,13 @@
       "lowest_total": 148000,
       "is_lowest": false,
       "brand_norm": "SSK",
-      "group_id": "glove:item:yagooshop:1000018455"
+      "group_id": "glove:item:yagooshop:1000018455",
+      "attrs": {
+        "glove_position": "내야",
+        "glove_material": "미표기",
+        "glove_tier": "티볼·입문",
+        "glove_grade": ""
+      }
     },
     {
       "id": "yagooshop:1000019296",
@@ -8779,7 +9787,13 @@
       "lowest_total": 148000,
       "is_lowest": false,
       "brand_norm": "SSK",
-      "group_id": "glove:item:yagooshop:1000019296"
+      "group_id": "glove:item:yagooshop:1000019296",
+      "attrs": {
+        "glove_position": "내야",
+        "glove_material": "미표기",
+        "glove_tier": "티볼·입문",
+        "glove_grade": ""
+      }
     },
     {
       "id": "yagooshop:1000018454",
@@ -8831,7 +9845,13 @@
       "lowest_total": 148000,
       "is_lowest": false,
       "brand_norm": "SSK",
-      "group_id": "glove:item:yagooshop:1000018454"
+      "group_id": "glove:item:yagooshop:1000018454",
+      "attrs": {
+        "glove_position": "내야",
+        "glove_material": "미표기",
+        "glove_tier": "티볼·입문",
+        "glove_grade": ""
+      }
     },
     {
       "id": "yagooshop:1000019306",
@@ -8882,7 +9902,13 @@
       "lowest_total": 148000,
       "is_lowest": false,
       "brand_norm": "SSK",
-      "group_id": "glove:item:yagooshop:1000019306"
+      "group_id": "glove:item:yagooshop:1000019306",
+      "attrs": {
+        "glove_position": "내야",
+        "glove_material": "미표기",
+        "glove_tier": "티볼·입문",
+        "glove_grade": ""
+      }
     },
     {
       "id": "yagooshop:1000018453",
@@ -8934,7 +9960,13 @@
       "lowest_total": 148000,
       "is_lowest": false,
       "brand_norm": "SSK",
-      "group_id": "glove:item:yagooshop:1000018453"
+      "group_id": "glove:item:yagooshop:1000018453",
+      "attrs": {
+        "glove_position": "내야",
+        "glove_material": "미표기",
+        "glove_tier": "티볼·입문",
+        "glove_grade": ""
+      }
     },
     {
       "id": "yagooshop:1000019300",
@@ -8985,7 +10017,13 @@
       "lowest_total": 148000,
       "is_lowest": false,
       "brand_norm": "SSK",
-      "group_id": "glove:item:yagooshop:1000019300"
+      "group_id": "glove:item:yagooshop:1000019300",
+      "attrs": {
+        "glove_position": "올라운드",
+        "glove_material": "미표기",
+        "glove_tier": "티볼·입문",
+        "glove_grade": ""
+      }
     },
     {
       "id": "yagooshop:1000018457",
@@ -9038,7 +10076,13 @@
       "lowest_total": 148000,
       "is_lowest": false,
       "brand_norm": "SSK",
-      "group_id": "glove:item:yagooshop:1000018457"
+      "group_id": "glove:item:yagooshop:1000018457",
+      "attrs": {
+        "glove_position": "올라운드",
+        "glove_material": "미표기",
+        "glove_tier": "티볼·입문",
+        "glove_grade": ""
+      }
     },
     {
       "id": "yagooshop:1000018456",
@@ -9091,7 +10135,13 @@
       "lowest_total": 148000,
       "is_lowest": false,
       "brand_norm": "SSK",
-      "group_id": "glove:WJG424"
+      "group_id": "glove:WJG424",
+      "attrs": {
+        "glove_position": "올라운드",
+        "glove_material": "미표기",
+        "glove_tier": "티볼·입문",
+        "glove_grade": ""
+      }
     },
     {
       "id": "yagooshop:1000019308",
@@ -9142,7 +10192,13 @@
       "lowest_total": 148000,
       "is_lowest": false,
       "brand_norm": "SSK",
-      "group_id": "glove:WJM124"
+      "group_id": "glove:WJM124",
+      "attrs": {
+        "glove_position": "포수미트",
+        "glove_material": "미표기",
+        "glove_tier": "티볼·입문",
+        "glove_grade": ""
+      }
     },
     {
       "id": "yagooshop:1000018857",
@@ -9193,7 +10249,13 @@
       "lowest_total": 199000,
       "is_lowest": false,
       "brand_norm": "제트",
-      "group_id": "glove:BPGK7115"
+      "group_id": "glove:BPGK7115",
+      "attrs": {
+        "glove_position": "내야",
+        "glove_material": "미표기",
+        "glove_tier": "유소년·주니어",
+        "glove_grade": ""
+      }
     },
     {
       "id": "yagooshop:1000018858",
@@ -9244,7 +10306,13 @@
       "lowest_total": 199000,
       "is_lowest": false,
       "brand_norm": "제트",
-      "group_id": "glove:BPGK7125"
+      "group_id": "glove:BPGK7125",
+      "attrs": {
+        "glove_position": "내야",
+        "glove_material": "미표기",
+        "glove_tier": "유소년·주니어",
+        "glove_grade": ""
+      }
     },
     {
       "id": "yagooshop:1000018861",
@@ -9296,7 +10364,13 @@
       "lowest_total": 199000,
       "is_lowest": false,
       "brand_norm": "제트",
-      "group_id": "glove:BPGK7137"
+      "group_id": "glove:BPGK7137",
+      "attrs": {
+        "glove_position": "외야",
+        "glove_material": "미표기",
+        "glove_tier": "유소년·주니어",
+        "glove_grade": ""
+      }
     },
     {
       "id": "yagooshop:1000018859",
@@ -9348,7 +10422,13 @@
       "lowest_total": 199000,
       "is_lowest": false,
       "brand_norm": "제트",
-      "group_id": "glove:BPGK7127"
+      "group_id": "glove:BPGK7127",
+      "attrs": {
+        "glove_position": "외야",
+        "glove_material": "미표기",
+        "glove_tier": "유소년·주니어",
+        "glove_grade": ""
+      }
     },
     {
       "id": "yagooshop:1000018856",
@@ -9399,7 +10479,13 @@
       "lowest_total": 199000,
       "is_lowest": false,
       "brand_norm": "제트",
-      "group_id": "glove:BPGK7111"
+      "group_id": "glove:BPGK7111",
+      "attrs": {
+        "glove_position": "투수·올라운드",
+        "glove_material": "미표기",
+        "glove_tier": "유소년·주니어",
+        "glove_grade": ""
+      }
     },
     {
       "id": "yagooshop:1000018862",
@@ -9450,7 +10536,13 @@
       "lowest_total": 199000,
       "is_lowest": false,
       "brand_norm": "제트",
-      "group_id": "glove:BPGK7155"
+      "group_id": "glove:BPGK7155",
+      "attrs": {
+        "glove_position": "투수·올라운드",
+        "glove_material": "미표기",
+        "glove_tier": "유소년·주니어",
+        "glove_grade": ""
+      }
     },
     {
       "id": "yagooshop:1000018863",
@@ -9501,7 +10593,13 @@
       "lowest_total": 199000,
       "is_lowest": false,
       "brand_norm": "제트",
-      "group_id": "glove:BPGK7165"
+      "group_id": "glove:BPGK7165",
+      "attrs": {
+        "glove_position": "투수·올라운드",
+        "glove_material": "미표기",
+        "glove_tier": "유소년·주니어",
+        "glove_grade": ""
+      }
     },
     {
       "id": "yagooshop:1000019927",
@@ -9552,7 +10650,13 @@
       "lowest_total": 209000,
       "is_lowest": false,
       "brand_norm": "스사노",
-      "group_id": "glove:SUPEP52"
+      "group_id": "glove:SUPEP52",
+      "attrs": {
+        "glove_position": "투수",
+        "glove_material": "미표기",
+        "glove_tier": "상급·프로",
+        "glove_grade": ""
+      }
     },
     {
       "id": "yagooshop:1000018796",
@@ -9604,7 +10708,13 @@
       "lowest_total": 224100,
       "is_lowest": false,
       "brand_norm": "미즈노",
-      "group_id": "glove:1AJGY356107080"
+      "group_id": "glove:1AJGY356107080",
+      "attrs": {
+        "glove_position": "내야",
+        "glove_material": "미표기",
+        "glove_tier": "유소년·주니어",
+        "glove_grade": ""
+      }
     },
     {
       "id": "yagooshop:1000018794",
@@ -9655,7 +10765,13 @@
       "lowest_total": 224100,
       "is_lowest": false,
       "brand_norm": "미즈노",
-      "group_id": "glove:1AJGY356007080"
+      "group_id": "glove:1AJGY356007080",
+      "attrs": {
+        "glove_position": "내야",
+        "glove_material": "미표기",
+        "glove_tier": "유소년·주니어",
+        "glove_grade": ""
+      }
     },
     {
       "id": "yagooshop:1000018793",
@@ -9706,7 +10822,13 @@
       "lowest_total": 224100,
       "is_lowest": false,
       "brand_norm": "미즈노",
-      "group_id": "glove:1AJGY3560009"
+      "group_id": "glove:1AJGY3560009",
+      "attrs": {
+        "glove_position": "내야",
+        "glove_material": "미표기",
+        "glove_tier": "유소년·주니어",
+        "glove_grade": ""
+      }
     },
     {
       "id": "yagooshop:1000018798",
@@ -9757,7 +10879,13 @@
       "lowest_total": 224100,
       "is_lowest": false,
       "brand_norm": "미즈노",
-      "group_id": "glove:1AJGY356207080"
+      "group_id": "glove:1AJGY356207080",
+      "attrs": {
+        "glove_position": "올라운드",
+        "glove_material": "미표기",
+        "glove_tier": "유소년·주니어",
+        "glove_grade": ""
+      }
     },
     {
       "id": "yagooshop:1000018800",
@@ -9808,7 +10936,13 @@
       "lowest_total": 224100,
       "is_lowest": false,
       "brand_norm": "미즈노",
-      "group_id": "glove:1AJGY356307080"
+      "group_id": "glove:1AJGY356307080",
+      "attrs": {
+        "glove_position": "외야",
+        "glove_material": "미표기",
+        "glove_tier": "유소년·주니어",
+        "glove_grade": ""
+      }
     },
     {
       "id": "yagooshop:1000018799",
@@ -9859,7 +10993,13 @@
       "lowest_total": 224100,
       "is_lowest": false,
       "brand_norm": "미즈노",
-      "group_id": "glove:1AJGY3563009"
+      "group_id": "glove:1AJGY3563009",
+      "attrs": {
+        "glove_position": "외야",
+        "glove_material": "미표기",
+        "glove_tier": "유소년·주니어",
+        "glove_grade": ""
+      }
     },
     {
       "id": "yagooshop:1000018797",
@@ -9910,7 +11050,13 @@
       "lowest_total": 224100,
       "is_lowest": false,
       "brand_norm": "미즈노",
-      "group_id": "glove:1AJGY3562009"
+      "group_id": "glove:1AJGY3562009",
+      "attrs": {
+        "glove_position": "외야",
+        "glove_material": "미표기",
+        "glove_tier": "유소년·주니어",
+        "glove_grade": ""
+      }
     },
     {
       "id": "yagooshop:1000019953",
@@ -9961,7 +11107,13 @@
       "lowest_total": 249000,
       "is_lowest": false,
       "brand_norm": "타마자와",
-      "group_id": "glove:TGJ800G"
+      "group_id": "glove:TGJ800G",
+      "attrs": {
+        "glove_position": "내야",
+        "glove_material": "스티어",
+        "glove_tier": "유소년·주니어",
+        "glove_grade": ""
+      }
     },
     {
       "id": "yagooshop:1000019932",
@@ -10012,7 +11164,13 @@
       "lowest_total": 250000,
       "is_lowest": false,
       "brand_norm": "SSK",
-      "group_id": "glove:AJB3"
+      "group_id": "glove:AJB3",
+      "attrs": {
+        "glove_position": "내야",
+        "glove_material": "미표기",
+        "glove_tier": "상급·프로",
+        "glove_grade": ""
+      }
     },
     {
       "id": "yagooshop:1000019931",
@@ -10063,7 +11221,13 @@
       "lowest_total": 250000,
       "is_lowest": false,
       "brand_norm": "SSK",
-      "group_id": "glove:AJB4"
+      "group_id": "glove:AJB4",
+      "attrs": {
+        "glove_position": "올라운드",
+        "glove_material": "미표기",
+        "glove_tier": "상급·프로",
+        "glove_grade": ""
+      }
     },
     {
       "id": "yagooshop:1000019930",
@@ -10114,7 +11278,13 @@
       "lowest_total": 270000,
       "is_lowest": false,
       "brand_norm": "SSK",
-      "group_id": "glove:AJBM1"
+      "group_id": "glove:AJBM1",
+      "attrs": {
+        "glove_position": "포수미트",
+        "glove_material": "미표기",
+        "glove_tier": "상급·프로",
+        "glove_grade": ""
+      }
     },
     {
       "id": "yagooshop:1000018920",
@@ -10165,7 +11335,13 @@
       "lowest_total": 290000,
       "is_lowest": false,
       "brand_norm": "SSK",
-      "group_id": "glove:PJB6"
+      "group_id": "glove:PJB6",
+      "attrs": {
+        "glove_position": "투수·올라운드",
+        "glove_material": "미표기",
+        "glove_tier": "상급·프로",
+        "glove_grade": ""
+      }
     },
     {
       "id": "yagooshop:1000018918",
@@ -10216,7 +11392,13 @@
       "lowest_total": 290000,
       "is_lowest": false,
       "brand_norm": "SSK",
-      "group_id": "glove:PJB4"
+      "group_id": "glove:PJB4",
+      "attrs": {
+        "glove_position": "투수·올라운드",
+        "glove_material": "미표기",
+        "glove_tier": "상급·프로",
+        "glove_grade": ""
+      }
     },
     {
       "id": "yagooshop:1000018919",
@@ -10267,7 +11449,13 @@
       "lowest_total": 320000,
       "is_lowest": false,
       "brand_norm": "SSK",
-      "group_id": "glove:PJBM1"
+      "group_id": "glove:PJBM1",
+      "attrs": {
+        "glove_position": "포수미트",
+        "glove_material": "미표기",
+        "glove_tier": "상급·프로",
+        "glove_grade": ""
+      }
     },
     {
       "id": "yagooshop:1000019955",
@@ -10318,7 +11506,13 @@
       "lowest_total": 339000,
       "is_lowest": false,
       "brand_norm": "타마자와",
-      "group_id": "glove:TG11AD"
+      "group_id": "glove:TG11AD",
+      "attrs": {
+        "glove_position": "투수",
+        "glove_material": "미표기",
+        "glove_tier": "미표기",
+        "glove_grade": ""
+      }
     },
     {
       "id": "yagooshop:1000019952",
@@ -10364,7 +11558,13 @@
       "lowest_total": 379000,
       "is_lowest": false,
       "brand_norm": "타마자와",
-      "group_id": "glove:TG919AD"
+      "group_id": "glove:TG919AD",
+      "attrs": {
+        "glove_position": "외야",
+        "glove_material": "스티어",
+        "glove_tier": "미표기",
+        "glove_grade": ""
+      }
     },
     {
       "id": "yagooshop:1000019530",
@@ -10422,7 +11622,13 @@
       "lowest_total": 390000,
       "is_lowest": false,
       "brand_norm": "알티스",
-      "group_id": "glove:item:yagooshop:1000019530"
+      "group_id": "glove:item:yagooshop:1000019530",
+      "attrs": {
+        "glove_position": "내야",
+        "glove_material": "스티어",
+        "glove_tier": "유소년·주니어",
+        "glove_grade": ""
+      }
     },
     {
       "id": "yagooshop:1000019513",
@@ -10480,7 +11686,13 @@
       "lowest_total": 390000,
       "is_lowest": false,
       "brand_norm": "알티스",
-      "group_id": "glove:item:yagooshop:1000019513"
+      "group_id": "glove:item:yagooshop:1000019513",
+      "attrs": {
+        "glove_position": "내야",
+        "glove_material": "스티어",
+        "glove_tier": "유소년·주니어",
+        "glove_grade": ""
+      }
     },
     {
       "id": "yagooshop:1000019959",
@@ -10531,7 +11743,13 @@
       "lowest_total": 477000,
       "is_lowest": false,
       "brand_norm": "제트",
-      "group_id": "glove:item:yagooshop:1000019959"
+      "group_id": "glove:item:yagooshop:1000019959",
+      "attrs": {
+        "glove_position": "투수·올라운드",
+        "glove_material": "스티어",
+        "glove_tier": "상급·프로",
+        "glove_grade": ""
+      }
     },
     {
       "id": "yagooshop:1000019960",
@@ -10582,7 +11800,13 @@
       "lowest_total": 477000,
       "is_lowest": false,
       "brand_norm": "제트",
-      "group_id": "glove:item:yagooshop:1000019960"
+      "group_id": "glove:item:yagooshop:1000019960",
+      "attrs": {
+        "glove_position": "1루미트",
+        "glove_material": "스티어",
+        "glove_tier": "상급·프로",
+        "glove_grade": ""
+      }
     },
     {
       "id": "yagooshop:1000019966",
@@ -10633,7 +11857,13 @@
       "lowest_total": 477000,
       "is_lowest": false,
       "brand_norm": "제트",
-      "group_id": "glove:item:yagooshop:1000019966"
+      "group_id": "glove:item:yagooshop:1000019966",
+      "attrs": {
+        "glove_position": "내야",
+        "glove_material": "스티어",
+        "glove_tier": "상급·프로",
+        "glove_grade": ""
+      }
     },
     {
       "id": "yagooshop:1000019957",
@@ -10684,7 +11914,13 @@
       "lowest_total": 477000,
       "is_lowest": false,
       "brand_norm": "제트",
-      "group_id": "glove:item:yagooshop:1000019957"
+      "group_id": "glove:item:yagooshop:1000019957",
+      "attrs": {
+        "glove_position": "투수·올라운드",
+        "glove_material": "스티어",
+        "glove_tier": "상급·프로",
+        "glove_grade": ""
+      }
     },
     {
       "id": "yagooshop:1000019961",
@@ -10735,7 +11971,13 @@
       "lowest_total": 477000,
       "is_lowest": false,
       "brand_norm": "제트",
-      "group_id": "glove:item:yagooshop:1000019961"
+      "group_id": "glove:item:yagooshop:1000019961",
+      "attrs": {
+        "glove_position": "내야",
+        "glove_material": "스티어",
+        "glove_tier": "상급·프로",
+        "glove_grade": ""
+      }
     },
     {
       "id": "yagooshop:1000019965",
@@ -10786,7 +12028,13 @@
       "lowest_total": 477000,
       "is_lowest": false,
       "brand_norm": "제트",
-      "group_id": "glove:item:yagooshop:1000019965"
+      "group_id": "glove:item:yagooshop:1000019965",
+      "attrs": {
+        "glove_position": "내야",
+        "glove_material": "스티어",
+        "glove_tier": "상급·프로",
+        "glove_grade": ""
+      }
     },
     {
       "id": "yagooshop:1000019958",
@@ -10837,7 +12085,13 @@
       "lowest_total": 477000,
       "is_lowest": false,
       "brand_norm": "제트",
-      "group_id": "glove:item:yagooshop:1000019958"
+      "group_id": "glove:item:yagooshop:1000019958",
+      "attrs": {
+        "glove_position": "투수·올라운드",
+        "glove_material": "스티어",
+        "glove_tier": "상급·프로",
+        "glove_grade": ""
+      }
     },
     {
       "id": "yagooshop:1000019926",
@@ -10888,7 +12142,13 @@
       "lowest_total": 609000,
       "is_lowest": false,
       "brand_norm": "타마자와",
-      "group_id": "glove:TUG05DX"
+      "group_id": "glove:TUG05DX",
+      "attrs": {
+        "glove_position": "내야",
+        "glove_material": "미표기",
+        "glove_tier": "미표기",
+        "glove_grade": ""
+      }
     },
     {
       "id": "baseballmeta:1000001951",
@@ -10937,7 +12197,8 @@
       "lowest_total": 11000,
       "is_lowest": false,
       "brand_norm": "데상트",
-      "group_id": "gloves:S8126WGL04"
+      "group_id": "gloves:S8126WGL04",
+      "attrs": {}
     },
     {
       "id": "baseballmeta:1000002181",
@@ -10986,7 +12247,8 @@
       "lowest_total": 28000,
       "is_lowest": false,
       "brand_norm": "스파이더",
-      "group_id": "gloves:item:baseballmeta:1000002181"
+      "group_id": "gloves:item:baseballmeta:1000002181",
+      "attrs": {}
     },
     {
       "id": "baseballmeta:1000001833",
@@ -11035,7 +12297,8 @@
       "lowest_total": 29000,
       "is_lowest": false,
       "brand_norm": "브렛",
-      "group_id": "gloves:item:baseballmeta:1000001833"
+      "group_id": "gloves:item:baseballmeta:1000001833",
+      "attrs": {}
     },
     {
       "id": "baseballmeta:1000002805",
@@ -11087,7 +12350,8 @@
       "lowest_total": 29000,
       "is_lowest": false,
       "brand_norm": "브렛",
-      "group_id": "gloves:item:baseballmeta:1000002805"
+      "group_id": "gloves:item:baseballmeta:1000002805",
+      "attrs": {}
     },
     {
       "id": "baseballmeta:1000002807",
@@ -11140,7 +12404,8 @@
       "lowest_total": 29000,
       "is_lowest": false,
       "brand_norm": "브렛",
-      "group_id": "gloves:item:baseballmeta:1000002807"
+      "group_id": "gloves:item:baseballmeta:1000002807",
+      "attrs": {}
     },
     {
       "id": "baseballmeta:1000002806",
@@ -11192,7 +12457,8 @@
       "lowest_total": 29000,
       "is_lowest": false,
       "brand_norm": "브렛",
-      "group_id": "gloves:item:baseballmeta:1000002806"
+      "group_id": "gloves:item:baseballmeta:1000002806",
+      "attrs": {}
     },
     {
       "id": "baseballmeta:1000002183",
@@ -11241,7 +12507,8 @@
       "lowest_total": 29000,
       "is_lowest": false,
       "brand_norm": "스파이더",
-      "group_id": "gloves:item:baseballmeta:1000002183"
+      "group_id": "gloves:item:baseballmeta:1000002183",
+      "attrs": {}
     },
     {
       "id": "baseballmeta:1000002242",
@@ -11299,7 +12566,8 @@
       "lowest_total": 32000,
       "is_lowest": false,
       "brand_norm": "아곤",
-      "group_id": "gloves:item:baseballmeta:1000002242"
+      "group_id": "gloves:item:baseballmeta:1000002242",
+      "attrs": {}
     },
     {
       "id": "baseballmeta:1000002243",
@@ -11356,7 +12624,8 @@
       "lowest_total": 32000,
       "is_lowest": false,
       "brand_norm": "아곤",
-      "group_id": "gloves:item:baseballmeta:1000002243"
+      "group_id": "gloves:item:baseballmeta:1000002243",
+      "attrs": {}
     },
     {
       "id": "baseballmeta:1000002239",
@@ -11413,7 +12682,8 @@
       "lowest_total": 32000,
       "is_lowest": false,
       "brand_norm": "아곤",
-      "group_id": "gloves:item:baseballmeta:1000002239"
+      "group_id": "gloves:item:baseballmeta:1000002239",
+      "attrs": {}
     },
     {
       "id": "baseballmeta:1000002240",
@@ -11470,7 +12740,8 @@
       "lowest_total": 32000,
       "is_lowest": false,
       "brand_norm": "아곤",
-      "group_id": "gloves:item:baseballmeta:1000002240"
+      "group_id": "gloves:item:baseballmeta:1000002240",
+      "attrs": {}
     },
     {
       "id": "baseballmeta:1000002241",
@@ -11528,7 +12799,8 @@
       "lowest_total": 32000,
       "is_lowest": false,
       "brand_norm": "아곤",
-      "group_id": "gloves:item:baseballmeta:1000002241"
+      "group_id": "gloves:item:baseballmeta:1000002241",
+      "attrs": {}
     },
     {
       "id": "baseballmeta:1000002244",
@@ -11585,7 +12857,8 @@
       "lowest_total": 32000,
       "is_lowest": false,
       "brand_norm": "아곤",
-      "group_id": "gloves:item:baseballmeta:1000002244"
+      "group_id": "gloves:item:baseballmeta:1000002244",
+      "attrs": {}
     },
     {
       "id": "baseballmeta:1000002822",
@@ -11636,7 +12909,8 @@
       "lowest_total": 35000,
       "is_lowest": false,
       "brand_norm": "마루치",
-      "group_id": "gloves:item:baseballmeta:1000002822"
+      "group_id": "gloves:item:baseballmeta:1000002822",
+      "attrs": {}
     },
     {
       "id": "baseballmeta:1000002820",
@@ -11687,7 +12961,8 @@
       "lowest_total": 35000,
       "is_lowest": false,
       "brand_norm": "마루치",
-      "group_id": "gloves:item:baseballmeta:1000002820"
+      "group_id": "gloves:item:baseballmeta:1000002820",
+      "attrs": {}
     },
     {
       "id": "baseballmeta:1000002819",
@@ -11739,7 +13014,8 @@
       "lowest_total": 35000,
       "is_lowest": false,
       "brand_norm": "마루치",
-      "group_id": "gloves:item:baseballmeta:1000002819"
+      "group_id": "gloves:item:baseballmeta:1000002819",
+      "attrs": {}
     },
     {
       "id": "baseballmeta:1000002812",
@@ -11790,7 +13066,8 @@
       "lowest_total": 35000,
       "is_lowest": false,
       "brand_norm": "마루치",
-      "group_id": "gloves:item:baseballmeta:1000002812"
+      "group_id": "gloves:item:baseballmeta:1000002812",
+      "attrs": {}
     },
     {
       "id": "baseballmeta:1000002809",
@@ -11841,7 +13118,8 @@
       "lowest_total": 35000,
       "is_lowest": false,
       "brand_norm": "마루치",
-      "group_id": "gloves:item:baseballmeta:1000002809"
+      "group_id": "gloves:item:baseballmeta:1000002809",
+      "attrs": {}
     },
     {
       "id": "baseballmeta:1000002808",
@@ -11892,7 +13170,8 @@
       "lowest_total": 35000,
       "is_lowest": false,
       "brand_norm": "마루치",
-      "group_id": "gloves:item:baseballmeta:1000002808"
+      "group_id": "gloves:item:baseballmeta:1000002808",
+      "attrs": {}
     },
     {
       "id": "baseballmeta:1000002182",
@@ -11941,7 +13220,8 @@
       "lowest_total": 35000,
       "is_lowest": false,
       "brand_norm": "스파이더",
-      "group_id": "gloves:item:baseballmeta:1000002182"
+      "group_id": "gloves:item:baseballmeta:1000002182",
+      "attrs": {}
     },
     {
       "id": "baseballmeta:1000002824",
@@ -11993,7 +13273,8 @@
       "lowest_total": 36000,
       "is_lowest": false,
       "brand_norm": "마루치",
-      "group_id": "gloves:item:baseballmeta:1000002824"
+      "group_id": "gloves:item:baseballmeta:1000002824",
+      "attrs": {}
     },
     {
       "id": "baseballmeta:1000002830",
@@ -12044,7 +13325,8 @@
       "lowest_total": 36000,
       "is_lowest": false,
       "brand_norm": "마루치",
-      "group_id": "gloves:item:baseballmeta:1000002830"
+      "group_id": "gloves:item:baseballmeta:1000002830",
+      "attrs": {}
     },
     {
       "id": "baseballmeta:1000002828",
@@ -12095,7 +13377,8 @@
       "lowest_total": 36000,
       "is_lowest": false,
       "brand_norm": "마루치",
-      "group_id": "gloves:item:baseballmeta:1000002828"
+      "group_id": "gloves:item:baseballmeta:1000002828",
+      "attrs": {}
     },
     {
       "id": "baseballmeta:1000002832",
@@ -12147,7 +13430,8 @@
       "lowest_total": 36000,
       "is_lowest": false,
       "brand_norm": "마루치",
-      "group_id": "gloves:item:baseballmeta:1000002832"
+      "group_id": "gloves:item:baseballmeta:1000002832",
+      "attrs": {}
     },
     {
       "id": "baseballmeta:1000002826",
@@ -12199,7 +13483,8 @@
       "lowest_total": 36000,
       "is_lowest": false,
       "brand_norm": "마루치",
-      "group_id": "gloves:item:baseballmeta:1000002826"
+      "group_id": "gloves:item:baseballmeta:1000002826",
+      "attrs": {}
     },
     {
       "id": "baseballmeta:1000002823",
@@ -12251,7 +13536,8 @@
       "lowest_total": 36000,
       "is_lowest": false,
       "brand_norm": "마루치",
-      "group_id": "gloves:item:baseballmeta:1000002823"
+      "group_id": "gloves:item:baseballmeta:1000002823",
+      "attrs": {}
     },
     {
       "id": "baseballmeta:1000002802",
@@ -12303,7 +13589,8 @@
       "lowest_total": 38000,
       "is_lowest": false,
       "brand_norm": "롤링스",
-      "group_id": "gloves:item:baseballmeta:1000002802"
+      "group_id": "gloves:item:baseballmeta:1000002802",
+      "attrs": {}
     },
     {
       "id": "baseballmeta:1000002803",
@@ -12355,7 +13642,8 @@
       "lowest_total": 38000,
       "is_lowest": false,
       "brand_norm": "롤링스",
-      "group_id": "gloves:item:baseballmeta:1000002803"
+      "group_id": "gloves:item:baseballmeta:1000002803",
+      "attrs": {}
     },
     {
       "id": "baseballmeta:1000002804",
@@ -12407,7 +13695,8 @@
       "lowest_total": 38000,
       "is_lowest": false,
       "brand_norm": "롤링스",
-      "group_id": "gloves:item:baseballmeta:1000002804"
+      "group_id": "gloves:item:baseballmeta:1000002804",
+      "attrs": {}
     },
     {
       "id": "baseballmeta:1000001472",
@@ -12456,7 +13745,8 @@
       "lowest_total": 38000,
       "is_lowest": false,
       "brand_norm": "프로-스펙스",
-      "group_id": "gloves:item:baseballmeta:1000001472"
+      "group_id": "gloves:item:baseballmeta:1000001472",
+      "attrs": {}
     },
     {
       "id": "baseballmeta:1000001728",
@@ -12494,7 +13784,8 @@
       "lowest_total": 38100,
       "is_lowest": false,
       "brand_norm": "미즈노",
-      "group_id": "gloves:04162"
+      "group_id": "gloves:04162",
+      "attrs": {}
     },
     {
       "id": "baseballmeta:1000001748",
@@ -12532,7 +13823,8 @@
       "lowest_total": 38100,
       "is_lowest": false,
       "brand_norm": "미즈노",
-      "group_id": "gloves:14001"
+      "group_id": "gloves:14001",
+      "attrs": {}
     },
     {
       "id": "baseballmeta:1000001266",
@@ -12581,7 +13873,8 @@
       "lowest_total": 50700,
       "is_lowest": false,
       "brand_norm": "미즈노",
-      "group_id": "gloves:1EJEY563"
+      "group_id": "gloves:1EJEY563",
+      "attrs": {}
     },
     {
       "id": "baseballmeta:1000001625",
@@ -12636,7 +13929,8 @@
       "lowest_total": 52000,
       "is_lowest": false,
       "brand_norm": "나이키",
-      "group_id": "gloves:IO1757729"
+      "group_id": "gloves:IO1757729",
+      "attrs": {}
     },
     {
       "id": "baseballmeta:1000001623",
@@ -12690,7 +13984,8 @@
       "lowest_total": 52000,
       "is_lowest": false,
       "brand_norm": "나이키",
-      "group_id": "gloves:IO1757131"
+      "group_id": "gloves:IO1757131",
+      "attrs": {}
     },
     {
       "id": "baseballmeta:1000001624",
@@ -12745,7 +14040,8 @@
       "lowest_total": 52000,
       "is_lowest": false,
       "brand_norm": "나이키",
-      "group_id": "gloves:IO1757145"
+      "group_id": "gloves:IO1757145",
+      "attrs": {}
     },
     {
       "id": "baseballmeta:1000001622",
@@ -12799,7 +14095,8 @@
       "lowest_total": 52000,
       "is_lowest": false,
       "brand_norm": "나이키",
-      "group_id": "gloves:IO1757126"
+      "group_id": "gloves:IO1757126",
+      "attrs": {}
     },
     {
       "id": "baseballmeta:1000002081",
@@ -12848,7 +14145,8 @@
       "lowest_total": 55000,
       "is_lowest": false,
       "brand_norm": "윌비플레이",
-      "group_id": "gloves:item:baseballmeta:1000002081"
+      "group_id": "gloves:item:baseballmeta:1000002081",
+      "attrs": {}
     },
     {
       "id": "baseballmeta:1000001268",
@@ -12897,7 +14195,8 @@
       "lowest_total": 116100,
       "is_lowest": false,
       "brand_norm": "미즈노",
-      "group_id": "gloves:1EJEA555"
+      "group_id": "gloves:1EJEA555",
+      "attrs": {}
     },
     {
       "id": "baseballmeta:1000001632",
@@ -12950,7 +14249,8 @@
       "lowest_total": 139000,
       "is_lowest": false,
       "brand_norm": "나이키",
-      "group_id": "gloves:FV5474138"
+      "group_id": "gloves:FV5474138",
+      "attrs": {}
     },
     {
       "id": "jjangbaseball:55205",
@@ -13002,7 +14302,8 @@
       "lowest_total": 29800,
       "is_lowest": false,
       "brand_norm": "SSK",
-      "group_id": "gloves:KTNW"
+      "group_id": "gloves:KTNW",
+      "attrs": {}
     },
     {
       "id": "jjangbaseball:54751",
@@ -13042,7 +14343,8 @@
       "lowest_total": 41500,
       "is_lowest": false,
       "brand_norm": "미즈노",
-      "group_id": "gloves:04305"
+      "group_id": "gloves:04305",
+      "attrs": {}
     },
     {
       "id": "jjangbaseball:54752",
@@ -13082,7 +14384,8 @@
       "lowest_total": 41500,
       "is_lowest": false,
       "brand_norm": "미즈노",
-      "group_id": "gloves:04339"
+      "group_id": "gloves:04339",
+      "attrs": {}
     },
     {
       "id": "jjangbaseball:55445",
@@ -13133,7 +14436,8 @@
       "lowest_total": 41800,
       "is_lowest": false,
       "brand_norm": "골드이스트",
-      "group_id": "gloves:item:jjangbaseball:55445"
+      "group_id": "gloves:item:jjangbaseball:55445",
+      "attrs": {}
     },
     {
       "id": "jjangbaseball:55443",
@@ -13184,7 +14488,8 @@
       "lowest_total": 41800,
       "is_lowest": false,
       "brand_norm": "골드이스트",
-      "group_id": "gloves:item:jjangbaseball:55443"
+      "group_id": "gloves:item:jjangbaseball:55443",
+      "attrs": {}
     },
     {
       "id": "jjangbaseball:55444",
@@ -13235,7 +14540,8 @@
       "lowest_total": 41800,
       "is_lowest": false,
       "brand_norm": "골드이스트",
-      "group_id": "gloves:item:jjangbaseball:55444"
+      "group_id": "gloves:item:jjangbaseball:55444",
+      "attrs": {}
     },
     {
       "id": "jjangbaseball:55322",
@@ -13285,7 +14591,8 @@
       "lowest_total": 49000,
       "is_lowest": false,
       "brand_norm": "나이키",
-      "group_id": "gloves:IO1757517"
+      "group_id": "gloves:IO1757517",
+      "attrs": {}
     },
     {
       "id": "jjangbaseball:54560",
@@ -13333,7 +14640,8 @@
       "lowest_total": 62100,
       "is_lowest": false,
       "brand_norm": "미즈노",
-      "group_id": "gloves:58201"
+      "group_id": "gloves:58201",
+      "attrs": {}
     },
     {
       "id": "jjangbaseball:54559",
@@ -13381,7 +14689,8 @@
       "lowest_total": 62100,
       "is_lowest": false,
       "brand_norm": "미즈노",
-      "group_id": "gloves:58245"
+      "group_id": "gloves:58245",
+      "attrs": {}
     },
     {
       "id": "jjangbaseball:54558",
@@ -13429,7 +14738,8 @@
       "lowest_total": 62100,
       "is_lowest": false,
       "brand_norm": "미즈노",
-      "group_id": "gloves:58254"
+      "group_id": "gloves:58254",
+      "attrs": {}
     },
     {
       "id": "jjangbaseball:54557",
@@ -13477,7 +14787,8 @@
       "lowest_total": 62100,
       "is_lowest": false,
       "brand_norm": "미즈노",
-      "group_id": "gloves:58262"
+      "group_id": "gloves:58262",
+      "attrs": {}
     },
     {
       "id": "jjangbaseball:55321",
@@ -13528,7 +14839,8 @@
       "lowest_total": 69000,
       "is_lowest": false,
       "brand_norm": "나이키",
-      "group_id": "gloves:IO1758412"
+      "group_id": "gloves:IO1758412",
+      "attrs": {}
     },
     {
       "id": "jjangbaseball:55690",
@@ -13576,7 +14888,8 @@
       "lowest_total": 79000,
       "is_lowest": false,
       "brand_norm": "프랭클린",
-      "group_id": "gloves:BB10174067"
+      "group_id": "gloves:BB10174067",
+      "attrs": {}
     },
     {
       "id": "jjangbaseball:55688",
@@ -13624,7 +14937,8 @@
       "lowest_total": 79000,
       "is_lowest": false,
       "brand_norm": "프랭클린",
-      "group_id": "gloves:BB10165170"
+      "group_id": "gloves:BB10165170",
+      "attrs": {}
     },
     {
       "id": "jjangbaseball:55689",
@@ -13672,7 +14986,8 @@
       "lowest_total": 79000,
       "is_lowest": false,
       "brand_norm": "프랭클린",
-      "group_id": "gloves:BB10174066"
+      "group_id": "gloves:BB10174066",
+      "attrs": {}
     },
     {
       "id": "jjangbaseball:55063",
@@ -13720,7 +15035,8 @@
       "lowest_total": 80000,
       "is_lowest": false,
       "brand_norm": "미즈노",
-      "group_id": "gloves:58009"
+      "group_id": "gloves:58009",
+      "attrs": {}
     },
     {
       "id": "jjangbaseball:55064",
@@ -13768,7 +15084,8 @@
       "lowest_total": 80000,
       "is_lowest": false,
       "brand_norm": "미즈노",
-      "group_id": "gloves:58027"
+      "group_id": "gloves:58027",
+      "attrs": {}
     },
     {
       "id": "jjangbaseball:55065",
@@ -13816,7 +15133,8 @@
       "lowest_total": 80000,
       "is_lowest": false,
       "brand_norm": "미즈노",
-      "group_id": "gloves:58045"
+      "group_id": "gloves:58045",
+      "attrs": {}
     },
     {
       "id": "jjangbaseball:54242",
@@ -13866,7 +15184,8 @@
       "lowest_total": 89000,
       "is_lowest": false,
       "brand_norm": "JAX",
-      "group_id": "gloves:item:jjangbaseball:54242"
+      "group_id": "gloves:item:jjangbaseball:54242",
+      "attrs": {}
     },
     {
       "id": "jjangbaseball:54750",
@@ -13915,7 +15234,8 @@
       "lowest_total": 107000,
       "is_lowest": false,
       "brand_norm": "미즈노",
-      "group_id": "gloves:57939"
+      "group_id": "gloves:57939",
+      "attrs": {}
     },
     {
       "id": "jjangbaseball:54745",
@@ -13965,7 +15285,8 @@
       "lowest_total": 107000,
       "is_lowest": false,
       "brand_norm": "미즈노",
-      "group_id": "gloves:26001"
+      "group_id": "gloves:26001",
+      "attrs": {}
     },
     {
       "id": "jjangbaseball:54746",
@@ -14013,7 +15334,8 @@
       "lowest_total": 107000,
       "is_lowest": false,
       "brand_norm": "미즈노",
-      "group_id": "gloves:57821"
+      "group_id": "gloves:57821",
+      "attrs": {}
     },
     {
       "id": "jjangbaseball:54748",
@@ -14061,7 +15383,8 @@
       "lowest_total": 107000,
       "is_lowest": false,
       "brand_norm": "미즈노",
-      "group_id": "gloves:57835"
+      "group_id": "gloves:57835",
+      "attrs": {}
     },
     {
       "id": "jjangbaseball:54747",
@@ -14110,7 +15433,8 @@
       "lowest_total": 107000,
       "is_lowest": false,
       "brand_norm": "미즈노",
-      "group_id": "gloves:57854"
+      "group_id": "gloves:57854",
+      "attrs": {}
     },
     {
       "id": "jjangbaseball:54749",
@@ -14159,7 +15483,8 @@
       "lowest_total": 107000,
       "is_lowest": false,
       "brand_norm": "미즈노",
-      "group_id": "gloves:57864"
+      "group_id": "gloves:57864",
+      "attrs": {}
     },
     {
       "id": "jjangbaseball:54243",
@@ -14209,7 +15534,8 @@
       "lowest_total": 109000,
       "is_lowest": false,
       "brand_norm": "JAX",
-      "group_id": "gloves:item:jjangbaseball:54243"
+      "group_id": "gloves:item:jjangbaseball:54243",
+      "attrs": {}
     },
     {
       "id": "jjangbaseball:54241",
@@ -14259,7 +15585,8 @@
       "lowest_total": 109000,
       "is_lowest": false,
       "brand_norm": "JAX",
-      "group_id": "gloves:item:jjangbaseball:54241"
+      "group_id": "gloves:item:jjangbaseball:54241",
+      "attrs": {}
     },
     {
       "id": "jjangbaseball:55588",
@@ -14309,7 +15636,8 @@
       "lowest_total": 109000,
       "is_lowest": false,
       "brand_norm": "JAX",
-      "group_id": "gloves:item:jjangbaseball:55588"
+      "group_id": "gloves:item:jjangbaseball:55588",
+      "attrs": {}
     },
     {
       "id": "jjangbaseball:55593",
@@ -14359,7 +15687,8 @@
       "lowest_total": 109000,
       "is_lowest": false,
       "brand_norm": "JAX",
-      "group_id": "gloves:item:jjangbaseball:55593"
+      "group_id": "gloves:item:jjangbaseball:55593",
+      "attrs": {}
     },
     {
       "id": "jjangbaseball:55594",
@@ -14408,7 +15737,8 @@
       "lowest_total": 109000,
       "is_lowest": false,
       "brand_norm": "JAX",
-      "group_id": "gloves:item:jjangbaseball:55594"
+      "group_id": "gloves:item:jjangbaseball:55594",
+      "attrs": {}
     },
     {
       "id": "jjangbaseball:55589",
@@ -14457,7 +15787,8 @@
       "lowest_total": 109000,
       "is_lowest": false,
       "brand_norm": "JAX",
-      "group_id": "gloves:item:jjangbaseball:55589"
+      "group_id": "gloves:item:jjangbaseball:55589",
+      "attrs": {}
     },
     {
       "id": "jjangbaseball:55590",
@@ -14506,7 +15837,8 @@
       "lowest_total": 109000,
       "is_lowest": false,
       "brand_norm": "JAX",
-      "group_id": "gloves:item:jjangbaseball:55590"
+      "group_id": "gloves:item:jjangbaseball:55590",
+      "attrs": {}
     },
     {
       "id": "jjangbaseball:55591",
@@ -14556,7 +15888,8 @@
       "lowest_total": 109000,
       "is_lowest": false,
       "brand_norm": "JAX",
-      "group_id": "gloves:item:jjangbaseball:55591"
+      "group_id": "gloves:item:jjangbaseball:55591",
+      "attrs": {}
     },
     {
       "id": "jjangbaseball:55592",
@@ -14606,7 +15939,8 @@
       "lowest_total": 109000,
       "is_lowest": false,
       "brand_norm": "JAX",
-      "group_id": "gloves:item:jjangbaseball:55592"
+      "group_id": "gloves:item:jjangbaseball:55592",
+      "attrs": {}
     },
     {
       "id": "jjangbaseball:55320",
@@ -14657,7 +15991,8 @@
       "lowest_total": 109000,
       "is_lowest": false,
       "brand_norm": "나이키",
-      "group_id": "gloves:JA1144094"
+      "group_id": "gloves:JA1144094",
+      "attrs": {}
     },
     {
       "id": "jjangbaseball:54519",
@@ -14706,7 +16041,8 @@
       "lowest_total": 121500,
       "is_lowest": false,
       "brand_norm": "미즈노",
-      "group_id": "gloves:57605"
+      "group_id": "gloves:57605",
+      "attrs": {}
     },
     {
       "id": "jjangbaseball:54520",
@@ -14755,7 +16091,8 @@
       "lowest_total": 121500,
       "is_lowest": false,
       "brand_norm": "미즈노",
-      "group_id": "gloves:57609"
+      "group_id": "gloves:57609",
+      "attrs": {}
     },
     {
       "id": "jjangbaseball:54521",
@@ -14804,7 +16141,8 @@
       "lowest_total": 121500,
       "is_lowest": false,
       "brand_norm": "미즈노",
-      "group_id": "gloves:57627"
+      "group_id": "gloves:57627",
+      "attrs": {}
     },
     {
       "id": "jjangbaseball:54522",
@@ -14853,7 +16191,8 @@
       "lowest_total": 121500,
       "is_lowest": false,
       "brand_norm": "미즈노",
-      "group_id": "gloves:57645"
+      "group_id": "gloves:57645",
+      "attrs": {}
     },
     {
       "id": "jjangbaseball:55691",
@@ -14901,7 +16240,8 @@
       "lowest_total": 179000,
       "is_lowest": false,
       "brand_norm": "프랭클린",
-      "group_id": "gloves:BB10142099"
+      "group_id": "gloves:BB10142099",
+      "attrs": {}
     },
     {
       "id": "yagooshop:1000019637",
@@ -14950,7 +16290,8 @@
       "lowest_total": 22500,
       "is_lowest": false,
       "brand_norm": "원에이티",
-      "group_id": "gloves:item:yagooshop:1000019637"
+      "group_id": "gloves:item:yagooshop:1000019637",
+      "attrs": {}
     },
     {
       "id": "yagooshop:1000019570",
@@ -15001,7 +16342,8 @@
       "lowest_total": 28000,
       "is_lowest": false,
       "brand_norm": "모리모토",
-      "group_id": "gloves:item:yagooshop:1000019570"
+      "group_id": "gloves:item:yagooshop:1000019570",
+      "attrs": {}
     },
     {
       "id": "yagooshop:1000019569",
@@ -15052,7 +16394,8 @@
       "lowest_total": 28000,
       "is_lowest": false,
       "brand_norm": "모리모토",
-      "group_id": "gloves:item:yagooshop:1000019569"
+      "group_id": "gloves:item:yagooshop:1000019569",
+      "attrs": {}
     },
     {
       "id": "yagooshop:1000019571",
@@ -15103,7 +16446,8 @@
       "lowest_total": 28000,
       "is_lowest": false,
       "brand_norm": "모리모토",
-      "group_id": "gloves:item:yagooshop:1000019571"
+      "group_id": "gloves:item:yagooshop:1000019571",
+      "attrs": {}
     },
     {
       "id": "yagooshop:1000019839",
@@ -15148,7 +16492,8 @@
       "lowest_total": 30000,
       "is_lowest": false,
       "brand_norm": "SSK",
-      "group_id": "gloves:KTNW"
+      "group_id": "gloves:KTNW",
+      "attrs": {}
     },
     {
       "id": "yagooshop:1000019573",
@@ -15200,7 +16545,8 @@
       "lowest_total": 38000,
       "is_lowest": false,
       "brand_norm": "모리모토",
-      "group_id": "gloves:item:yagooshop:1000019573"
+      "group_id": "gloves:item:yagooshop:1000019573",
+      "attrs": {}
     },
     {
       "id": "yagooshop:1000019572",
@@ -15251,7 +16597,8 @@
       "lowest_total": 38000,
       "is_lowest": false,
       "brand_norm": "모리모토",
-      "group_id": "gloves:item:yagooshop:1000019572"
+      "group_id": "gloves:item:yagooshop:1000019572",
+      "attrs": {}
     },
     {
       "id": "yagooshop:1000019044",
@@ -15291,7 +16638,8 @@
       "lowest_total": 41700,
       "is_lowest": false,
       "brand_norm": "미즈노",
-      "group_id": "gloves:04305"
+      "group_id": "gloves:04305",
+      "attrs": {}
     },
     {
       "id": "yagooshop:1000019045",
@@ -15331,7 +16679,8 @@
       "lowest_total": 41700,
       "is_lowest": false,
       "brand_norm": "미즈노",
-      "group_id": "gloves:04339"
+      "group_id": "gloves:04339",
+      "attrs": {}
     },
     {
       "id": "yagooshop:1000018871",
@@ -15382,7 +16731,8 @@
       "lowest_total": 48000,
       "is_lowest": false,
       "brand_norm": "모리모토",
-      "group_id": "gloves:MBTG291"
+      "group_id": "gloves:MBTG291",
+      "attrs": {}
     },
     {
       "id": "yagooshop:1000019532",
@@ -15424,7 +16774,8 @@
       "lowest_total": 49000,
       "is_lowest": false,
       "brand_norm": "나이키",
-      "group_id": "gloves:IO1758412"
+      "group_id": "gloves:IO1758412",
+      "attrs": {}
     },
     {
       "id": "yagooshop:1000018806",
@@ -15472,7 +16823,8 @@
       "lowest_total": 62100,
       "is_lowest": false,
       "brand_norm": "미즈노",
-      "group_id": "gloves:58245"
+      "group_id": "gloves:58245",
+      "attrs": {}
     },
     {
       "id": "yagooshop:1000018807",
@@ -15520,7 +16872,8 @@
       "lowest_total": 62100,
       "is_lowest": false,
       "brand_norm": "미즈노",
-      "group_id": "gloves:58201"
+      "group_id": "gloves:58201",
+      "attrs": {}
     },
     {
       "id": "yagooshop:1000018808",
@@ -15568,7 +16921,8 @@
       "lowest_total": 62100,
       "is_lowest": false,
       "brand_norm": "미즈노",
-      "group_id": "gloves:58254"
+      "group_id": "gloves:58254",
+      "attrs": {}
     },
     {
       "id": "yagooshop:1000019533",
@@ -15610,7 +16964,8 @@
       "lowest_total": 69000,
       "is_lowest": false,
       "brand_norm": "나이키",
-      "group_id": "gloves:IO1757517"
+      "group_id": "gloves:IO1757517",
+      "attrs": {}
     },
     {
       "id": "yagooshop:1000019175",
@@ -15655,7 +17010,8 @@
       "lowest_total": 71100,
       "is_lowest": false,
       "brand_norm": "아디다스",
-      "group_id": "gloves:FK1557"
+      "group_id": "gloves:FK1557",
+      "attrs": {}
     },
     {
       "id": "yagooshop:1000019334",
@@ -15703,7 +17059,8 @@
       "lowest_total": 80100,
       "is_lowest": false,
       "brand_norm": "미즈노",
-      "group_id": "gloves:58009"
+      "group_id": "gloves:58009",
+      "attrs": {}
     },
     {
       "id": "yagooshop:1000019333",
@@ -15751,7 +17108,8 @@
       "lowest_total": 80100,
       "is_lowest": false,
       "brand_norm": "미즈노",
-      "group_id": "gloves:58027"
+      "group_id": "gloves:58027",
+      "attrs": {}
     },
     {
       "id": "yagooshop:1000019335",
@@ -15800,7 +17158,8 @@
       "lowest_total": 80100,
       "is_lowest": false,
       "brand_norm": "미즈노",
-      "group_id": "gloves:58045"
+      "group_id": "gloves:58045",
+      "attrs": {}
     },
     {
       "id": "yagooshop:1000019043",
@@ -15850,7 +17209,8 @@
       "lowest_total": 107100,
       "is_lowest": false,
       "brand_norm": "미즈노",
-      "group_id": "gloves:57939"
+      "group_id": "gloves:57939",
+      "attrs": {}
     },
     {
       "id": "yagooshop:1000019038",
@@ -15900,7 +17260,8 @@
       "lowest_total": 107100,
       "is_lowest": false,
       "brand_norm": "미즈노",
-      "group_id": "gloves:26001"
+      "group_id": "gloves:26001",
+      "attrs": {}
     },
     {
       "id": "yagooshop:1000019041",
@@ -15948,7 +17309,8 @@
       "lowest_total": 107100,
       "is_lowest": false,
       "brand_norm": "미즈노",
-      "group_id": "gloves:57835"
+      "group_id": "gloves:57835",
+      "attrs": {}
     },
     {
       "id": "yagooshop:1000019039",
@@ -15996,7 +17358,8 @@
       "lowest_total": 107100,
       "is_lowest": false,
       "brand_norm": "미즈노",
-      "group_id": "gloves:57821"
+      "group_id": "gloves:57821",
+      "attrs": {}
     },
     {
       "id": "yagooshop:1000019040",
@@ -16045,7 +17408,8 @@
       "lowest_total": 107100,
       "is_lowest": false,
       "brand_norm": "미즈노",
-      "group_id": "gloves:57854"
+      "group_id": "gloves:57854",
+      "attrs": {}
     },
     {
       "id": "yagooshop:1000019042",
@@ -16094,7 +17458,8 @@
       "lowest_total": 107100,
       "is_lowest": false,
       "brand_norm": "미즈노",
-      "group_id": "gloves:57864"
+      "group_id": "gloves:57864",
+      "attrs": {}
     },
     {
       "id": "yagooshop:1000019531",
@@ -16136,7 +17501,8 @@
       "lowest_total": 109000,
       "is_lowest": false,
       "brand_norm": "나이키",
-      "group_id": "gloves:JA1144094"
+      "group_id": "gloves:JA1144094",
+      "attrs": {}
     },
     {
       "id": "yagooshop:1000019918",
@@ -16178,7 +17544,8 @@
       "lowest_total": 150000,
       "is_lowest": false,
       "brand_norm": "브루스볼트",
-      "group_id": "gloves:item:yagooshop:1000019918"
+      "group_id": "gloves:item:yagooshop:1000019918",
+      "attrs": {}
     },
     {
       "id": "yagooshop:1000019917",
@@ -16220,7 +17587,8 @@
       "lowest_total": 150000,
       "is_lowest": false,
       "brand_norm": "브루스볼트",
-      "group_id": "gloves:item:yagooshop:1000019917"
+      "group_id": "gloves:item:yagooshop:1000019917",
+      "attrs": {}
     },
     {
       "id": "yagooshop:1000019916",
@@ -16263,7 +17631,8 @@
       "lowest_total": 150000,
       "is_lowest": false,
       "brand_norm": "브루스볼트",
-      "group_id": "gloves:item:yagooshop:1000019916"
+      "group_id": "gloves:item:yagooshop:1000019916",
+      "attrs": {}
     },
     {
       "id": "yagooshop:1000019919",
@@ -16305,7 +17674,8 @@
       "lowest_total": 150000,
       "is_lowest": false,
       "brand_norm": "브루스볼트",
-      "group_id": "gloves:item:yagooshop:1000019919"
+      "group_id": "gloves:item:yagooshop:1000019919",
+      "attrs": {}
     },
     {
       "id": "yagooshop:1000018866",
@@ -16347,7 +17717,8 @@
       "lowest_total": 150000,
       "is_lowest": false,
       "brand_norm": "브루스볼트",
-      "group_id": "gloves:item:yagooshop:1000018866"
+      "group_id": "gloves:item:yagooshop:1000018866",
+      "attrs": {}
     },
     {
       "id": "yagooshop:1000018864",
@@ -16389,7 +17760,8 @@
       "lowest_total": 160000,
       "is_lowest": false,
       "brand_norm": "브루스볼트",
-      "group_id": "gloves:item:yagooshop:1000018864"
+      "group_id": "gloves:item:yagooshop:1000018864",
+      "attrs": {}
     },
     {
       "id": "yagooshop:1000019372",
@@ -16431,7 +17803,8 @@
       "lowest_total": 160000,
       "is_lowest": false,
       "brand_norm": "브루스볼트",
-      "group_id": "gloves:item:yagooshop:1000019372"
+      "group_id": "gloves:item:yagooshop:1000019372",
+      "attrs": {}
     },
     {
       "id": "yagooshop:1000019922",
@@ -16473,7 +17846,8 @@
       "lowest_total": 190000,
       "is_lowest": false,
       "brand_norm": "브루스볼트",
-      "group_id": "gloves:item:yagooshop:1000019922"
+      "group_id": "gloves:item:yagooshop:1000019922",
+      "attrs": {}
     },
     {
       "id": "yagooshop:1000019921",
@@ -16515,7 +17889,8 @@
       "lowest_total": 190000,
       "is_lowest": false,
       "brand_norm": "브루스볼트",
-      "group_id": "gloves:item:yagooshop:1000019921"
+      "group_id": "gloves:item:yagooshop:1000019921",
+      "attrs": {}
     },
     {
       "id": "yagooshop:1000019920",
@@ -16557,7 +17932,8 @@
       "lowest_total": 190000,
       "is_lowest": false,
       "brand_norm": "브루스볼트",
-      "group_id": "gloves:item:yagooshop:1000019920"
+      "group_id": "gloves:item:yagooshop:1000019920",
+      "attrs": {}
     },
     {
       "id": "yagooshop:1000018867",
@@ -16600,7 +17976,8 @@
       "lowest_total": 190000,
       "is_lowest": false,
       "brand_norm": "브루스볼트",
-      "group_id": "gloves:item:yagooshop:1000018867"
+      "group_id": "gloves:item:yagooshop:1000018867",
+      "attrs": {}
     },
     {
       "id": "yagooshop:1000019923",
@@ -16643,7 +18020,8 @@
       "lowest_total": 190000,
       "is_lowest": false,
       "brand_norm": "브루스볼트",
-      "group_id": "gloves:item:yagooshop:1000019923"
+      "group_id": "gloves:item:yagooshop:1000019923",
+      "attrs": {}
     },
     {
       "id": "yagooshop:1000018869",
@@ -16686,7 +18064,8 @@
       "lowest_total": 190000,
       "is_lowest": false,
       "brand_norm": "브루스볼트",
-      "group_id": "gloves:item:yagooshop:1000018869"
+      "group_id": "gloves:item:yagooshop:1000018869",
+      "attrs": {}
     },
     {
       "id": "yagooshop:1000018868",
@@ -16728,7 +18107,8 @@
       "lowest_total": 190000,
       "is_lowest": false,
       "brand_norm": "브루스볼트",
-      "group_id": "gloves:item:yagooshop:1000018868"
+      "group_id": "gloves:item:yagooshop:1000018868",
+      "attrs": {}
     },
     {
       "id": "baseballmeta:1000001509",
@@ -16780,7 +18160,8 @@
       "lowest_total": 69000,
       "is_lowest": false,
       "brand_norm": "아디다스",
-      "group_id": "shoes:GW0283"
+      "group_id": "shoes:GW0283",
+      "attrs": {}
     },
     {
       "id": "baseballmeta:1000001096",
@@ -16862,7 +18243,8 @@
       "lowest_total": 80100,
       "is_lowest": false,
       "brand_norm": "미즈노",
-      "group_id": "shoes:11GT2221"
+      "group_id": "shoes:11GT2221",
+      "attrs": {}
     },
     {
       "id": "baseballmeta:1000001095",
@@ -16958,7 +18340,8 @@
       "lowest_total": 85500,
       "is_lowest": false,
       "brand_norm": "미즈노",
-      "group_id": "shoes:11GT2525"
+      "group_id": "shoes:11GT2525",
+      "attrs": {}
     },
     {
       "id": "baseballmeta:1000001028",
@@ -17031,7 +18414,8 @@
       "lowest_total": 85500,
       "is_lowest": false,
       "brand_norm": "미즈노",
-      "group_id": "shoes:11GP2525"
+      "group_id": "shoes:11GP2525",
+      "attrs": {}
     },
     {
       "id": "baseballmeta:1000001511",
@@ -17079,7 +18463,8 @@
       "lowest_total": 89000,
       "is_lowest": false,
       "brand_norm": "아디다스",
-      "group_id": "shoes:item:baseballmeta:1000001511"
+      "group_id": "shoes:item:baseballmeta:1000001511",
+      "attrs": {}
     },
     {
       "id": "baseballmeta:1000001039",
@@ -17130,7 +18515,8 @@
       "lowest_total": 98100,
       "is_lowest": false,
       "brand_norm": "아디다스",
-      "group_id": "shoes:item:baseballmeta:1000001039"
+      "group_id": "shoes:item:baseballmeta:1000001039",
+      "attrs": {}
     },
     {
       "id": "baseballmeta:1000001495",
@@ -17183,7 +18569,8 @@
       "lowest_total": 99000,
       "is_lowest": false,
       "brand_norm": "뉴발란스",
-      "group_id": "shoes:L3000TR6"
+      "group_id": "shoes:L3000TR6",
+      "attrs": {}
     },
     {
       "id": "baseballmeta:1000001493",
@@ -17231,7 +18618,8 @@
       "lowest_total": 99000,
       "is_lowest": false,
       "brand_norm": "뉴발란스",
-      "group_id": "shoes:L3000BK6"
+      "group_id": "shoes:L3000BK6",
+      "attrs": {}
     },
     {
       "id": "baseballmeta:1000001494",
@@ -17279,7 +18667,8 @@
       "lowest_total": 99000,
       "is_lowest": false,
       "brand_norm": "뉴발란스",
-      "group_id": "shoes:L3000TB6"
+      "group_id": "shoes:L3000TB6",
+      "attrs": {}
     },
     {
       "id": "baseballmeta:1000001518",
@@ -17330,7 +18719,8 @@
       "lowest_total": 99000,
       "is_lowest": false,
       "brand_norm": "아디다스",
-      "group_id": "shoes:ICON8"
+      "group_id": "shoes:ICON8",
+      "attrs": {}
     },
     {
       "id": "baseballmeta:1000001030",
@@ -17394,7 +18784,8 @@
       "lowest_total": 107100,
       "is_lowest": false,
       "brand_norm": "미즈노",
-      "group_id": "shoes:11GT256"
+      "group_id": "shoes:11GT256",
+      "attrs": {}
     },
     {
       "id": "baseballmeta:1000001498",
@@ -17445,7 +18836,8 @@
       "lowest_total": 109000,
       "is_lowest": false,
       "brand_norm": "뉴발란스",
-      "group_id": "shoes:item:baseballmeta:1000001498"
+      "group_id": "shoes:item:baseballmeta:1000001498",
+      "attrs": {}
     },
     {
       "id": "baseballmeta:1000001499",
@@ -17495,7 +18887,8 @@
       "lowest_total": 109000,
       "is_lowest": false,
       "brand_norm": "뉴발란스",
-      "group_id": "shoes:item:baseballmeta:1000001499"
+      "group_id": "shoes:item:baseballmeta:1000001499",
+      "attrs": {}
     },
     {
       "id": "baseballmeta:1000001496",
@@ -17545,7 +18938,8 @@
       "lowest_total": 109000,
       "is_lowest": false,
       "brand_norm": "뉴발란스",
-      "group_id": "shoes:item:baseballmeta:1000001496"
+      "group_id": "shoes:item:baseballmeta:1000001496",
+      "attrs": {}
     },
     {
       "id": "baseballmeta:1000001500",
@@ -17591,7 +18985,8 @@
       "lowest_total": 109000,
       "is_lowest": false,
       "brand_norm": "뉴발란스",
-      "group_id": "shoes:item:baseballmeta:1000001500"
+      "group_id": "shoes:item:baseballmeta:1000001500",
+      "attrs": {}
     },
     {
       "id": "baseballmeta:1000001508",
@@ -17636,7 +19031,8 @@
       "lowest_total": 109000,
       "is_lowest": false,
       "brand_norm": "아디다스",
-      "group_id": "shoes:item:baseballmeta:1000001508"
+      "group_id": "shoes:item:baseballmeta:1000001508",
+      "attrs": {}
     },
     {
       "id": "baseballmeta:1000001038",
@@ -17687,7 +19083,8 @@
       "lowest_total": 116100,
       "is_lowest": false,
       "brand_norm": "아디다스",
-      "group_id": "shoes:item:baseballmeta:1000001038"
+      "group_id": "shoes:item:baseballmeta:1000001038",
+      "attrs": {}
     },
     {
       "id": "baseballmeta:1000001037",
@@ -17738,7 +19135,8 @@
       "lowest_total": 119000,
       "is_lowest": false,
       "brand_norm": "아디다스",
-      "group_id": "shoes:S23886"
+      "group_id": "shoes:S23886",
+      "attrs": {}
     },
     {
       "id": "baseballmeta:1000001036",
@@ -17789,7 +19187,8 @@
       "lowest_total": 119000,
       "is_lowest": false,
       "brand_norm": "아디다스",
-      "group_id": "shoes:S23887"
+      "group_id": "shoes:S23887",
+      "attrs": {}
     },
     {
       "id": "baseballmeta:1000001032",
@@ -17840,7 +19239,8 @@
       "lowest_total": 119000,
       "is_lowest": false,
       "brand_norm": "아디다스",
-      "group_id": "shoes:FZ1558"
+      "group_id": "shoes:FZ1558",
+      "attrs": {}
     },
     {
       "id": "baseballmeta:1000001141",
@@ -17890,7 +19290,8 @@
       "lowest_total": 119000,
       "is_lowest": false,
       "brand_norm": "아디다스",
-      "group_id": "shoes:item:baseballmeta:1000001141"
+      "group_id": "shoes:item:baseballmeta:1000001141",
+      "attrs": {}
     },
     {
       "id": "baseballmeta:1000001101",
@@ -17942,7 +19343,8 @@
       "lowest_total": 125100,
       "is_lowest": false,
       "brand_norm": "언더아머",
-      "group_id": "shoes:6010139001"
+      "group_id": "shoes:6010139001",
+      "attrs": {}
     },
     {
       "id": "baseballmeta:1000001042",
@@ -17993,7 +19395,8 @@
       "lowest_total": 139000,
       "is_lowest": false,
       "brand_norm": "뉴발란스",
-      "group_id": "shoes:L3000SK6"
+      "group_id": "shoes:L3000SK6",
+      "attrs": {}
     },
     {
       "id": "baseballmeta:1000001092",
@@ -18066,7 +19469,8 @@
       "lowest_total": 143100,
       "is_lowest": false,
       "brand_norm": "미즈노",
-      "group_id": "shoes:11GM2326"
+      "group_id": "shoes:11GM2326",
+      "attrs": {}
     },
     {
       "id": "baseballmeta:1000001214",
@@ -18116,7 +19520,8 @@
       "lowest_total": 149000,
       "is_lowest": false,
       "brand_norm": "뉴발란스",
-      "group_id": "shoes:item:baseballmeta:1000001214"
+      "group_id": "shoes:item:baseballmeta:1000001214",
+      "attrs": {}
     },
     {
       "id": "baseballmeta:1000001221",
@@ -18166,7 +19571,8 @@
       "lowest_total": 149000,
       "is_lowest": false,
       "brand_norm": "뉴발란스",
-      "group_id": "shoes:item:baseballmeta:1000001221"
+      "group_id": "shoes:item:baseballmeta:1000001221",
+      "attrs": {}
     },
     {
       "id": "baseballmeta:1000001222",
@@ -18216,7 +19622,8 @@
       "lowest_total": 149000,
       "is_lowest": false,
       "brand_norm": "뉴발란스",
-      "group_id": "shoes:item:baseballmeta:1000001222"
+      "group_id": "shoes:item:baseballmeta:1000001222",
+      "attrs": {}
     },
     {
       "id": "baseballmeta:1000001091",
@@ -18267,7 +19674,8 @@
       "lowest_total": 149000,
       "is_lowest": false,
       "brand_norm": "뉴발란스",
-      "group_id": "shoes:L4040TB7"
+      "group_id": "shoes:L4040TB7",
+      "attrs": {}
     },
     {
       "id": "baseballmeta:1000001215",
@@ -18318,7 +19726,8 @@
       "lowest_total": 149000,
       "is_lowest": false,
       "brand_norm": "뉴발란스",
-      "group_id": "shoes:item:baseballmeta:1000001215"
+      "group_id": "shoes:item:baseballmeta:1000001215",
+      "attrs": {}
     },
     {
       "id": "baseballmeta:1000001121",
@@ -18369,7 +19778,8 @@
       "lowest_total": 149000,
       "is_lowest": false,
       "brand_norm": "아디다스",
-      "group_id": "shoes:IG7093"
+      "group_id": "shoes:IG7093",
+      "attrs": {}
     },
     {
       "id": "baseballmeta:1000001097",
@@ -18418,7 +19828,8 @@
       "lowest_total": 152100,
       "is_lowest": false,
       "brand_norm": "미즈노",
-      "group_id": "shoes:250209"
+      "group_id": "shoes:250209",
+      "attrs": {}
     },
     {
       "id": "baseballmeta:1000001102",
@@ -18480,7 +19891,8 @@
       "lowest_total": 152100,
       "is_lowest": false,
       "brand_norm": "언더아머",
-      "group_id": "shoes:6010141"
+      "group_id": "shoes:6010141",
+      "attrs": {}
     },
     {
       "id": "baseballmeta:1000001104",
@@ -18532,7 +19944,8 @@
       "lowest_total": 159000,
       "is_lowest": false,
       "brand_norm": "뉴발란스",
-      "group_id": "shoes:M4040TW7"
+      "group_id": "shoes:M4040TW7",
+      "attrs": {}
     },
     {
       "id": "baseballmeta:1000001090",
@@ -18583,7 +19996,8 @@
       "lowest_total": 159000,
       "is_lowest": false,
       "brand_norm": "아디다스",
-      "group_id": "shoes:IG2315"
+      "group_id": "shoes:IG2315",
+      "attrs": {}
     },
     {
       "id": "baseballmeta:1000001399",
@@ -18627,7 +20041,8 @@
       "lowest_total": 189000,
       "is_lowest": false,
       "brand_norm": "나이키",
-      "group_id": "shoes:DZ0503104"
+      "group_id": "shoes:DZ0503104",
+      "attrs": {}
     },
     {
       "id": "baseballmeta:1000001979",
@@ -18670,7 +20085,8 @@
       "lowest_total": 189000,
       "is_lowest": false,
       "brand_norm": "나이키",
-      "group_id": "shoes:II7347103"
+      "group_id": "shoes:II7347103",
+      "attrs": {}
     },
     {
       "id": "baseballmeta:1000001978",
@@ -18713,7 +20129,8 @@
       "lowest_total": 189000,
       "is_lowest": false,
       "brand_norm": "나이키",
-      "group_id": "shoes:II7347100"
+      "group_id": "shoes:II7347100",
+      "attrs": {}
     },
     {
       "id": "baseballmeta:1000001400",
@@ -18756,7 +20173,8 @@
       "lowest_total": 199000,
       "is_lowest": false,
       "brand_norm": "나이키",
-      "group_id": "shoes:FB2906102"
+      "group_id": "shoes:FB2906102",
+      "attrs": {}
     },
     {
       "id": "baseballmeta:1000001604",
@@ -18805,7 +20223,8 @@
       "lowest_total": 206100,
       "is_lowest": false,
       "brand_norm": "미즈노",
-      "group_id": "shoes:230000"
+      "group_id": "shoes:230000",
+      "attrs": {}
     },
     {
       "id": "baseballmeta:1000001602",
@@ -18851,7 +20270,8 @@
       "lowest_total": 215100,
       "is_lowest": false,
       "brand_norm": "미즈노",
-      "group_id": "shoes:11GU160100"
+      "group_id": "shoes:11GU160100",
+      "attrs": {}
     },
     {
       "id": "jjangbaseball:52903",
@@ -18928,7 +20348,8 @@
       "lowest_total": 49000,
       "is_lowest": false,
       "brand_norm": "아디다스",
-      "group_id": "shoes:EG2380"
+      "group_id": "shoes:EG2380",
+      "attrs": {}
     },
     {
       "id": "jjangbaseball:52969",
@@ -18994,7 +20415,8 @@
       "lowest_total": 70950,
       "is_lowest": false,
       "brand_norm": "미즈노",
-      "group_id": "shoes:11GM215301"
+      "group_id": "shoes:11GM215301",
+      "attrs": {}
     },
     {
       "id": "jjangbaseball:52965",
@@ -19063,7 +20485,8 @@
       "lowest_total": 85000,
       "is_lowest": false,
       "brand_norm": "미즈노",
-      "group_id": "shoes:11GM211162"
+      "group_id": "shoes:11GM211162",
+      "attrs": {}
     },
     {
       "id": "jjangbaseball:52905",
@@ -19136,7 +20559,8 @@
       "lowest_total": 99000,
       "is_lowest": false,
       "brand_norm": "아디다스",
-      "group_id": "shoes:IF8487"
+      "group_id": "shoes:IF8487",
+      "attrs": {}
     },
     {
       "id": "jjangbaseball:54738",
@@ -19209,7 +20633,8 @@
       "lowest_total": 104000,
       "is_lowest": false,
       "brand_norm": "아식스",
-      "group_id": "shoes:1123A042021"
+      "group_id": "shoes:1123A042021",
+      "attrs": {}
     },
     {
       "id": "jjangbaseball:53786",
@@ -19283,7 +20708,8 @@
       "lowest_total": 104000,
       "is_lowest": false,
       "brand_norm": "아식스",
-      "group_id": "shoes:1123A042104"
+      "group_id": "shoes:1123A042104",
+      "attrs": {}
     },
     {
       "id": "jjangbaseball:54739",
@@ -19355,7 +20781,8 @@
       "lowest_total": 104000,
       "is_lowest": false,
       "brand_norm": "아식스",
-      "group_id": "shoes:1123A042101"
+      "group_id": "shoes:1123A042101",
+      "attrs": {}
     },
     {
       "id": "jjangbaseball:52966",
@@ -19421,7 +20848,8 @@
       "lowest_total": 109850,
       "is_lowest": false,
       "brand_norm": "미즈노",
-      "group_id": "shoes:11GM221200"
+      "group_id": "shoes:11GM221200",
+      "attrs": {}
     },
     {
       "id": "jjangbaseball:52968",
@@ -19489,7 +20917,8 @@
       "lowest_total": 109850,
       "is_lowest": false,
       "brand_norm": "미즈노",
-      "group_id": "shoes:11GM221201"
+      "group_id": "shoes:11GM221201",
+      "attrs": {}
     },
     {
       "id": "jjangbaseball:53572",
@@ -19564,7 +20993,8 @@
       "lowest_total": 119000,
       "is_lowest": false,
       "brand_norm": "BMC",
-      "group_id": "shoes:JPT3M03"
+      "group_id": "shoes:JPT3M03",
+      "attrs": {}
     },
     {
       "id": "jjangbaseball:53571",
@@ -19639,7 +21069,8 @@
       "lowest_total": 119000,
       "is_lowest": false,
       "brand_norm": "BMC",
-      "group_id": "shoes:JPT3M02"
+      "group_id": "shoes:JPT3M02",
+      "attrs": {}
     },
     {
       "id": "jjangbaseball:53570",
@@ -19714,7 +21145,8 @@
       "lowest_total": 119000,
       "is_lowest": false,
       "brand_norm": "BMC",
-      "group_id": "shoes:JPT3M01"
+      "group_id": "shoes:JPT3M01",
+      "attrs": {}
     },
     {
       "id": "jjangbaseball:53141",
@@ -19791,7 +21223,8 @@
       "lowest_total": 129000,
       "is_lowest": false,
       "brand_norm": "아디다스",
-      "group_id": "shoes:JP8820"
+      "group_id": "shoes:JP8820",
+      "attrs": {}
     },
     {
       "id": "jjangbaseball:54541",
@@ -19868,7 +21301,8 @@
       "lowest_total": 139000,
       "is_lowest": false,
       "brand_norm": "뉴발란스",
-      "group_id": "shoes:M30002NS"
+      "group_id": "shoes:M30002NS",
+      "attrs": {}
     },
     {
       "id": "jjangbaseball:54552",
@@ -19944,7 +21378,8 @@
       "lowest_total": 139000,
       "is_lowest": false,
       "brand_norm": "뉴발란스",
-      "group_id": "shoes:M30008VM"
+      "group_id": "shoes:M30008VM",
+      "attrs": {}
     },
     {
       "id": "jjangbaseball:54543",
@@ -20021,7 +21456,8 @@
       "lowest_total": 139000,
       "is_lowest": false,
       "brand_norm": "뉴발란스",
-      "group_id": "shoes:M30004OL"
+      "group_id": "shoes:M30004OL",
+      "attrs": {}
     },
     {
       "id": "jjangbaseball:54551",
@@ -20098,7 +21534,8 @@
       "lowest_total": 139000,
       "is_lowest": false,
       "brand_norm": "뉴발란스",
-      "group_id": "shoes:M30008KA"
+      "group_id": "shoes:M30008KA",
+      "attrs": {}
     },
     {
       "id": "jjangbaseball:53468",
@@ -20183,7 +21620,8 @@
       "lowest_total": 143100,
       "is_lowest": false,
       "brand_norm": "미즈노",
-      "group_id": "shoes:11GM262500"
+      "group_id": "shoes:11GM262500",
+      "attrs": {}
     },
     {
       "id": "jjangbaseball:53432",
@@ -20268,7 +21706,8 @@
       "lowest_total": 143100,
       "is_lowest": false,
       "brand_norm": "미즈노",
-      "group_id": "shoes:262501"
+      "group_id": "shoes:262501",
+      "attrs": {}
     },
     {
       "id": "jjangbaseball:53471",
@@ -20353,7 +21792,8 @@
       "lowest_total": 143100,
       "is_lowest": false,
       "brand_norm": "미즈노",
-      "group_id": "shoes:262514"
+      "group_id": "shoes:262514",
+      "attrs": {}
     },
     {
       "id": "jjangbaseball:53469",
@@ -20438,7 +21878,8 @@
       "lowest_total": 143100,
       "is_lowest": false,
       "brand_norm": "미즈노",
-      "group_id": "shoes:262562"
+      "group_id": "shoes:262562",
+      "attrs": {}
     },
     {
       "id": "jjangbaseball:54237",
@@ -20508,7 +21949,8 @@
       "lowest_total": 148500,
       "is_lowest": false,
       "brand_norm": "미즈노",
-      "group_id": "shoes:220000"
+      "group_id": "shoes:220000",
+      "attrs": {}
     },
     {
       "id": "jjangbaseball:54545",
@@ -20585,7 +22027,8 @@
       "lowest_total": 159000,
       "is_lowest": false,
       "brand_norm": "뉴발란스",
-      "group_id": "shoes:M30006XR"
+      "group_id": "shoes:M30006XR",
+      "attrs": {}
     },
     {
       "id": "jjangbaseball:54548",
@@ -20662,7 +22105,8 @@
       "lowest_total": 159000,
       "is_lowest": false,
       "brand_norm": "뉴발란스",
-      "group_id": "shoes:M30008T6"
+      "group_id": "shoes:M30008T6",
+      "attrs": {}
     },
     {
       "id": "jjangbaseball:54539",
@@ -20739,7 +22183,8 @@
       "lowest_total": 159000,
       "is_lowest": false,
       "brand_norm": "뉴발란스",
-      "group_id": "shoes:M30001L0"
+      "group_id": "shoes:M30001L0",
+      "attrs": {}
     },
     {
       "id": "jjangbaseball:53686",
@@ -20815,7 +22260,8 @@
       "lowest_total": 161000,
       "is_lowest": false,
       "brand_norm": "언더아머",
-      "group_id": "shoes:6009955002"
+      "group_id": "shoes:6009955002",
+      "attrs": {}
     },
     {
       "id": "jjangbaseball:53639",
@@ -20891,7 +22337,8 @@
       "lowest_total": 161000,
       "is_lowest": false,
       "brand_norm": "언더아머",
-      "group_id": "shoes:6009955100"
+      "group_id": "shoes:6009955100",
+      "attrs": {}
     },
     {
       "id": "jjangbaseball:54546",
@@ -20967,7 +22414,8 @@
       "lowest_total": 169000,
       "is_lowest": false,
       "brand_norm": "뉴발란스",
-      "group_id": "shoes:M30008F3"
+      "group_id": "shoes:M30008F3",
+      "attrs": {}
     },
     {
       "id": "jjangbaseball:54578",
@@ -21042,7 +22490,8 @@
       "lowest_total": 169000,
       "is_lowest": false,
       "brand_norm": "뉴발란스",
-      "group_id": "shoes:M30008P7"
+      "group_id": "shoes:M30008P7",
+      "attrs": {}
     },
     {
       "id": "jjangbaseball:54544",
@@ -21118,7 +22567,8 @@
       "lowest_total": 169000,
       "is_lowest": false,
       "brand_norm": "뉴발란스",
-      "group_id": "shoes:M30006VW"
+      "group_id": "shoes:M30006VW",
+      "attrs": {}
     },
     {
       "id": "jjangbaseball:54540",
@@ -21194,7 +22644,8 @@
       "lowest_total": 169000,
       "is_lowest": false,
       "brand_norm": "뉴발란스",
-      "group_id": "shoes:M30002JT"
+      "group_id": "shoes:M30002JT",
+      "attrs": {}
     },
     {
       "id": "jjangbaseball:54547",
@@ -21271,7 +22722,8 @@
       "lowest_total": 169000,
       "is_lowest": false,
       "brand_norm": "뉴발란스",
-      "group_id": "shoes:M30008KD"
+      "group_id": "shoes:M30008KD",
+      "attrs": {}
     },
     {
       "id": "jjangbaseball:54549",
@@ -21347,7 +22799,8 @@
       "lowest_total": 169000,
       "is_lowest": false,
       "brand_norm": "뉴발란스",
-      "group_id": "shoes:M30009NC"
+      "group_id": "shoes:M30009NC",
+      "attrs": {}
     },
     {
       "id": "jjangbaseball:53472",
@@ -21423,7 +22876,8 @@
       "lowest_total": 170100,
       "is_lowest": false,
       "brand_norm": "미즈노",
-      "group_id": "shoes:267160"
+      "group_id": "shoes:267160",
+      "attrs": {}
     },
     {
       "id": "jjangbaseball:54046",
@@ -21499,7 +22953,8 @@
       "lowest_total": 170100,
       "is_lowest": false,
       "brand_norm": "언더아머",
-      "group_id": "shoes:6010456100"
+      "group_id": "shoes:6010456100",
+      "attrs": {}
     },
     {
       "id": "jjangbaseball:54620",
@@ -21571,7 +23026,8 @@
       "lowest_total": 170100,
       "is_lowest": false,
       "brand_norm": "언더아머",
-      "group_id": "shoes:6012334002"
+      "group_id": "shoes:6012334002",
+      "attrs": {}
     },
     {
       "id": "jjangbaseball:53638",
@@ -21643,7 +23099,8 @@
       "lowest_total": 170100,
       "is_lowest": false,
       "brand_norm": "언더아머",
-      "group_id": "shoes:6012334102"
+      "group_id": "shoes:6012334102",
+      "attrs": {}
     },
     {
       "id": "jjangbaseball:54047",
@@ -21719,7 +23176,8 @@
       "lowest_total": 170100,
       "is_lowest": false,
       "brand_norm": "언더아머",
-      "group_id": "shoes:6012380100"
+      "group_id": "shoes:6012380100",
+      "attrs": {}
     },
     {
       "id": "jjangbaseball:54542",
@@ -21795,7 +23253,8 @@
       "lowest_total": 179000,
       "is_lowest": false,
       "brand_norm": "뉴발란스",
-      "group_id": "shoes:M30004BX"
+      "group_id": "shoes:M30004BX",
+      "attrs": {}
     },
     {
       "id": "jjangbaseball:54550",
@@ -21871,7 +23330,8 @@
       "lowest_total": 179000,
       "is_lowest": false,
       "brand_norm": "뉴발란스",
-      "group_id": "shoes:M30009WO"
+      "group_id": "shoes:M30009WO",
+      "attrs": {}
     },
     {
       "id": "yagooshop:1000018001",
@@ -21937,7 +23397,8 @@
       "lowest_total": 59000,
       "is_lowest": false,
       "brand_norm": "모리모토",
-      "group_id": "shoes:item:yagooshop:1000018001"
+      "group_id": "shoes:item:yagooshop:1000018001",
+      "attrs": {}
     },
     {
       "id": "yagooshop:1000018002",
@@ -22003,7 +23464,8 @@
       "lowest_total": 59000,
       "is_lowest": false,
       "brand_norm": "모리모토",
-      "group_id": "shoes:item:yagooshop:1000018002"
+      "group_id": "shoes:item:yagooshop:1000018002",
+      "attrs": {}
     },
     {
       "id": "yagooshop:1000018114",
@@ -22065,7 +23527,8 @@
       "lowest_total": 65000,
       "is_lowest": false,
       "brand_norm": "아디다스",
-      "group_id": "shoes:GW1928"
+      "group_id": "shoes:GW1928",
+      "attrs": {}
     },
     {
       "id": "yagooshop:1000017731",
@@ -22123,7 +23586,8 @@
       "lowest_total": 79000,
       "is_lowest": false,
       "brand_norm": "강스스튜디오",
-      "group_id": "shoes:KJPST003"
+      "group_id": "shoes:KJPST003",
+      "attrs": {}
     },
     {
       "id": "yagooshop:1000017732",
@@ -22180,7 +23644,8 @@
       "lowest_total": 79000,
       "is_lowest": false,
       "brand_norm": "강스스튜디오",
-      "group_id": "shoes:KJPST004"
+      "group_id": "shoes:KJPST004",
+      "attrs": {}
     },
     {
       "id": "yagooshop:1000017730",
@@ -22238,7 +23703,8 @@
       "lowest_total": 79000,
       "is_lowest": false,
       "brand_norm": "강스스튜디오",
-      "group_id": "shoes:KJPST002"
+      "group_id": "shoes:KJPST002",
+      "attrs": {}
     },
     {
       "id": "yagooshop:1000017729",
@@ -22295,7 +23761,8 @@
       "lowest_total": 79000,
       "is_lowest": false,
       "brand_norm": "강스스튜디오",
-      "group_id": "shoes:KJPST001"
+      "group_id": "shoes:KJPST001",
+      "attrs": {}
     },
     {
       "id": "yagooshop:1000018487",
@@ -22361,7 +23828,8 @@
       "lowest_total": 85000,
       "is_lowest": false,
       "brand_norm": "골드이스트",
-      "group_id": "shoes:item:yagooshop:1000018487"
+      "group_id": "shoes:item:yagooshop:1000018487",
+      "attrs": {}
     },
     {
       "id": "yagooshop:1000018485",
@@ -22427,7 +23895,8 @@
       "lowest_total": 85000,
       "is_lowest": false,
       "brand_norm": "골드이스트",
-      "group_id": "shoes:item:yagooshop:1000018485"
+      "group_id": "shoes:item:yagooshop:1000018485",
+      "attrs": {}
     },
     {
       "id": "yagooshop:1000017718",
@@ -22485,7 +23954,8 @@
       "lowest_total": 99000,
       "is_lowest": false,
       "brand_norm": "강스스튜디오",
-      "group_id": "shoes:KJPUM001"
+      "group_id": "shoes:KJPUM001",
+      "attrs": {}
     },
     {
       "id": "yagooshop:1000017720",
@@ -22543,7 +24013,8 @@
       "lowest_total": 99000,
       "is_lowest": false,
       "brand_norm": "강스스튜디오",
-      "group_id": "shoes:KJPUM003"
+      "group_id": "shoes:KJPUM003",
+      "attrs": {}
     },
     {
       "id": "yagooshop:1000017725",
@@ -22603,7 +24074,8 @@
       "lowest_total": 119000,
       "is_lowest": false,
       "brand_norm": "강스스튜디오",
-      "group_id": "shoes:JPT3M03"
+      "group_id": "shoes:JPT3M03",
+      "attrs": {}
     },
     {
       "id": "yagooshop:1000017724",
@@ -22663,7 +24135,8 @@
       "lowest_total": 119000,
       "is_lowest": false,
       "brand_norm": "강스스튜디오",
-      "group_id": "shoes:JPT3M02"
+      "group_id": "shoes:JPT3M02",
+      "attrs": {}
     },
     {
       "id": "yagooshop:1000017723",
@@ -22723,7 +24196,8 @@
       "lowest_total": 119000,
       "is_lowest": false,
       "brand_norm": "강스스튜디오",
-      "group_id": "shoes:JPT3M01"
+      "group_id": "shoes:JPT3M01",
+      "attrs": {}
     },
     {
       "id": "yagooshop:1000018308",
@@ -22784,7 +24258,8 @@
       "lowest_total": 119000,
       "is_lowest": false,
       "brand_norm": "스파이더",
-      "group_id": "shoes:item:yagooshop:1000018308"
+      "group_id": "shoes:item:yagooshop:1000018308",
+      "attrs": {}
     },
     {
       "id": "yagooshop:1000018307",
@@ -22845,7 +24320,8 @@
       "lowest_total": 119000,
       "is_lowest": false,
       "brand_norm": "스파이더",
-      "group_id": "shoes:item:yagooshop:1000018307"
+      "group_id": "shoes:item:yagooshop:1000018307",
+      "attrs": {}
     },
     {
       "id": "yagooshop:1000017630",
@@ -22906,7 +24382,8 @@
       "lowest_total": 143100,
       "is_lowest": false,
       "brand_norm": "미즈노",
-      "group_id": "shoes:11GM262500"
+      "group_id": "shoes:11GM262500",
+      "attrs": {}
     },
     {
       "id": "yagooshop:1000017628",
@@ -22967,7 +24444,8 @@
       "lowest_total": 143100,
       "is_lowest": false,
       "brand_norm": "미즈노",
-      "group_id": "shoes:262501"
+      "group_id": "shoes:262501",
+      "attrs": {}
     },
     {
       "id": "yagooshop:1000017629",
@@ -23027,7 +24505,8 @@
       "lowest_total": 143100,
       "is_lowest": false,
       "brand_norm": "미즈노",
-      "group_id": "shoes:262562"
+      "group_id": "shoes:262562",
+      "attrs": {}
     },
     {
       "id": "yagooshop:1000018412",
@@ -23087,7 +24566,8 @@
       "lowest_total": 148000,
       "is_lowest": false,
       "brand_norm": "SSK",
-      "group_id": "shoes:ESF5260"
+      "group_id": "shoes:ESF5260",
+      "attrs": {}
     },
     {
       "id": "yagooshop:1000018825",
@@ -23149,7 +24629,8 @@
       "lowest_total": 159000,
       "is_lowest": false,
       "brand_norm": "뉴발란스",
-      "group_id": "shoes:M30006XR"
+      "group_id": "shoes:M30006XR",
+      "attrs": {}
     },
     {
       "id": "yagooshop:1000018819",
@@ -23211,7 +24692,8 @@
       "lowest_total": 159000,
       "is_lowest": false,
       "brand_norm": "뉴발란스",
-      "group_id": "shoes:M30008T6"
+      "group_id": "shoes:M30008T6",
+      "attrs": {}
     },
     {
       "id": "yagooshop:1000018818",
@@ -23273,7 +24755,8 @@
       "lowest_total": 159000,
       "is_lowest": false,
       "brand_norm": "뉴발란스",
-      "group_id": "shoes:M30001L0"
+      "group_id": "shoes:M30001L0",
+      "attrs": {}
     },
     {
       "id": "yagooshop:1000018440",
@@ -23334,7 +24817,8 @@
       "lowest_total": 161000,
       "is_lowest": false,
       "brand_norm": "언더아머",
-      "group_id": "shoes:6009955002"
+      "group_id": "shoes:6009955002",
+      "attrs": {}
     },
     {
       "id": "yagooshop:1000018441",
@@ -23395,7 +24879,8 @@
       "lowest_total": 161000,
       "is_lowest": false,
       "brand_norm": "언더아머",
-      "group_id": "shoes:6009955100"
+      "group_id": "shoes:6009955100",
+      "attrs": {}
     },
     {
       "id": "yagooshop:1000018821",
@@ -23451,7 +24936,8 @@
       "lowest_total": 169000,
       "is_lowest": false,
       "brand_norm": "뉴발란스",
-      "group_id": "shoes:M30008F3"
+      "group_id": "shoes:M30008F3",
+      "attrs": {}
     },
     {
       "id": "yagooshop:1000019093",
@@ -23511,7 +24997,8 @@
       "lowest_total": 169000,
       "is_lowest": false,
       "brand_norm": "뉴발란스",
-      "group_id": "shoes:M30008P7"
+      "group_id": "shoes:M30008P7",
+      "attrs": {}
     },
     {
       "id": "yagooshop:1000018814",
@@ -23573,7 +25060,8 @@
       "lowest_total": 169000,
       "is_lowest": false,
       "brand_norm": "뉴발란스",
-      "group_id": "shoes:M30006VW"
+      "group_id": "shoes:M30006VW",
+      "attrs": {}
     },
     {
       "id": "yagooshop:1000018820",
@@ -23635,7 +25123,8 @@
       "lowest_total": 169000,
       "is_lowest": false,
       "brand_norm": "뉴발란스",
-      "group_id": "shoes:M30002JT"
+      "group_id": "shoes:M30002JT",
+      "attrs": {}
     },
     {
       "id": "yagooshop:1000018815",
@@ -23697,7 +25186,8 @@
       "lowest_total": 169000,
       "is_lowest": false,
       "brand_norm": "뉴발란스",
-      "group_id": "shoes:M30008KD"
+      "group_id": "shoes:M30008KD",
+      "attrs": {}
     },
     {
       "id": "yagooshop:1000018816",
@@ -23759,7 +25249,8 @@
       "lowest_total": 169000,
       "is_lowest": false,
       "brand_norm": "뉴발란스",
-      "group_id": "shoes:M30009NC"
+      "group_id": "shoes:M30009NC",
+      "attrs": {}
     },
     {
       "id": "yagooshop:1000018306",
@@ -23818,7 +25309,8 @@
       "lowest_total": 169000,
       "is_lowest": false,
       "brand_norm": "스파이더",
-      "group_id": "shoes:item:yagooshop:1000018306"
+      "group_id": "shoes:item:yagooshop:1000018306",
+      "attrs": {}
     },
     {
       "id": "yagooshop:1000018305",
@@ -23878,7 +25370,8 @@
       "lowest_total": 169000,
       "is_lowest": false,
       "brand_norm": "스파이더",
-      "group_id": "shoes:item:yagooshop:1000018305"
+      "group_id": "shoes:item:yagooshop:1000018305",
+      "attrs": {}
     },
     {
       "id": "yagooshop:1000019517",
@@ -23937,7 +25430,8 @@
       "lowest_total": 176000,
       "is_lowest": false,
       "brand_norm": "SSK",
-      "group_id": "shoes:item:yagooshop:1000019517"
+      "group_id": "shoes:item:yagooshop:1000019517",
+      "attrs": {}
     },
     {
       "id": "yagooshop:1000019516",
@@ -23996,7 +25490,8 @@
       "lowest_total": 176000,
       "is_lowest": false,
       "brand_norm": "SSK",
-      "group_id": "shoes:item:yagooshop:1000019516"
+      "group_id": "shoes:item:yagooshop:1000019516",
+      "attrs": {}
     },
     {
       "id": "yagooshop:1000019515",
@@ -24055,7 +25550,8 @@
       "lowest_total": 176000,
       "is_lowest": false,
       "brand_norm": "SSK",
-      "group_id": "shoes:item:yagooshop:1000019515"
+      "group_id": "shoes:item:yagooshop:1000019515",
+      "attrs": {}
     },
     {
       "id": "yagooshop:1000018524",
@@ -24110,7 +25606,8 @@
       "lowest_total": 179000,
       "is_lowest": false,
       "brand_norm": "나이키",
-      "group_id": "shoes:IU4451100"
+      "group_id": "shoes:IU4451100",
+      "attrs": {}
     },
     {
       "id": "yagooshop:1000019092",
@@ -24171,7 +25668,8 @@
       "lowest_total": 179000,
       "is_lowest": false,
       "brand_norm": "뉴발란스",
-      "group_id": "shoes:M30004BX"
+      "group_id": "shoes:M30004BX",
+      "attrs": {}
     },
     {
       "id": "yagooshop:1000019090",
@@ -24232,7 +25730,8 @@
       "lowest_total": 179000,
       "is_lowest": false,
       "brand_norm": "뉴발란스",
-      "group_id": "shoes:M30009WO"
+      "group_id": "shoes:M30009WO",
+      "attrs": {}
     },
     {
       "id": "yagooshop:1000019037",
@@ -24292,7 +25791,8 @@
       "lowest_total": 189000,
       "is_lowest": false,
       "brand_norm": "뉴발란스",
-      "group_id": "shoes:M40408WI"
+      "group_id": "shoes:M40408WI",
+      "attrs": {}
     }
   ]
 }
