@@ -329,7 +329,8 @@ footer{margin-top:26px;font-size:11.5px;color:var(--muted);line-height:1.6;text-
     try { state.wishlist = JSON.parse(localStorage.getItem(KEYS.wishlist) || '{}') || {}; } catch (e) { state.wishlist = {}; }
     try { state.prefs = JSON.parse(localStorage.getItem(KEYS.prefs) || '{}') || {}; } catch (e) { state.prefs = {}; }
     if (state.prefs.tab) state.tab = state.prefs.tab;
-    if (SORTS.includes(state.prefs.sort)) state.sort = state.prefs.sort;
+    // 정렬은 v2에서 '비교 많은 순'이 새 기본값이 되었으므로, 이전 버전(v1)에 저장된 정렬값은 버린다.
+    if (state.prefs.version === 2 && SORTS.includes(state.prefs.sort)) state.sort = state.prefs.sort;
     if (typeof state.prefs.brand === 'string') state.brand = state.prefs.brand;
     if (typeof state.prefs.onlyDeal === 'boolean') state.onlyDeal = state.prefs.onlyDeal;
     if (typeof state.prefs.hideSoldout === 'boolean') state.hideSoldout = state.prefs.hideSoldout;
@@ -337,7 +338,7 @@ footer{margin-top:26px;font-size:11.5px;color:var(--muted);line-height:1.6;text-
   }
   function savePrefs() {
     state.prefs = {
-      version: 1, tab: state.tab, sort: state.sort, brand: state.brand,
+      version: 2, tab: state.tab, sort: state.sort, brand: state.brand,
       onlyDeal: state.onlyDeal, hideSoldout: state.hideSoldout, sizeOnly: state.sizeOnly,
     };
     try { localStorage.setItem(KEYS.prefs, JSON.stringify(state.prefs)); } catch (e) {}
@@ -773,7 +774,9 @@ footer{margin-top:26px;font-size:11.5px;color:var(--muted);line-height:1.6;text-
     const tabGroups = state.groups.filter(g => g.category === state.tab);
     const multiInTab = tabGroups.filter(g => g.mallCount >= 2).length;
     const deals = rows.filter(r => r.members.some(m => m.is_deal)).length;
-    countLine.textContent = `${state.tab} ${rows.length}개 상품 표시 / 전체 ${tabGroups.length}개 · 2개 이상 몰 비교 ${multiInTab}개` +
+    const multiShown = rows.filter(r => r.g.mallCount >= 2).length;
+    countLine.textContent = `${state.tab} ${rows.length}개 상품 표시 / 전체 ${tabGroups.length}개 · 2개 이상 몰 비교 ${multiShown}개` +
+      (multiShown !== multiInTab ? ` (전체 ${multiInTab}개)` : '') +
       (deals ? ` · 특가 ${deals}개` : '') + (sizeFilterActive(state.tab) ? ' · 내 사이즈 맞춤' : '');
     if (!rows.length) {
       const msg = state.onlyDeal ? '직전 수집 대비 가격이 내려간 특가 상품이 없어요. (첫 수집 다음 날부터 표시돼요)' :
@@ -937,7 +940,7 @@ footer{margin-top:26px;font-size:11.5px;color:var(--muted);line-height:1.6;text-
       exported_at: new Date().toISOString(),
       profile: state.profile,
       wishlist: state.wishlist,
-      prefs: { version: 1, tab: state.tab, sort: state.sort, brand: state.brand, onlyDeal: state.onlyDeal, hideSoldout: state.hideSoldout, sizeOnly: state.sizeOnly },
+      prefs: { version: 2, tab: state.tab, sort: state.sort, brand: state.brand, onlyDeal: state.onlyDeal, hideSoldout: state.hideSoldout, sizeOnly: state.sizeOnly },
     };
     const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
     const a = document.createElement('a');
