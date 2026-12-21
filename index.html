@@ -359,13 +359,21 @@ footer{margin-top:26px;font-size:11.5px;color:var(--muted);line-height:1.6;text-
     return null;
   }
   function gloveMatch(opt, target) {
+    const raw = String(target).trim().toLowerCase();
+    if (!raw) return true;
     const o = String(opt).toLowerCase();
-    const t = String(target).toLowerCase().trim();
-    if (!t) return true;
-    if (o.includes(t)) return true;
-    const tn = t.replace(/\s*cm$/, '');
-    if (/^\d+(\.\d+)?$/.test(tn)) return o.includes(tn);
-    return false;
+    const tn = raw.replace(/\s*cm$/, '');
+    if (/^\d+(\.\d+)?$/.test(tn)) return o.includes(tn); // 23, 23.5 같은 cm 숫자
+    const compact = raw.replace(/\s+/g, '');
+    const m = o.match(/^\s*([a-z0-9]+)/);
+    if (m) {
+      const tok = m[1];
+      if (tok === compact) return true;
+      // YL, YM 처럼 유소년 표기(Y + 사이즈)도 같은 사이즈로 본다
+      if (/^y[a-z]+$/.test(tok) && tok.slice(1) === compact) return true;
+      return false;
+    }
+    return o.includes(raw);
   }
   function optionMatches(catLabel, opt, profile) {
     if (catLabel === '야구화') {
