@@ -43,20 +43,40 @@ MALLS = {
 }
 
 CATEGORIES = [
-    {"key": "shoes", "label": "야구화", "keyword": "야구화"},
-    {"key": "gloves", "label": "배팅장갑", "keyword": "배팅장갑"},
+    {"key": "shoes", "label": "야구화", "searches": [{"keyword": "야구화"}]},
+    {"key": "gloves", "label": "배팅장갑", "searches": [{"keyword": "배팅장갑"}]},
+    # 글러브(야수·투수·포수·1루 미트 포함): 초3 유소년용이 많은 '유소년 글러브'를 먼저,
+    # 일반 '글러브'도 검색당 30개씩 함께 수집한다(키 'gloves'는 배팅장갑, 글러브는 'glove').
+    {"key": "glove", "label": "글러브", "searches": [
+        {"keyword": "유소년 글러브", "limit": 40},
+        {"keyword": "글러브", "limit": 30},
+    ]},
 ]
 
 # 품목별 관련성 필터: 검색 결과에 섞이는 용품/관리도구를 제외한다.
 INCLUDE_TERMS = {
     "shoes": ["야구화", "인조잔디화", "징스파이크", "징 스파이크", "포인트화", "심판화", "트레이닝화", "징일체형", "일체형징"],
-    "gloves": ["배팅장갑", "배팅 장갑", "타자장갑", "타자 장갑"],
+    "gloves": ["배팅장갑", "배팅 장갑", "타자장갑", "타자 장갑", "배팅글러브", "배팅 글러브"],
+    "glove": ["글러브", "미트"],
 }
 EXCLUDE_TERMS = [
     "보호용 가드", "보호대", "클리너", "스프레이", "아대", "관리 도구", "관리도구",
     "커버", "주머니", "양말", "인솔", "깔창", "끈", "왁스", "오일", "가방", "모자",
     "헬멧", "배트", "글러브", "로진", "테이프", "파우치", "브러시", "스티커", "방수",
 ]
+# 글러브 검색에는 '글러브'가 당연히 들어가므로 '글러브'만 빼고, 대신 배팅장갑·중고·B품·
+# 관리용품·글러브+배트 선물세트·이너글러브/키링·수선 서비스 등을 제외한다.
+GLOVE_EXTRA_EXCLUDE = [
+    "배팅장갑", "배팅 장갑", "배팅", "타자장갑", "타격장갑",
+    "중고", "B품", "리퍼브", "선물세트", "쉐이퍼", "망치", "글러브망치", "안전공",
+    "이너", "속장갑", "수비장갑", "키링", "열쇠고리", "미니어처", "미니글러브", "미니 글러브",
+    "장식용", "수선", "형잡기", "스팀", "전시상품", "반품",
+]
+EXCLUDE_TERMS_BY_CATEGORY = {
+    "glove": [t for t in EXCLUDE_TERMS if t != "글러브"] + GLOVE_EXTRA_EXCLUDE,
+    # '배팅글러브'처럼 표기한 배팅장갑이 '글러브' 제외어에 걸리지 않게 한다.
+    "gloves": [t for t in EXCLUDE_TERMS if t != "글러브"],
+}
 
 KNOWN_BRANDS = [
     "뉴발란스", "나이키", "아식스", "미즈노", "아디다스", "언더아머", "SSK", "에스에스케이",
@@ -172,6 +192,20 @@ BRAND_ALIASES = [
     ("리복", "리복"), ("REEBOK", "리복"),
     ("이스턴", "이스턴"), ("EASTON", "이스턴"),
     ("하이골드", "하이골드"),
+    ("타마자와", "타마자와"), ("TAMAZAWA", "타마자와"),
+    ("버클러", "버클러"), ("BUCKLER", "버클러"),
+    ("섀도우", "섀도우"), ("SHADOW", "섀도우"),
+    ("글러브스튜디오", "글러브스튜디오"),
+    ("고릴라", "고릴라"), ("GORILLA", "고릴라"),
+    ("스톰", "스톰"), ("STORM", "스톰"),
+    ("인코자바", "인코자바"),
+    ("다비드", "다비드"), ("DAVID", "다비드"),
+    ("구보타슬러거", "구보타슬러거"),
+    ("알티스", "알티스"),
+    ("스사노", "스사노"),
+    ("YGS", "YGS"),
+    ("KBO", "KBO"),
+    ("비크", "비크"), ("크라운", "크라운"), ("코스타", "코스타"), ("이보", "이보"),
 ]
 _BRAND_RES = []
 for _alias, _canon in sorted(BRAND_ALIASES, key=lambda x: -len(x[0])):
@@ -184,13 +218,16 @@ for _alias, _canon in sorted(BRAND_ALIASES, key=lambda x: -len(x[0])):
 CODE_RE = re.compile(r"^[A-Z0-9]+(?:-[A-Z0-9]+)*$")
 VOWELS = set("AEIOUY")
 SERIES_RE = re.compile(r"^\d{3,4}V\d{1,2}$")  # 3000V8, 4040V8 같은 모델 라인 표기(색상 무관)
+SIZE_TOKEN_RE = re.compile(
+    r"^(?:\d{2,3}(?:MM|CM)|\d{1,2}(?:\.\d{1,2})?(?:IN|INCH)|X{0,3}[SML]|XS|SS|LL|\d?XL|JR"
+    r"|(?:19|20)?\d{2}(?:SS|FW|AW|SA))$")  # 사이즈·시즌 표기는 코드가 아님
 
 COLOR_WORDS = [
     "스카이블루", "라이트그레이", "다크스모크그레이", "다크그레이", "브라이트그레이프", "볼트아이스",
     "화이트", "블랙", "네이비", "레드", "블루", "그레이", "핑크", "민트", "옐로우", "옐로", "퍼플",
     "오렌지", "골드", "실버", "베이지", "브라운", "바닐라", "라벤더", "올리브", "카키", "그린",
     "와인", "밀리터리", "스칼렛", "스모크", "아이스", "볼트", "코트", "로얄", "카모",
-    "차콜", "크림", "아이보리", "코랄", "버건디",
+    "차콜", "크림", "아이보리", "코랄", "버건디", "제트블랙",
 ]
 COLOR_NORM = {"옐로": "옐로우", "다크스모크그레이": "스모크그레이"}
 
@@ -198,9 +235,18 @@ GENERIC_WORDS = [
     "인조잔디화", "인조잔디", "징스파이크화", "징스파이크", "징일체형", "일체형징", "일체형", "일체",
     "포인트화", "트레이닝화", "야구화", "야구", "징화", "스파이크", "징",
     "배팅장갑", "배팅", "장갑", "타자장갑", "타자", "타격장갑", "야구장갑",
+    "글러브", "미트", "야구글러브", "포수미트", "1루미트",
     "신형", "구형", "정품", "공식", "국내", "정식", "선수지급용", "지급용", "선수", "모델",
     "한정판", "한정", "양손", "양손용", "편수", "우타자용", "좌타자용",
 ]
+
+# 속성(투구손·타격손, 편수/양손, 인치) — 같은 코드라도 이런 속성이 다르면 다른 상품으로 본다.
+HAND_RES = [("R", re.compile(r"우투|우타|(?<![A-Z])RHT(?![A-Z])")),
+            ("L", re.compile(r"좌투|좌타|(?<![A-Z])LHT(?![A-Z])"))]
+PACK_RES = [("1", re.compile(r"편수|1개입|한쪽")),
+            ("2", re.compile(r"양손|2개입|켤레"))]
+INCH_RE = re.compile(r"(\d{1,2}(?:\.\d{1,2})?)\s*(?:인치|INCH|IN(?![A-Z0-9])|\"|″)")
+INCH_HALF_RE = re.compile(r"(\d{1,2})\s+1\s*/\s*2\s*(?:인치|INCH|IN(?![A-Z0-9])|\"|″)")
 
 
 def canonical_brand(name: str, brand_field: str = "") -> str:
@@ -229,56 +275,98 @@ def canonical_brand(name: str, brand_field: str = "") -> str:
     return "기타"
 
 
+def _code_tokens(name: str) -> list[str]:
+    """코드 추출용 토큰화: 대괄호·슬래시·쉼표·_를 공백으로, 한글↔영숫자 경계도 공백으로 끊는다."""
+    raw = unicodedata.normalize("NFKC", name or "").upper()
+    raw = re.sub(r"[\[\](){}/_,·|+~]", " ", raw)
+    raw = re.sub(r"(?<=[가-힣])(?=[A-Z0-9])|(?<=[A-Z0-9])(?=[가-힣])", " ", raw)
+    return [t for t in (x.strip(".;:'\"") for x in raw.split()) if t]
+
+
 def extract_codes(name: str) -> set[str]:
     """상품명에서 모델코드/품번을 뽑아 공백·하이픈을 뗀 형태로 돌려준다.
 
     - 'DZ0503-104' → DZ0503104, 'M3000 8F3' → M30008F3, '6009955 002' → 6009955002
-    - '58045', '11GM262514' 같은 숫자/영숫자 품번 포함
-    - '3000V8' 같은 모델 라인 표기와 'PROEDGE' 같은 영문 단어는 코드로 보지 않는다.
+    - '58045', '11GM262514' 같은 숫자/영숫자 품번 포함, 'AJB3' 같은 4자 코드 포함
+    - '3000V8' 같은 모델 라인 표기, '2026SS'·'230MM' 같은 시즌/사이즈 표기, 'PROEDGE' 같은 영문 단어 제외
     """
-    raw = unicodedata.normalize("NFKC", name or "").upper()
-    tokens = [t.strip("[](){}.,;:'\"·") for t in raw.split()]
-    tokens = [t for t in tokens if t]
+    tokens = _code_tokens(name)
     codes: set[str] = set()
     consumed: set[int] = set()
     for i, t in enumerate(tokens):
+        if i in consumed or SIZE_TOKEN_RE.fullmatch(t):
+            continue
         if i + 1 >= len(tokens) or not CODE_RE.fullmatch(t):
             continue
         nxt = tokens[i + 1]
         if not re.fullmatch(r"[A-Z0-9]{2,4}", nxt):
             continue
+        # 'EZ', 'SS', 'RHT' 같은 글자만 있는 꼬리, 사이즈/시즌 표기는 코드에 붙이지 않는다.
+        if SIZE_TOKEN_RE.fullmatch(nxt) or not any(ch.isdigit() for ch in nxt):
+            continue
+        # 숫자 꼬리는 색상코드(002·104·517)처럼 3자리만 붙인다('A500 11인치' 방지).
+        if nxt.isdigit() and len(nxt) != 3:
+            continue
         c1 = t.replace("-", "")
         c2 = nxt
         cond1 = (any(ch.isalpha() for ch in c1) and any(ch.isdigit() for ch in c1)
                  and 4 <= len(c1) <= 6)
-        cond2 = (c1.isdigit() and 5 <= len(c1) <= 8
-                 and (c2.isdigit() or any(ch.isalpha() for ch in c2)))
+        cond2 = (c1.isdigit() and 5 <= len(c1) <= 8 and
+                 (c2.isdigit() or any(ch.isalpha() for ch in c2)))
         combined = c1 + c2
         if (cond1 or cond2) and 6 <= len(combined) <= 14 and any(ch.isdigit() for ch in combined):
             codes.add(combined)
             consumed.add(i)
             consumed.add(i + 1)
     for i, t in enumerate(tokens):
-        if i in consumed or not CODE_RE.fullmatch(t):
+        if i in consumed or SIZE_TOKEN_RE.fullmatch(t) or not CODE_RE.fullmatch(t):
             continue
         compact = t.replace("-", "")
         if SERIES_RE.fullmatch(compact):
             continue
-        if 5 <= len(compact) <= 14:
+        if 4 <= len(compact) <= 14:
             has_letter = any(ch.isalpha() for ch in compact)
             has_digit = any(ch.isdigit() for ch in compact)
             if has_letter and has_digit:
                 codes.add(compact)
-            elif has_digit and not has_letter:
+            elif has_digit and not has_letter and len(compact) >= 5:
                 codes.add(compact)
             elif has_letter and not has_digit and 4 <= len(compact) <= 6 and not (set(compact) & VOWELS):
                 codes.add(compact)
     return codes
 
 
+def item_attrs(name: str) -> dict:
+    """투구손/타격손, 편수·양손, 인치 속성. 한 상품명에 두 값이 다 있으면 판단 보류(빈 집합)."""
+    up = unicodedata.normalize("NFKC", name or "").upper()
+    up = INCH_HALF_RE.sub(lambda m: f"{float(m.group(1)) + 0.5:g}인치", up)
+
+    def one(res):
+        hit = {k for k, pat in res if pat.search(up)}
+        return hit if len(hit) == 1 else set()
+
+    inches = {f"{float(x):g}" for x in INCH_RE.findall(up)}
+    return {"hand": one(HAND_RES), "pack": one(PACK_RES),
+            "inch": inches if len(inches) == 1 else set()}
+
+
+def attrs_conflict(a: dict, b: dict) -> str | None:
+    """그룹(root) 단위로 합쳐도 되는지 확인. 같은 몰 리스팅이 겹치거나 속성이 다르면 충돌."""
+    if a["malls"] & b["malls"]:
+        return "same_mall"
+    for k in ("hand", "pack", "inch"):
+        if a[k] and b[k] and a[k] != b[k]:
+            return k
+    return None
+
+
 def name_signature(name: str) -> tuple[set[str], set[str]]:
     """코드가 없는 상품의 2순위 매칭용: (핵심 모델명 토큰, 색상 토큰)."""
     raw = unicodedata.normalize("NFKC", name or "").upper()
+    codes = extract_codes(name)
+    # 인치 표기를 하나의 토큰(IN11.5)으로 정규화: 11.5인치 / 11.5 인치 / 11.5" / 11 1/2인치
+    raw = INCH_HALF_RE.sub(lambda m: f" IN{float(m.group(1)) + 0.5:g} ", raw)
+    raw = INCH_RE.sub(lambda m: f" IN{float(m.group(1)):g} ", raw)
     raw = re.sub(r"[^\w가-힣/()\-]+", " ", raw)
     parts = re.split(r"[\s/]+", raw)
     tokens: set[str] = set()
@@ -291,14 +379,10 @@ def name_signature(name: str) -> tuple[set[str], set[str]]:
             if len(p) >= 2 and p not in {"2", "3", "4", "7", "8", "9", "10", "11", "25", "26", "27"}:
                 tokens.add(p)
             continue
-        s = p
-        for alias, _canon, _pat in _BRAND_RES:
-            a = alias.upper().replace(" ", "")
-            if a and a in s:
-                s = s.replace(a, "")
-        s = s.strip("-")
-        if not s:
+        if p.replace("-", "") in codes:
             continue
+        s = p
+        # 색상을 브랜드 별칭 제거보다 먼저 뽑는다('아이보리' 안의 '이보', '제트블랙' 안의 '제트' 오탐 방지).
         for cw in sorted(COLOR_WORDS, key=len, reverse=True):
             if cw in s:
                 colors.add(COLOR_NORM.get(cw, cw))
@@ -306,10 +390,17 @@ def name_signature(name: str) -> tuple[set[str], set[str]]:
         s = s.strip("[]()-")
         if not s:
             continue
+        for alias, _canon, _pat in _BRAND_RES:
+            a = alias.upper().replace(" ", "")
+            if a and a in s:
+                s = s.replace(a, "")
+        s = s.strip("-")
+        if not s:
+            continue
         for gw in sorted(GENERIC_WORDS, key=len, reverse=True):
             s = s.replace(gw, "")
         s = s.strip("-")
-        if not s or s.isdigit() or CODE_RE.fullmatch(s):
+        if not s or s.isdigit():
             continue
         tokens.add(s)
     return tokens, colors
@@ -330,12 +421,37 @@ def assign_product_groups(items: list[dict]) -> dict:
         feats.append({
             "cat": it.get("category_key") or it.get("category", ""),
             "brand": brand_norm,
-            "codes": extract_codes(name),
+            "codes": extract_codes(name),  # 시리즈 코드 거르기 전 전체 코드
             "tokens": tokens,
             "colors": colors,
         })
 
+    # 시리즈 코드 거르기: 한 몰 안에서 같은 코드가 서로 다른 상품 2개 이상에 붙으면
+    # 그 코드는 SKU를 구분하지 못하는 시리즈 표기다(예: 장인베이스볼 2form, 윌슨 A500).
+    # 3몰에 하나씩 있는 정상 SKU는 몰당 1개이므로 살아남는다.
+    per_mall: dict[tuple[str, str, str], dict[str, int]] = defaultdict(lambda: defaultdict(int))
+    for f, it in zip(feats, items):
+        for c in f["codes"]:
+            per_mall[(f["cat"], f["brand"], c)][it.get("mall", "")] += 1
+    for f in feats:
+        f["codes"] = {
+            c for c in f["codes"]
+            if max(per_mall[(f["cat"], f["brand"], c)].values()) < 2
+        }
+        # 시리즈를 걸러낸 뒤, 코드가 여러 개 남으면 가장 긴(구체적인) SKU 코드만 쓴다.
+        if len(f["codes"]) > 1:
+            longest = max(len(c) for c in f["codes"])
+            f["codes"] = {c for c in f["codes"] if len(c) == longest}
+
     parent = list(range(n))
+    # 그룹(root) 단위 속성: 몰 집합, 투구손/타격손, 편수/양손, 인치
+    # 속성은 상품명 + 옵션(예: '우투(왼손착용)')을 함께 보고 판단한다.
+    rattr: list[dict] = [
+        {"malls": {it.get("mall", "")},
+         **item_attrs((it.get("name", "") + " " + " ".join(it.get("options") or [])).strip())}
+        for it in items
+    ]
+    blocked: list[tuple[int, int, str]] = []
 
     def find(x: int) -> int:
         while parent[x] != x:
@@ -343,10 +459,18 @@ def assign_product_groups(items: list[dict]) -> dict:
             x = parent[x]
         return x
 
-    def union(a: int, b: int) -> None:
+    def union(a: int, b: int) -> bool:
         ra, rb = find(a), find(b)
-        if ra != rb:
-            parent[rb] = ra
+        if ra == rb:
+            return True
+        why = attrs_conflict(rattr[ra], rattr[rb])
+        if why:
+            blocked.append((a, b, why))
+            return False
+        parent[rb] = ra
+        for k in rattr[ra]:
+            rattr[ra][k] |= rattr[rb][k]
+        return True
 
     # 같은 카테고리·브랜드 안에서 '짧은 코드 → 유일하게 대응하는 긴 코드' 표를 만든다.
     # 예: 58045 → 1EJEA58045. 대응 후보가 2개 이상이면 모호하므로 합치지 않는다.
@@ -356,6 +480,26 @@ def assign_product_groups(items: list[dict]) -> dict:
             universe[(f["cat"], f["brand"])].add(code)
     contain_cache: dict[tuple[str, str], dict[str, str]] = {}
 
+    def _contain_ok(short: str, long: str) -> bool:
+        """짧은 코드 하나가 긴 코드 하나에 대응한다고 볼 수 있는 보수적 조건.
+
+        - 숫자 품번이 긴 코드 끝에 붙는 표기: 58045 → 1EJEA58045, 262514 → 11GM262514
+        - 숫자 기본코드 + 색상 코드: 6000253 → 6000253600
+        alnum 코드의 앞/뒤 글자 차이(예: WBK2436BL0111 ↔ WBK2436BL01115)는 다른 SKU로 본다.
+        """
+        if len(short) < 5 or long == short:
+            return False
+        diff = len(long) - len(short)
+        if diff < 1 or diff > 6:
+            return False
+        if not short.isdigit():
+            return False
+        if long.endswith(short) and any(ch.isalpha() for ch in long):
+            return True
+        if len(short) >= 7 and long.isdigit() and long.startswith(short):
+            return True
+        return False
+
     def contain_map(key: tuple[str, str]) -> dict[str, str]:
         if key in contain_cache:
             return contain_cache[key]
@@ -364,12 +508,7 @@ def assign_product_groups(items: list[dict]) -> dict:
         for short in codes:
             if len(short) < 5:
                 continue
-            longs = {
-                long for long in codes
-                if long != short
-                and 0 < len(long) - len(short) <= 8
-                and (long.endswith(short) or long.startswith(short))
-            }
+            longs = {long for long in codes if _contain_ok(short, long)}
             if len(longs) == 1:
                 cmap[short] = next(iter(longs))
         contain_cache[key] = cmap
@@ -440,7 +579,9 @@ def assign_product_groups(items: list[dict]) -> dict:
         if best is not None:
             group_id = f"{cat_key}:{best[1]}"
         else:
-            first = items[idxs[0]]
+            # 상품 순서와 무관하게 항상 같은 대체 id가 나오도록 정렬 기준으로 고른다.
+            first_i = min(idxs, key=lambda i: f"{items[i].get('mall', '')}:{items[i].get('goods_no', '')}")
+            first = items[first_i]
             group_id = f"{cat_key}:item:{first.get('mall', '')}:{first.get('goods_no', '')}"
         mall_set = {items[i].get("mall", "") for i in idxs}
         for i in idxs:
@@ -453,6 +594,39 @@ def assign_product_groups(items: list[dict]) -> dict:
             cat_stat["multi_mall_groups"] += 1
             if len(mall_set) >= 3:
                 stats["three_mall_groups"] += 1
+
+    # 그룹 id 충돌 방지: 속성/같은 몰 충돌로 합쳐지지 않은 서로 다른 그룹이 같은 코드 id를
+    # 가질 수 있으므로(예: 우투/좌투 WJG324), 같은 id가 2개 이상이면 결정적 기준의 상품을 붙여 구분한다.
+    root_gid: dict[int, str] = {}
+    for root, idxs in groups.items():
+        root_gid[root] = items[idxs[0]]["group_id"]
+    gid_count: dict[str, int] = defaultdict(int)
+    for gid in root_gid.values():
+        gid_count[gid] += 1
+    if any(c > 1 for c in gid_count.values()):
+        for root, idxs in groups.items():
+            gid = root_gid[root]
+            if gid_count[gid] > 1:
+                first_i = min(idxs, key=lambda i: f"{items[i].get('mall', '')}:{items[i].get('goods_no', '')}")
+                new_gid = f"{gid}:{items[first_i].get('mall', '')}:{items[first_i].get('goods_no', '')}"
+                for i in idxs:
+                    items[i]["group_id"] = new_gid
+
+    # 진단용: 속성/같은 몰 충돌로 막힌 쌍, 몰 간 가격 차가 30% 넘는 그룹(오매칭 의심 신호)
+    stats["blocked_pairs"] = len(blocked)
+    for a, b, why in blocked[:20]:
+        print(f"[match-blocked:{why}] {items[a].get('name', '')}  <>  {items[b].get('name', '')}",
+              file=sys.stderr)
+    gap_groups = 0
+    for idxs in groups.values():
+        if len({items[i].get("mall", "") for i in idxs}) < 2:
+            continue
+        totals = [items[i].get("total") for i in idxs if items[i].get("total")]
+        if len(totals) >= 2 and min(totals) > 0 and max(totals) / min(totals) > 1.3:
+            gap_groups += 1
+            print(f"[match-gap] {min(totals):,}~{max(totals):,}원 "
+                  f"{items[idxs[0]].get('name', '')}", file=sys.stderr)
+    stats["price_gap_groups"] = gap_groups
     return stats
 
 
@@ -503,7 +677,8 @@ class Fetcher:
 
 def is_relevant(name: str, cat_key: str) -> bool:
     n = squash(name)
-    if any(x in n for x in EXCLUDE_TERMS):
+    excludes = EXCLUDE_TERMS_BY_CATEGORY.get(cat_key, EXCLUDE_TERMS)
+    if any(x in n for x in excludes):
         return False
     terms = INCLUDE_TERMS.get(cat_key, [])
     return any(t in n for t in terms)
@@ -817,44 +992,66 @@ def parse_detail_page(html: str) -> dict:
 
 def collect_category(fetcher: Fetcher, mall_id: str, mall: dict, cat: dict,
                      limit: int, max_pages: int = 4) -> tuple[list[dict], dict]:
-    """한 몰의 한 품목을 수집한다. 실패 시 예외를 던진다."""
+    """한 몰의 한 품목을 수집한다. 실패 시 예외를 던진다.
+
+    품목마다 searches(검색어 목록)를 돌며 검색어별 limit(없으면 limit)까지 모은다.
+    여러 검색어에 같은 상품(goodsNo)이 중복되면 한 번만 담는다.
+    """
+    searches = cat.get("searches") or [{"keyword": cat["keyword"]}]
+    search_limits = [min(limit, int(s.get("limit", limit) or limit)) for s in searches]
+    total_limit = sum(search_limits)
+
     candidates: list[dict] = []
     seen: set[str] = set()
     pages_fetched = 0
     raw_found = 0
     irrelevant = 0
+    rows_any = 0
 
-    for page in range(1, max_pages + 1):
-        url = f"{mall['base']}/goods/goods_search.php?keyword={quote(cat['keyword'])}"
-        if page > 1:
-            url += f"&page={page}"
-        html = fetcher.get(url)
-        pages_fetched += 1
-        rows = parse_search_page(html, mall_id, mall)
-        if page == 1 and not rows:
-            raise RuntimeError("검색 결과 파싱 0건 (차단 또는 페이지 구조 변경 의심)")
-        if not rows:
+    for search, search_limit in zip(searches, search_limits):
+        keyword = search["keyword"]
+        got = 0
+        for page in range(1, max_pages + 1):
+            url = f"{mall['base']}/goods/goods_search.php?keyword={quote(keyword)}"
+            if page > 1:
+                url += f"&page={page}"
+            html = fetcher.get(url)
+            pages_fetched += 1
+            rows = parse_search_page(html, mall_id, mall)
+            if page == 1 and not rows:
+                if keyword == searches[0]["keyword"]:
+                    raise RuntimeError("검색 결과 파싱 0건 (차단 또는 페이지 구조 변경 의심)")
+                break
+            if not rows:
+                break
+            rows_any += len(rows)
+            raw_found += len(rows)
+            for r in rows:
+                if r["goods_no"] in seen:
+                    continue
+                seen.add(r["goods_no"])
+                if is_relevant(r["name"], cat["key"]):
+                    candidates.append(r)
+                    got += 1
+                else:
+                    irrelevant += 1
+            if got >= search_limit or len(candidates) >= total_limit:
+                break
+            if len(rows) < 10:
+                break
+        if len(candidates) >= total_limit:
             break
-        raw_found += len(rows)
-        for r in rows:
-            if r["goods_no"] in seen:
-                continue
-            seen.add(r["goods_no"])
-            if is_relevant(r["name"], cat["key"]):
-                candidates.append(r)
-            else:
-                irrelevant += 1
-        if len(candidates) >= limit:
-            break
-        if len(rows) < 10:
-            break
+
+    if rows_any == 0:
+        raise RuntimeError("검색 결과 파싱 0건 (차단 또는 페이지 구조 변경 의심)")
 
     fallback_used = False
     if not candidates:
         # 필터가 너무 빡빡해 0건이면 필터 없는 원본 결과를 사용한다.
         fallback_used = True
+        keyword = searches[0]["keyword"]
         for page in range(1, max_pages + 1):
-            url = f"{mall['base']}/goods/goods_search.php?keyword={quote(cat['keyword'])}"
+            url = f"{mall['base']}/goods/goods_search.php?keyword={quote(keyword)}"
             if page > 1:
                 url += f"&page={page}"
             html = fetcher.get(url)
@@ -862,14 +1059,14 @@ def collect_category(fetcher: Fetcher, mall_id: str, mall: dict, cat: dict,
                 if r["goods_no"] not in seen:
                     seen.add(r["goods_no"])
                     candidates.append(r)
-            if len(candidates) >= limit:
+            if len(candidates) >= total_limit:
                 break
 
     collected_at = now_kst().isoformat(timespec="seconds")
     items: list[dict] = []
     detail_failed = 0
     for cand in candidates:
-        if len(items) >= limit:
+        if len(items) >= total_limit:
             break
         try:
             dhtml = fetcher.get(cand["url"])
@@ -924,6 +1121,8 @@ def collect_category(fetcher: Fetcher, mall_id: str, mall: dict, cat: dict,
         "irrelevant_filtered": irrelevant,
         "fallback_unfiltered": fallback_used,
         "detail_failed": detail_failed,
+        "search_keywords": [s["keyword"] for s in searches],
+        "search_limits": search_limits,
     }
     return items, meta
 
