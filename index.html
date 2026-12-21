@@ -11,7 +11,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
 <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png">
-<meta name="description" content="야구용품 최저가 비교 - 짱베이스볼·야구메타·스타디움샵 3곳의 야구화·배팅장갑·글러브를 같은 상품끼리 묶어 몰별 가격을 비교. 글러브 포지션·소재·등급 필터와 가격대 필터, 최저가 1곳 + 타 몰 비교 펼침 지원">
+<meta name="description" content="야구용품 최저가 비교 - 짱베이스볼·야구메타·스타디움샵·야구랜드·야구일번지·야구백화점 6곳의 야구화·배팅장갑·글러브·배트·헬멧·보호대·기타용품을 같은 상품끼리 묶어 몰별 가격과 일별 가격 추이를 비교">
 <title>⚾ 야구용품 최저가 비교</title>
 <style>
 :root{
@@ -50,6 +50,7 @@ h1{margin:0;font-size:21px;letter-spacing:-.02em;display:flex;align-items:center
 .mall-badge.ok{background:rgba(255,255,255,.16)}
 .mall-badge.fail{background:rgba(255,120,120,.28);border-color:rgba(255,160,160,.5)}
 .mall-badge.stale{background:rgba(255,190,90,.3)}
+.mall-badge.excl{background:rgba(255,255,255,.08);border:1px dashed rgba(255,255,255,.35);opacity:.9}
 .actions-top{display:flex;gap:8px;flex-wrap:wrap;padding-bottom:14px}
 .btn{border:0;border-radius:10px;padding:9px 13px;font-size:13.5px;font-weight:600;display:inline-flex;align-items:center;gap:6px;text-decoration:none}
 .btn-refresh{background:#fff;color:var(--brand)}
@@ -211,13 +212,109 @@ footer{margin-top:26px;font-size:11.5px;color:var(--muted);line-height:1.6;text-
 .backup .mrow{display:flex;gap:8px}
 .toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:#1b2620;color:#fff;font-size:13px;padding:9px 14px;border-radius:999px;z-index:80;opacity:0;pointer-events:none;transition:opacity .2s;white-space:nowrap;max-width:92vw;overflow:hidden;text-overflow:ellipsis}
 .toast.show{opacity:.95}
+
+/* ===== 2026-12-21 개편: 8탭·필터 패널·슬림 카드·상세 바텀시트 ===== */
+.tabs{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding:4px}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:0 0 auto;min-width:66px;padding:8px 10px;font-size:13px;border-radius:8px}
+.tab.wish-tab{position:sticky;right:0;background:var(--card);box-shadow:-8px 0 8px -6px var(--bg);z-index:2}
+.tab.wish-tab.on{background:var(--brand)}
+@media (min-width:600px){.tab{flex:1 1 auto}}
+
+.tool-row2{display:flex;gap:6px;align-items:center;margin-top:6px;flex-wrap:wrap}
+.tool-row2 .grow{flex:1;min-width:120px}
+.btn-filter{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:8px 10px;font-size:13px;font-weight:700;display:inline-flex;align-items:center;gap:4px;white-space:nowrap}
+.btn-filter.on{border-color:var(--brand);background:var(--brand);color:#fff}
+.btn-filter .fcnt{background:var(--accent);color:#fff;border-radius:999px;font-size:11px;padding:0 5px;font-weight:800}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--card);flex:0 0 auto}
+.seg button{border:0;background:transparent;padding:8px 8px;font-size:12.5px;font-weight:700;color:var(--ink2);white-space:nowrap}
+.seg button.on{background:var(--brand);color:#fff}
+.filter-panel{margin-top:6px;padding:8px;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+.filter-panel[hidden]{display:none}
+.filter-panel .tool-row{padding:0}
+.filter-panel .filter-row{margin-top:6px}
+.filter-panel .chips-row{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+#activeChips{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}
+#activeChips:empty{display:none}
+.fchip{border:1px solid var(--brand);background:var(--best-bg);color:var(--best-ink);border-radius:999px;padding:3px 8px;font-size:11.5px;font-weight:700;display:inline-flex;gap:4px;align-items:center}
+.fchip .x{font-weight:800}
+
+.gcard{cursor:pointer}
+.gcard:active{background:var(--bg)}
+.card .thumb{width:72px;min-width:72px;height:72px;border-radius:10px}
+.thumbbtn{width:72px;min-width:72px;height:72px;border-radius:10px;border:0;padding:0;background:var(--chip);overflow:hidden;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.thumbbtn img{width:100%;height:100%;object-fit:cover;display:block}
+.thumbbtn .noimg{font-size:20px;opacity:.5}
+button.name-btn{background:none;border:0;padding:0;text-align:left;font:inherit;font-size:14px;font-weight:700;line-height:1.35;color:var(--ink);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;cursor:pointer;width:100%}
+.gcard .g-top{padding:10px 10px 4px;gap:10px;position:relative}
+.gcard .g-main{padding-right:30px}
+.card-wish{position:absolute;top:6px;right:6px;width:40px;height:40px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink2);font-size:17px;display:inline-flex;align-items:center;justify-content:center;padding:0}
+.card-wish.on{background:var(--deal-bg);border-color:var(--deal);color:var(--deal)}
+.g-foot3{display:flex;align-items:center;justify-content:flex-end;padding:0 10px 8px}
+.see-detail{font-size:12px;font-weight:700;color:var(--brand2);white-space:nowrap}
+.badge.age{background:var(--best-bg);color:var(--best-ink)}
+.achip.age{background:var(--best-bg);color:var(--best-ink)}
+
+/* 상세 비교 바텀시트 */
+.modal.detail{max-width:560px;max-height:92vh;padding:8px 14px 22px;border-radius:20px 20px 0 0;overscroll-behavior:contain}
+@media (min-width:600px){.modal.detail{border-radius:20px}}
+.sheet-handle{width:40px;height:4px;border-radius:999px;background:var(--line);margin:4px auto 8px}
+.d-head{display:flex;gap:10px;position:relative;padding-right:38px}
+.d-thumb{width:72px;min-width:72px;height:72px;border-radius:10px;background:var(--chip);overflow:hidden;display:flex;align-items:center;justify-content:center}
+.d-thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.d-thumb .noimg{font-size:20px;opacity:.5}
+.d-main{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}
+.d-title{margin:0;font-size:15.5px;line-height:1.35;font-weight:800}
+.d-close{position:absolute;top:0;right:0;width:36px;height:36px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:14px;display:inline-flex;align-items:center;justify-content:center}
+.d-best-summary{background:var(--best-bg);border:1px solid var(--best-line);border-radius:10px;padding:6px 10px;font-size:12.5px;font-weight:700;color:var(--best-ink);display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:8px}
+.d-best-summary .bp{font-size:17px;font-weight:800}
+.d-sec{font-size:13.5px;font-weight:800;margin:14px 0 6px;display:flex;align-items:center;gap:6px}
+.dmall-list{display:flex;flex-direction:column;gap:6px}
+.dmall{border:1px solid var(--line);border-radius:12px;padding:9px 10px;background:var(--card);display:flex;flex-direction:column;gap:4px}
+.dmall.best{background:var(--best-bg);border-color:var(--best-line);box-shadow:inset 3px 0 0 var(--best-line)}
+.dmall.so{opacity:.6}
+.dmall-top{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.dmall-top .om-go{margin-left:auto}
+.dmall-price-row{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap}
+.dmall-price{font-size:18px;font-weight:800;letter-spacing:-.02em}
+.dmall.so .dmall-price{text-decoration:line-through}
+.dmall-sub{font-size:11.5px;color:var(--ink2)}
+.dmall-opts{font-size:11.5px;color:var(--ink2);line-height:1.45;word-break:break-word}
+.dmall-opts s{color:var(--muted);opacity:.8}
+.dmall-chips{display:flex;flex-wrap:wrap;gap:4px}
+.om-go{border-radius:9px;min-height:38px;padding:0 10px;font-size:12px}
+.trend-card{margin-top:6px;border:1px solid var(--line);border-radius:12px;padding:10px;background:var(--card)}
+.trend-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.trend-head .d-sec{margin:0}
+.trend-badge{font-size:12px;font-weight:800;padding:4px 9px;border-radius:999px;white-space:nowrap}
+.trend-badge.down{background:var(--best-bg);color:var(--best-ink);border:1px solid var(--best-line)}
+.trend-badge.up{background:var(--deal-bg);color:var(--deal);border:1px solid var(--deal)}
+.trend-badge.flat,.trend-badge.first,.trend-badge.none{background:var(--chip);color:var(--ink2);border:1px solid var(--line)}
+.trend-chart{margin-top:8px}
+.trend-chart svg{width:100%;height:auto;display:block}
+.tc-grid{stroke:var(--line);stroke-width:1}
+.tc-axis{fill:var(--muted);font-size:9px}
+.tc-line{fill:none;stroke:var(--brand);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.tc-area{fill:url(#tcGrad)}
+.tc-grad-1{stop-color:var(--brand);stop-opacity:.16}
+.tc-grad-2{stop-color:var(--brand);stop-opacity:0}
+.tc-dot{fill:var(--brand);stroke:var(--card);stroke-width:1.5}
+.tc-dot-last{fill:var(--accent);stroke:var(--card);stroke-width:2}
+.tc-val{fill:var(--ink);font-size:10px;font-weight:800}
+@media (prefers-color-scheme: dark){
+  .tc-line{stroke:#34d399}
+  .tc-dot{fill:#34d399}
+  .tc-grad-1{stop-color:#34d399;stop-opacity:.22}
+}
+.trend-note{font-size:11.5px;color:var(--ink2);margin-top:4px;line-height:1.5}
+.trend-points{font-size:11px;color:var(--muted);margin-top:4px;line-height:1.5}
 </style>
 </head>
 <body>
 <header class="top">
   <div class="wrap">
     <h1>⚾ 야구용품 최저가 비교</h1>
-    <div class="sub">짱베이스볼 · 야구메타 · 스타디움샵 3곳의 야구화·배팅장갑·글러브를 같은 상품(모델)끼리 묶어 몰별 가격을 비교해요</div>
+    <div class="sub">짱베이스볼 · 야구메타 · 스타디움샵 · 야구랜드 · 야구일번지 · 야구백화점 6곳의 야구화·배팅장갑·글러브·배트·헬멧·보호대·기타용품을 같은 상품(모델)끼리 묶어 몰별 가격과 일별 가격 추이를 비교해요</div>
     <div class="updated" id="updated"><span>불러오는 중…</span></div>
     <div class="mall-badges" id="mallBadges"></div>
     <div class="actions-top">
@@ -233,34 +330,51 @@ footer{margin-top:26px;font-size:11.5px;color:var(--muted);line-height:1.6;text-
       <button class="tab" data-tab="야구화" role="tab">야구화 <span class="cnt" data-cnt="야구화"></span></button>
       <button class="tab" data-tab="배팅장갑" role="tab">배팅장갑 <span class="cnt" data-cnt="배팅장갑"></span></button>
       <button class="tab" data-tab="글러브" role="tab">글러브 <span class="cnt" data-cnt="글러브"></span></button>
-      <button class="tab" data-tab="wish" role="tab">❤️ 찜 목록 <span class="cnt" data-cnt="wish"></span></button>
+      <button class="tab" data-tab="배트" role="tab">배트 <span class="cnt" data-cnt="배트"></span></button>
+      <button class="tab" data-tab="헬멧" role="tab">헬멧 <span class="cnt" data-cnt="헬멧"></span></button>
+      <button class="tab" data-tab="보호대" role="tab">보호대 <span class="cnt" data-cnt="보호대"></span></button>
+      <button class="tab" data-tab="기타용품" role="tab">기타용품 <span class="cnt" data-cnt="기타용품"></span></button>
+      <button class="tab wish-tab" data-tab="wish" role="tab">❤️ 찜 <span class="cnt" data-cnt="wish"></span></button>
     </div>
     <div class="toolbar" id="toolbar">
-      <div class="tool-row">
-        <select class="ctl" id="selSort" aria-label="정렬">
+      <div class="tool-row tool-row2">
+        <select class="ctl grow" id="selSort" aria-label="정렬">
           <option value="compare">비교 많은 순 (2개 이상 몰 우선)</option>
-          <option value="total">최저가순 (배송비 포함)</option>
+          <option value="total">낮은 가격순 (최저가)</option>
+          <option value="total_desc">높은 가격순 (비싼 순)</option>
+          <option value="popular">인기순 (판매인기순)</option>
           <option value="price">상품가 낮은순</option>
         </select>
-        <select class="ctl" id="selBrand" aria-label="브랜드 필터">
-          <option value="">전체 브랜드</option>
-        </select>
-        <button class="chipbtn deal" id="btnDeal" type="button">🔥 특가만</button>
-        <button class="chipbtn" id="btnSoldout" type="button">품절 숨김</button>
-        <button class="chipbtn" id="btnSize" type="button">📏 내 아이 사이즈</button>
-        <button class="chipbtn gear-btn" id="btnSettings" type="button">⚙ 사이즈 설정</button>
+        <span class="seg" id="ageSeg" role="group" aria-label="성인용/유소년용 필터">
+          <button type="button" data-age="" class="on">전체</button>
+          <button type="button" data-age="성인">성인용</button>
+          <button type="button" data-age="유소년">유소년용</button>
+        </span>
+        <button class="btn-filter" id="btnFilter" type="button" aria-expanded="false" aria-controls="filterPanel">☰ 필터 <span class="fcnt" id="filterCount" hidden></span></button>
       </div>
-      <div class="filter-row" id="filterRow">
-        <select class="ctl" id="selPrice" aria-label="가격대 필터">
-          <option value="">전체 가격대</option>
-          <option value="lt50k">5만원 미만</option>
-          <option value="50-100k">5만~10만원</option>
-          <option value="100-200k">10만~20만원</option>
-          <option value="200-300k">20만~30만원</option>
-          <option value="300-500k">30만~50만원</option>
-          <option value="ge500k">50만원 이상</option>
-        </select>
-        <span class="cat-filters" id="catFilters"></span>
+      <div id="activeChips"></div>
+      <div class="filter-panel" id="filterPanel" hidden>
+        <div class="tool-row">
+          <button class="chipbtn deal" id="btnDeal" type="button">🔥 특가만</button>
+          <button class="chipbtn" id="btnSoldout" type="button">품절 숨김</button>
+          <button class="chipbtn" id="btnSize" type="button">📏 내 아이 사이즈</button>
+          <button class="chipbtn gear-btn" id="btnSettings" type="button">⚙ 사이즈 설정</button>
+        </div>
+        <div class="filter-row" id="filterRow">
+          <select class="ctl" id="selBrand" aria-label="브랜드 필터">
+            <option value="">전체 브랜드</option>
+          </select>
+          <select class="ctl" id="selPrice" aria-label="가격대 필터">
+            <option value="">전체 가격대</option>
+            <option value="lt50k">5만원 미만</option>
+            <option value="50-100k">5만~10만원</option>
+            <option value="100-200k">10만~20만원</option>
+            <option value="200-300k">20만~30만원</option>
+            <option value="300-500k">30만~50만원</option>
+            <option value="ge500k">50만원 이상</option>
+          </select>
+          <span class="cat-filters" id="catFilters"></span>
+        </div>
       </div>
       <div class="hint" id="hint"></div>
       <div class="count-line" id="countLine"></div>
@@ -272,7 +386,9 @@ footer{margin-top:26px;font-size:11.5px;color:var(--muted);line-height:1.6;text-
 </div>
 
 <footer>
-  카드 1개 = 같은 상품(모델) 1개예요. 몰별 가격은 각 쇼핑몰 상품 페이지 기준이며 실제 결제 금액은 옵션·배송지에 따라 달라질 수 있어요.<br>
+  카드 1개 = 같은 상품(모델) 1개예요. 카드를 누르면 쇼핑몰별 금액·옵션·일별 가격 추이를 볼 수 있고, 원하는 쇼핑몰의 버튼을 눌렀을 때만 그 몰로 이동해요.<br>
+  몰별 가격은 각 쇼핑몰 상품 페이지 기준이며 실제 결제 금액은 옵션·배송지에 따라 달라질 수 있어요. 야구백화점은 상품 페이지에 배송비 정보가 없어 '배송비 미확인'으로 표시해요.<br>
+  수집 쇼핑몰: 짱베이스볼 · 야구메타 · 스타디움샵 · 야구랜드 · 야구일번지 · 야구백화점 (야수베이스볼은 네이버 스마트스토어만 있어 자동 수집에서 제외)<br>
   자동 수집: 매일 07:37 KST (예비 08:17) · 데이터는 GitHub 저장소 <span id="repoName">iambeck12-dot/baseball_gear_compare</span>에 저장 · 개인용
 </footer>
 
@@ -328,6 +444,14 @@ footer{margin-top:26px;font-size:11.5px;color:var(--muted);line-height:1.6;text-
 
 <div class="toast" id="toast"></div>
 
+<!-- 상품 상세 비교 바텀시트(몰별 금액 + 일별 가격 추이) -->
+<div class="modal-bg" id="detailBg">
+  <div class="modal detail" role="dialog" aria-modal="true" aria-labelledby="dTitle" id="detailModal">
+    <div class="sheet-handle" aria-hidden="true"></div>
+    <div id="detailBody"></div>
+  </div>
+</div>
+
 <script>
 (() => {
   'use strict';
@@ -338,8 +462,9 @@ footer{margin-top:26px;font-size:11.5px;color:var(--muted);line-height:1.6;text-
     wishlist: 'gear:wishlist',
     prefs: 'gear:prefs',
   };
-  const SORTS = ['compare', 'total', 'price'];
+  const SORTS = ['compare', 'total', 'total_desc', 'popular', 'price'];
   const MISSING = '미표기';
+  const AGE_VALUES = ['', '성인', '유소년'];
 
   // ---------------- 카테고리별 세부 필터 스키마 (확장 지점) ----------------
   // 수집기(collector.py)의 CATEGORY_ATTR_EXTRACTORS가 item.attrs[def.attr] 값을 채우고,
@@ -349,6 +474,14 @@ footer{margin-top:26px;font-size:11.5px;color:var(--muted);line-height:1.6;text-
   //   - 배팅장갑(gloves) 확장 예: {key:'side', label:'양손/편수', attr:'gloves_side', ...}, {key:'material', label:'소재', attr:'gloves_material', ...}
   //   - filterable:false 는 카드 뱃지 표시만 하고 드롭다운은 만들지 않는다(예: 가죽 등급 근거).
   const CATEGORY_FILTERS = {
+    shoes: [
+      { key: 'type', label: '야구화 종류', attr: 'shoes_type', allLabel: '전체 종류',
+        order: ['징스파이크', '인조잔디화', '포인트화', '심판·트레이닝', '미표기'], chipClass: 'pos' },
+    ],
+    gloves: [
+      { key: 'material', label: '배팅장갑 소재', attr: 'batglove_material', allLabel: '전체 소재',
+        order: ['천연가죽', '합성·기능성', '미표기'], chipClass: 'mat' },
+    ],
     glove: [
       { key: 'position', label: '포지션', attr: 'glove_position', allLabel: '전체 포지션',
         order: ['내야', '외야', '투수·올라운드', '올라운드', '포수미트', '1루미트', '티볼', '유틸리티', '투수', '미표기'], chipClass: 'pos' },
@@ -361,8 +494,22 @@ footer{margin-top:26px;font-size:11.5px;color:var(--muted);line-height:1.6;text-
         order: ['티볼·입문', '유소년·주니어', '상급·프로', '미표기'], chipClass: 'tier' },
       { key: 'grade', label: '가죽 등급', attr: 'glove_grade', filterable: false, hideMissing: true, chipClass: 'grade' },
     ],
-    shoes: [],
-    gloves: [],
+    bat: [
+      { key: 'type', label: '배트 종류', attr: 'bat_type', allLabel: '전체 종류',
+        order: ['알루미늄', '나무', '카본·컴포짓', '펑고·노크', '트레이닝', '미표기'], chipClass: 'pos' },
+    ],
+    helmet: [
+      { key: 'type', label: '헬멧 형태', attr: 'helmet_type', allLabel: '전체 형태',
+        order: ['검투사형', '양귀형', '외귀형', '포수형', '미표기'], chipClass: 'pos' },
+    ],
+    protector: [
+      { key: 'part', label: '보호대 부위', attr: 'protector_part', allLabel: '전체 부위',
+        order: ['팔꿈치·암가드', '정강이·다리', '손·손목', '안면·몸통', '미표기'], chipClass: 'pos' },
+    ],
+    etc: [
+      { key: 'kind', label: '기타용품 종류', attr: 'etc_kind', allLabel: '전체 종류',
+        order: ['가방', '유니폼·의류', '양말', '기타'], chipClass: 'pos' },
+    ],
   };
 
   // 최종 예상가(배송비 포함, ctx.total) 기준 가격대. 모든 품목 공통.
@@ -419,17 +566,19 @@ footer{margin-top:26px;font-size:11.5px;color:var(--muted);line-height:1.6;text-
   const state = {
     gear: null,
     status: null,
+    history: null,
     groups: [],
     groupById: new Map(),
     tab: '야구화',
     sort: 'compare',
+    age: '',
     brand: '',
     onlyDeal: false,
     hideSoldout: true,
     sizeOnly: false,
     priceBand: '',
     catFilters: {},
-    openGroups: new Set(),
+    detailGid: null,
     profile: { version: 1, foot_mm: null, glove_size: '', glove_inch: '', measured_at: '' },
     wishlist: {},
     prefs: {},
@@ -442,8 +591,9 @@ footer{margin-top:26px;font-size:11.5px;color:var(--muted);line-height:1.6;text-
     try { state.wishlist = JSON.parse(localStorage.getItem(KEYS.wishlist) || '{}') || {}; } catch (e) { state.wishlist = {}; }
     try { state.prefs = JSON.parse(localStorage.getItem(KEYS.prefs) || '{}') || {}; } catch (e) { state.prefs = {}; }
     if (state.prefs.tab) state.tab = state.prefs.tab;
-    // 정렬은 v2에서 '비교 많은 순'이 새 기본값이 되었으므로, 이전 버전(v1)에 저장된 정렬값은 버린다.
-    if ((state.prefs.version === 2 || state.prefs.version === 3) && SORTS.includes(state.prefs.sort)) state.sort = state.prefs.sort;
+    // 정렬은 v2부터 '비교 많은 순'이 새 기본값. v1에 저장된 정렬값은 버린다.
+    if ([2, 3, 4].includes(state.prefs.version) && SORTS.includes(state.prefs.sort)) state.sort = state.prefs.sort;
+    if (AGE_VALUES.includes(state.prefs.age)) state.age = state.prefs.age;
     if (typeof state.prefs.brand === 'string') state.brand = state.prefs.brand;
     if (typeof state.prefs.onlyDeal === 'boolean') state.onlyDeal = state.prefs.onlyDeal;
     if (typeof state.prefs.hideSoldout === 'boolean') state.hideSoldout = state.prefs.hideSoldout;
@@ -453,7 +603,7 @@ footer{margin-top:26px;font-size:11.5px;color:var(--muted);line-height:1.6;text-
   }
   function savePrefs() {
     state.prefs = {
-      version: 3, tab: state.tab, sort: state.sort, brand: state.brand,
+      version: 4, tab: state.tab, sort: state.sort, age: state.age, brand: state.brand,
       onlyDeal: state.onlyDeal, hideSoldout: state.hideSoldout, sizeOnly: state.sizeOnly,
       priceBand: state.priceBand, catFilters: state.catFilters,
     };
@@ -478,9 +628,15 @@ footer{margin-top:26px;font-size:11.5px;color:var(--muted);line-height:1.6;text-
       if (!gRes.ok) throw new Error('gear.json HTTP ' + gRes.status);
       const gear = await gRes.json();
       let status = null;
+      let history = null;
       try { status = sRes.ok ? await sRes.json() : null; } catch (e) {}
+      try {
+        const hRes = await fetch('data/history.json' + bust, { cache: 'no-store' });
+        history = hRes.ok ? await hRes.json() : null;
+      } catch (e) { history = null; }
       state.gear = gear;
       state.status = status;
+      state.history = history;
       prepareGroups();
       migrateWishlist();
       if (manual) toast('최신 데이터를 다시 불러왔어요');
@@ -638,6 +794,12 @@ footer{margin-top:26px;font-size:11.5px;color:var(--muted);line-height:1.6;text-
         category: members[0].category,
         category_key: categoryKey,
         attrs, attrSets,
+        ageSet: new Set(members.map(m => m.age_group || '성인')),
+        // 인기순: 몰별 판매인기순 검색 순위(popular_rank) 중 가장 작은(높은) 순위. 없으면 null.
+        popularRank: (() => {
+          const rs = members.map(m => m.popular_rank).filter(v => typeof v === 'number' && v > 0);
+          return rs.length ? Math.min(...rs) : null;
+        })(),
         brands,
         brandLabel: brands.join(' / '),
         brand: brands[0],
@@ -715,7 +877,7 @@ footer{margin-top:26px;font-size:11.5px;color:var(--muted);line-height:1.6;text-
   }
   function attrGroupName(v) { return (typeof v === 'string' && v.startsWith('__group:')) ? v.slice(8) : null; }
 
-  function attrChipsHtml(g) {
+  function attrChipsHtml(g, max) {
     const defs = filterDefs(g.category_key);
     if (!defs.length || !g.attrs) return '';
     const chips = [];
@@ -725,7 +887,7 @@ footer{margin-top:26px;font-size:11.5px;color:var(--muted);line-height:1.6;text-
       if (v === MISSING && (def.hideMissing || def.key !== 'position')) return;
       chips.push(`<span class="achip ${esc(def.chipClass || '')}">${esc(attrLabel(def, v))}</span>`);
     });
-    return chips.length ? `<div class="attr-row">${chips.join('')}</div>` : '';
+    return chips.slice(0, max || chips.length).join('');
   }
 
   // ---------------- render: header ----------------
@@ -740,6 +902,7 @@ footer{margin-top:26px;font-size:11.5px;color:var(--muted);line-height:1.6;text-
 
     const badges = $('mallBadges');
     if (st && st.malls) {
+      const excl = st.excluded_malls || (gear && gear.excluded_malls) || [];
       badges.innerHTML = Object.entries(st.malls).map(([id, m]) => {
         const cls = m.ok ? 'ok' : (m.count ? 'stale' : 'fail');
         const mark = m.ok ? '✓' : '⚠';
@@ -748,7 +911,7 @@ footer{margin-top:26px;font-size:11.5px;color:var(--muted);line-height:1.6;text-
         else label = `${m.name} ${mark} ${m.count ? '이전 데이터 ' + m.count + '건' : '실패'}` + (m.last_success_at ? ` · 성공 ${fmtKst(m.last_success_at)}` : '');
         const title = m.ok ? `${m.name} 수집 성공 (${m.count}건, ${m.duration_sec || 0}초)` : `${m.name} 수집 실패: ${m.error || '알 수 없는 오류'}`;
         return `<span class="mall-badge ${cls}" title="${esc(title)}">${esc(label)}</span>`;
-      }).join('');
+      }).join('') + excl.map(m => `<span class="mall-badge excl" title="${esc(m.reason || '수집 제외')}">${esc(m.name)} · 수집 제외</span>`).join('');
     } else {
       badges.innerHTML = '';
     }
@@ -773,7 +936,7 @@ footer{margin-top:26px;font-size:11.5px;color:var(--muted);line-height:1.6;text-
 
   // ---------------- render: tabs & toolbar ----------------
   function renderTabs() {
-    const counts = { '야구화': 0, '배팅장갑': 0, '글러브': 0, 'wish': Object.keys(state.wishlist).length };
+    const counts = { '야구화': 0, '배팅장갑': 0, '글러브': 0, '배트': 0, '헬멧': 0, '보호대': 0, '기타용품': 0, 'wish': Object.keys(state.wishlist).length };
     state.groups.forEach(g => { if (counts[g.category] != null) counts[g.category]++; });
     document.querySelectorAll('#tabs .tab').forEach(btn => {
       const t = btn.dataset.tab;
@@ -819,6 +982,9 @@ footer{margin-top:26px;font-size:11.5px;color:var(--muted);line-height:1.6;text-
 
   function activeFilterLabels(catKey) {
     const out = [];
+    if (state.age) out.push(`${state.age}용`);
+    if (state.brand) out.push(`브랜드 ${state.brand}`);
+    if (state.onlyDeal) out.push('특가만');
     if (state.priceBand) {
       const band = PRICE_BANDS.find(b => b.key === state.priceBand);
       if (band) out.push(band.label);
@@ -831,10 +997,43 @@ footer{margin-top:26px;font-size:11.5px;color:var(--muted);line-height:1.6;text-
     return out;
   }
 
+  function activeFilterCount(catKey) {
+    const sel = catFilterState(catKey);
+    let n = 0;
+    if (state.age) n++;
+    if (state.brand) n++;
+    if (state.onlyDeal) n++;
+    if (state.priceBand) n++;
+    if (state.sizeOnly) n++;
+    filterableDefs(catKey).forEach(def => { if (sel[def.key]) n++; });
+    return n;
+  }
+
+  function renderActiveChips(catKey) {
+    const box = $('activeChips');
+    if (!box) return;
+    const items = [];
+    if (state.age) items.push({ clear: 'age', label: `👤 ${state.age}용` });
+    if (state.onlyDeal) items.push({ clear: 'deal', label: '🔥 특가만' });
+    if (state.sizeOnly) items.push({ clear: 'size', label: '📏 내 아이 사이즈' });
+    if (state.brand) items.push({ clear: 'brand', label: `브랜드 ${state.brand}` });
+    if (state.priceBand) {
+      const band = PRICE_BANDS.find(b => b.key === state.priceBand);
+      if (band) items.push({ clear: 'price', label: band.label });
+    }
+    const sel = catFilterState(catKey);
+    filterableDefs(catKey).forEach(def => {
+      const v = sel[def.key];
+      if (v) items.push({ clear: `cat:${def.key}`, label: `${def.label} ${attrGroupName(v) || attrLabel(def, v)}` });
+    });
+    box.innerHTML = items.map(it => `<button type="button" class="fchip" data-clear="${esc(it.clear)}" aria-label="${esc(it.label)} 필터 해제">${esc(it.label)} <span class="x" aria-hidden="true">×</span></button>`).join('');
+  }
+
   function renderToolbar() {
     if (state.tab === 'wish') return;
     $('selSort').value = state.sort;
     $('selPrice').value = state.priceBand;
+    document.querySelectorAll('#ageSeg button').forEach(b => b.classList.toggle('on', b.dataset.age === state.age));
     renderCatFilters();
     const brands = brandList(state.tab);
     const sel = $('selBrand');
@@ -850,19 +1049,31 @@ footer{margin-top:26px;font-size:11.5px;color:var(--muted);line-height:1.6;text-
     $('btnSize').classList.toggle('on', state.sizeOnly);
     $('btnSoldout').textContent = state.hideSoldout ? '품절 숨김' : '품절 표시';
 
-    const hint = $('hint');
+    const tabKey = catKeyOf(state.tab);
+    renderActiveChips(tabKey);
+    const fc = activeFilterCount(tabKey);
+    const fcnt = $('filterCount');
+    if (fcnt) { fcnt.hidden = fc === 0; fcnt.textContent = fc ? String(fc) : ''; }
+    const panel = $('filterPanel');
+    if (panel && $('btnFilter')) {
+      $('btnFilter').classList.toggle('on', !panel.hidden);
+      $('btnFilter').setAttribute('aria-expanded', panel.hidden ? 'false' : 'true');
+    }
+
+    const hints = [];
+    if (state.sort === 'popular') hints.push('🔥 인기순은 짱베이스볼·야구메타·스타디움샵의 판매인기순(고도몰 sort=sellcnt) 검색 순위 기준이에요. 판매순위 정보가 없는 야구랜드·야구일번지·야구백화점 상품은 뒤에 표시돼요.');
+    if (state.age) hints.push(`👤 ${state.age}용 필터: 상품명·라인·규격 기준 분류이에요. 유소년 표기(유소년·주니어·티볼·키즈·아동 사이즈 등)가 없는 상품은 성인용으로 분류해요.`);
     if (state.sizeOnly) {
       const parts = [];
       if (state.profile.foot_mm) parts.push(`야구화 ${state.profile.foot_mm}mm`);
       if (state.profile.glove_size) parts.push(`배팅장갑 ${state.profile.glove_size}`);
       if (state.profile.glove_inch) parts.push(`글러브 ${state.profile.glove_inch}인치`);
-      hint.innerHTML = (parts.length
+      hints.push((parts.length
         ? `📏 내 아이 사이즈 필터 켜짐: <b>${esc(parts.join(' · '))}</b>${state.profile.measured_at ? ` (측정일 ${esc(state.profile.measured_at)})` : ''} · 옵션에 사이즈가 없는 상품은 '사이즈 확인 필요'로 표시돼요.`
         : '📏 발 크기나 배팅장갑 사이즈를 먼저 설정해 주세요.') +
-        (state.priceBand ? ' · 가격대는 내 사이즈가 있는 몰 기준 최종 예상가로 계산돼요.' : '');
-    } else {
-      hint.textContent = '';
+        (state.priceBand ? ' · 가격대는 내 사이즈가 있는 몰 기준 최종 예상가로 계산돼요.' : ''));
     }
+    $('hint').innerHTML = hints.join('<br>');
   }
 
   // ---------------- render: groups ----------------
@@ -877,6 +1088,9 @@ footer{margin-top:26px;font-size:11.5px;color:var(--muted);line-height:1.6;text-
     let pool = members.filter(m => !m.sold_out);
     const fresh = pool.filter(m => !m.stale);
     if (fresh.length) pool = fresh;                       // 이전 수집 가격은 최저가 후보에서 뒤로
+    // 배송비가 확인된 몰 우선: 야구백화점처럼 배송비 미확인(0원으로 임시 계산)인 몰이 최저가·추세를 차지하지 않게.
+    const knownShip = pool.filter(m => !m.shipping_unknown);
+    if (knownShip.length) pool = knownShip;
     if (sizeFilterActive(cat)) {
       const sized = pool.filter(m => sizeMatchItem(m));
       if (sized.length) pool = sized;                     // 내 사이즈가 있는 몰 기준
@@ -889,6 +1103,7 @@ footer{margin-top:26px;font-size:11.5px;color:var(--muted);line-height:1.6;text-
     const prices = pool.map(m => m.price).filter(v => v != null);
     return {
       total, ids: new Set(ties.map(m => m.id)), ties, tie: ties.length > 1, first: pool[0],
+      shippingUnknown: !!pool[0].shipping_unknown,
       gap: second ? second.total - total : 0,
       minPrice: prices.length ? Math.min(...prices) : null,
     };
@@ -906,6 +1121,7 @@ footer{margin-top:26px;font-size:11.5px;color:var(--muted);line-height:1.6;text-
       let members = visibleMembersOf(g);
       if (!members.length) return;
       if (state.onlyDeal && !members.some(m => m.is_deal)) return;
+      if (state.age && !(g.ageSet && g.ageSet.has(state.age))) return;
       if (state.brand && !g.brands.includes(state.brand)) return;
       if (active && !members.some(m => sizeMatchItem(m))) return;
       for (const def of defs) {
@@ -940,6 +1156,21 @@ footer{margin-top:26px;font-size:11.5px;color:var(--muted);line-height:1.6;text-
       const bv = b.ctx && b.ctx.minPrice != null ? b.ctx.minPrice : 1e15;
       return av - bv;
     };
+    const totalDescCmp = (a, b) => {
+      if (a.g.allSoldOut !== b.g.allSoldOut) return a.g.allSoldOut ? 1 : -1;
+      const av = a.ctx && a.ctx.total != null ? a.ctx.total : 1e15;
+      const bv = b.ctx && b.ctx.total != null ? b.ctx.total : 1e15;
+      // 가격이 없는(품절) 상품은 방향과 무관하게 뒤로
+      const an = av >= 1e15, bn = bv >= 1e15;
+      if (an !== bn) return an ? 1 : -1;
+      return bv - av;
+    };
+    const popularCmp = (a, b) => {
+      if (a.g.allSoldOut !== b.g.allSoldOut) return a.g.allSoldOut ? 1 : -1;
+      const av = a.g.popularRank != null ? a.g.popularRank : 1e15;
+      const bv = b.g.popularRank != null ? b.g.popularRank : 1e15;
+      return av - bv;
+    };
     if (state.sort === 'compare') {
       rows.sort((a, b) => {
         const am = a.g.mallCount >= 2 ? 1 : 0;
@@ -950,6 +1181,10 @@ footer{margin-top:26px;font-size:11.5px;color:var(--muted);line-height:1.6;text-
       });
     } else if (state.sort === 'price') {
       rows.sort((a, b) => priceCmp(a, b) || byName(a, b));
+    } else if (state.sort === 'total_desc') {
+      rows.sort((a, b) => totalDescCmp(a, b) || byName(a, b));
+    } else if (state.sort === 'popular') {
+      rows.sort((a, b) => popularCmp(a, b) || totalCmp(a, b) || byName(a, b));
     } else {
       rows.sort((a, b) => totalCmp(a, b) || byName(a, b));
     }
@@ -1003,30 +1238,7 @@ footer{margin-top:26px;font-size:11.5px;color:var(--muted);line-height:1.6;text-
     return `<div class="sizes">${html}</div>`;
   }
 
-  // 펼침 영역의 타 몰 비교 한 줄: 몰명 · 최종 예상가 · 차액 · (상태 뱃지) · 보러가기
-  function otherMallRowHtml(it, ctx) {
-    // 내 사이즈가 없거나 이전 수집이라 최저가 후보에서 빠진 행은 ctx.total보다 싸게 보일 수 있으므로
-    // 차액은 기준가보다 비쌀 때만 표시한다(음수 "+-N원" 방지).
-    const delta = ctx && it.total != null && !it.sold_out ? it.total - ctx.total : null;
-    const diff = delta != null && delta > 0 ? `<span class="om-diff">+${fmt(delta)}</span>` : '';
-    const noSize = sizeFilterActive(it.category) && !sizeMatchItem(it) && ((it.options || []).length || it.category === '글러브');
-    const tags = [
-      dealBadge(it),
-      it.is_lowest ? '<span class="badge low">역대 최저</span>' : '',
-      it.sold_out ? '<span class="badge soldout">품절</span>' : '',
-      it.stale ? '<span class="badge stale">이전 수집</span>' : '',
-      noSize ? '<span class="badge nosize">📏 내 사이즈 없음</span>' : '',
-    ].join('');
-    const ship = it.shipping_fee === 0 ? '무료' : fmt(it.shipping_fee);
-    return `<div class="omline${it.sold_out ? ' so' : ''}" data-id="${esc(it.id)}">
-      <span class="badge mall mall-${esc(it.mall)}">${esc(it.mall_name)}</span>
-      <span class="om-price">${fmt(it.total)}</span>
-      ${diff}${tags}
-      <span class="om-ship">상품 ${fmt(it.price)} + 배송 ${ship}</span>
-      <a class="om-go" href="${esc(it.url)}" target="_blank" rel="noopener" aria-label="${esc(it.mall_name)}에서 보기 (새 창)">보러가기 ↗</a>
-    </div>`;
-  }
-
+  // ---------------- 카드(최저가 중심 슬림) + 상세 비교 바텀시트 ----------------
   function groupCardHtml(g, members, extraMeta) {
     const wished = !!state.wishlist[g.id];
     const img = g.image
@@ -1035,63 +1247,273 @@ footer{margin-top:26px;font-size:11.5px;color:var(--muted);line-height:1.6;text-
     const ctx = bestCtx(members, g.category);
     const soldAll = !ctx;
     const multi = g.mallCount >= 2;
-    const cmpBadge = multi
-      ? `<span class="badge cmpc multi">${g.mallCount}개 몰 비교</span>`
-      : '<span class="badge cmpc single">1개 몰</span>';
     const dealCount = members.filter(m => m.is_deal).length;
     const staleAll = members.every(m => m.stale);
-    // 최저가 몰 뱃지는 누르면 그 몰 상품으로 바로 갈 수 있게 링크로 둔다(공동 최저가면 몰마다 링크).
-    const mallBadgeLink = (m) => `<a class="badge mall mall-${esc(m.mall)}" href="${esc(m.url)}" target="_blank" rel="noopener" aria-label="${esc(m.mall_name)}에서 보기 (새 창)">${esc(m.mall_name)}</a>`;
-    const tiedBadges = ctx && ctx.tie
-      ? ctx.ties.map(mallBadgeLink).join('')
-      : (ctx ? mallBadgeLink(ctx.first) : '');
+    // 카드에서는 최저가 몰 뱃지만 표시하고, 몰로 바로 가는 링크는 상세 비교 창 안에만 둔다.
+    const mallBadges = ctx
+      ? (ctx.tie ? ctx.ties : [ctx.first]).map(m => `<span class="badge mall mall-${esc(m.mall)}">${esc(m.mall_name)}</span>`).join('')
+      : '';
     const tieGap = ctx && !ctx.tie && ctx.gap ? `<span class="best-gap">다음 몰보다 ${fmt(ctx.gap)} 저렴</span>` : '';
-    const sizeOk = !soldAll && sizeConfirmed(ctx.first) ? '<span class="badge sizeok">📏 내 사이즈 있음</span>' : '';
-    const optBadge = !soldAll && ctx.first.has_option_surcharge
-      ? `<span class="badge opt">옵션가 별도 +${Number(ctx.first.option_surcharge_min || 0).toLocaleString('ko-KR')}원~</span>` : '';
     const headBest = soldAll
       ? '<div class="best-line"><span class="badge soldout">품절</span></div>'
-      : `<div class="best-line"><span class="best-label">${ctx.tie ? '공동 최저가' : '최저가'}</span><strong class="best-price">${fmt(ctx.total)}</strong>${tiedBadges}${tieGap}${sizeOk}${optBadge}</div>`;
-    // 기본 상태에서는 최저가 몰 하나만 보여 주고, 나머지 몰은 '타 몰 비교 (+N곳)' 토글로 펼친다.
-    // 전 몰 품절(ctx 없음)이어도 여러 몰 상품이면 나머지 몰을 펼쳐 재입고 확인 상품으로 갈 수 있게 한다.
-    const others = ctx
-      ? members.filter(m => !ctx.ids.has(m.id))
-      : members.filter(m => !g.best || m.id !== g.best.id);
-    others.sort((a, b) => (Number(a.sold_out) - Number(b.sold_out)) || (Number(a.stale) - Number(b.stale)) ||
-      ((a.total == null ? 1e15 : a.total) - (b.total == null ? 1e15 : b.total)));
-    const open = state.openGroups.has(g.id);
-    const link = (ctx ? ctx.first : g.best).url;
-    const linkMall = ctx ? ctx.first.mall_name : g.best.mall_name;
-    const toggle = others.length
-      ? `<button class="btn-toggle${open ? ' open' : ''}" type="button" data-toggle="${esc(g.id)}" aria-expanded="${open ? 'true' : 'false'}" aria-controls="om-${esc(g.id)}"><span>타 몰 비교 (+${others.length}곳)</span><span class="arr" aria-hidden="true">▾</span></button>`
-      : '';
-    const othersHtml = others.length
-      ? `<div class="other-malls" id="om-${esc(g.id)}"${open ? '' : ' hidden'}>${others.map(m => otherMallRowHtml(m, ctx)).join('')}</div>`
-      : '';
-    return `<article class="card gcard${soldAll ? ' soldout' : ''}${multi ? ' multi' : ''}" data-gid="${esc(g.id)}">
+      : `<div class="best-line"><span class="best-label">${ctx.shippingUnknown ? '상품가' : (ctx.tie ? '공동 최저가' : '최저가')}</span><strong class="best-price">${fmt(ctx.total)}</strong>${mallBadges}${ctx.shippingUnknown ? '<span class="best-gap">배송비 미확인</span>' : tieGap}</div>`;
+    const ageBadge = g.ageSet && g.ageSet.has('유소년') && !g.ageSet.has('성인') ? ' <span class="achip age">유소년</span>' : '';
+    const chips = attrChipsHtml(g, 2);
+    return `<article class="card gcard${soldAll ? ' soldout' : ''}${multi ? ' multi' : ''}" data-gid="${esc(g.id)}" data-open="${esc(g.id)}">
+      <button class="card-wish${wished ? ' on' : ''}" type="button" data-wish="${esc(g.id)}" aria-pressed="${wished ? 'true' : 'false'}" aria-label="${wished ? '찜 해제' : '찜하기'}"><span aria-hidden="true">${wished ? '❤️' : '🤍'}</span></button>
       <div class="g-top">
-        <div class="thumb">${img}</div>
+        <button class="thumbbtn" type="button" data-open="${esc(g.id)}" aria-label="${esc(g.name)} 상세 보기">${img}</button>
         <div class="g-main">
           <div class="row">
-            ${cmpBadge}
+            ${multi ? `<span class="badge cmpc multi">${g.mallCount}개 몰 비교</span>` : '<span class="badge cmpc single">1개 몰</span>'}
             ${dealCount ? `<span class="badge deal">🔥 특가 ${dealCount}</span>` : ''}
-            ${staleAll ? '<span class="badge stale">이전 수집 데이터</span>' : ''}
+            ${staleAll ? '<span class="badge stale">이전 수집</span>' : ''}
           </div>
-          <a class="name" href="${esc(link)}" target="_blank" rel="noopener">${esc(g.name)}</a>
-          <div class="meta">${esc(g.brandLabel)} · ${esc(g.category)}</div>
-          ${attrChipsHtml(g)}
+          <button class="name-btn" type="button" data-open="${esc(g.id)}">${esc(g.name)}</button>
+          <div class="meta">${esc(g.brandLabel)} · ${esc(g.category)}${ageBadge}</div>
+          ${chips ? `<div class="attr-row">${chips}</div>` : ''}
           ${headBest}
           ${extraMeta || ''}
         </div>
       </div>
-      <div class="g-foot2">
-        <a class="btn-go2" href="${esc(link)}" target="_blank" rel="noopener" aria-label="${esc(linkMall)}에서 보기 (새 창)">보러가기 ↗</a>
-        <button class="btn-wish${wished ? ' on' : ''}" type="button" data-wish="${esc(g.id)}" aria-pressed="${wished ? 'true' : 'false'}" aria-label="${wished ? '찜 해제' : '찜하기'}"><span aria-hidden="true">${wished ? '❤️' : '🤍'}</span> ${wished ? '찜함' : '찜'}</button>
-        ${toggle}
-      </div>
-      ${othersHtml}
+      <div class="g-foot3"><span class="see-detail">몰별 가격·차트 보기 <span aria-hidden="true">›</span></span></div>
     </article>`;
   }
+
+  // 상품(그룹)의 일별 최저가 이력: 회원 몰 상품들의 history.series[id]를 날짜별로 합쳐 가장 싼 최종가(배송비 포함)
+  function groupHistorySeries(g) {
+    const hist = state.history;
+    const series = (hist && hist.series) || {};
+    const members = g.items || [];
+    // 배송비가 확인된 몰 상품이 있으면 그 상품들만으로 일별 최저가를 만든다(배송비 미확인 몰이 섞여 추세가 출렁이지 않게).
+    const known = members.filter(it => !it.shipping_unknown);
+    const use = known.length ? known : members;
+    const byDate = new Map();
+    use.forEach(it => {
+      const arr = series[it.id];
+      if (!Array.isArray(arr)) return;
+      arr.forEach(pt => {
+        if (!pt || !pt.d) return;
+        const v = (pt.t != null) ? pt.t : pt.p;
+        if (v == null) return;
+        if (!byDate.has(pt.d) || v < byDate.get(pt.d)) byDate.set(pt.d, v);
+      });
+    });
+    return [...byDate.entries()].sort((a, b) => a[0].localeCompare(b[0])).map(([d, v]) => ({ d, v }));
+  }
+
+  // 추세 배지용: 최근 두 수집일에 '모두' 기록이 있는 회원 상품만 비교해 수집 누락으로 생기는 가짜 오름세를 막는다.
+  function trendForGroup(g, series) {
+    if (!series || series.length < 2) return trendInfo(series || []);
+    const d1 = series[series.length - 2].d, d2 = series[series.length - 1].d;
+    const sers = (state.history && state.history.series) || {};
+    const members = (g.items || []).filter(it => !it.shipping_unknown);
+    const use = members.length ? members : (g.items || []);
+    const v1s = [], v2s = [];
+    use.forEach(it => {
+      const arr = Array.isArray(sers[it.id]) ? sers[it.id] : [];
+      const m = new Map();
+      arr.forEach(pt => { if (pt && pt.d) { const v = (pt.t != null) ? pt.t : pt.p; if (v != null) m.set(pt.d, v); } });
+      if (m.has(d1) && m.has(d2)) { v1s.push(m.get(d1)); v2s.push(m.get(d2)); }
+    });
+    if (!v1s.length) return trendInfo(series);
+    const v1 = Math.min(...v1s), v2 = Math.min(...v2s);
+    return trendInfo([{ d: series[0].d, v: series[0].v }, { d: d1, v: v1 }, { d: d2, v: v2 }]);
+  }
+
+  function trendInfo(series) {
+    const n = series.length;
+    if (!n) return { kind: 'none', label: '가격 이력 없음', detail: '아직 수집된 가격 이력이 없어요. 다음 수집부터 일별 추이가 쌓입니다.' };
+    if (n === 1) return { kind: 'first', label: '첫 수집', detail: `오늘 첫 수집 가격 ${fmt(series[0].v)} · 내일 수집부터 일별 추이가 쌓입니다.` };
+    const last = series[n - 1], prev = series[n - 2];
+    const diff = last.v - prev.v;
+    const first = series[0].v;
+    const period = last.v - first;
+    const periodTxt = period === 0 ? '첫 수집일과 같은 가격' : (period < 0 ? `첫 수집일 대비 ↓${fmt(-period)}` : `첫 수집일 대비 ↑${fmt(period)}`);
+    if (diff < 0) return { kind: 'down', label: `▼ ${fmt(-diff)} (${(Math.abs(diff) / prev.v * 100).toFixed(1)}%) 내림세`, detail: `최근 수집일(${last.d}) ${fmt(last.v)}로 전날보다 내렸어요 · ${periodTxt}` };
+    if (diff > 0) return { kind: 'up', label: `▲ ${fmt(diff)} (+${(diff / prev.v * 100).toFixed(1)}%) 오름세`, detail: `최근 수집일(${last.d}) ${fmt(last.v)}로 전날보다 올랐어요 · ${periodTxt}` };
+    return { kind: 'flat', label: '― 변동 없음 (유지)', detail: `최근 수집일(${last.d}) ${fmt(last.v)}로 전날과 같아요 · ${periodTxt}` };
+  }
+
+  function trendChartSvg(series) {
+    const W = 320, H = 122, L = 46, R = 10, T = 12, B = 22;
+    const pw = W - L - R, ph = H - T - B;
+    const fmtDot = (d) => { const p = String(d).split('-'); return `${Number(p[1])}.${Number(p[2])}`; };
+    if (!series.length) {
+      return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="가격 이력 없음"><line class="tc-grid" x1="${L}" y1="${T + ph / 2}" x2="${W - R}" y2="${T + ph / 2}" stroke-dasharray="3 3"/><text class="tc-axis" x="${W / 2}" y="${T + ph / 2 - 6}" text-anchor="middle">수집된 가격 이력이 없어요</text></svg>`;
+    }
+    const vals = series.map(p => p.v);
+    if (series.length === 1) {
+      const cx = (L + W - R) / 2, cy = T + ph / 2;
+      return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="오늘 가격 1일치">` +
+        `<line class="tc-grid" x1="${L}" y1="${cy}" x2="${W - R}" y2="${cy}" stroke-dasharray="3 3"/>` +
+        `<text class="tc-axis" x="${L - 4}" y="${cy + 3}" text-anchor="end">${Number(vals[0]).toLocaleString('ko-KR')}</text>` +
+        `<circle class="tc-dot-last" cx="${cx}" cy="${cy}" r="5"/>` +
+        `<text class="tc-val" x="${cx}" y="${cy - 10}" text-anchor="middle">${fmt(vals[0])}</text>` +
+        `<text class="tc-axis" x="${cx}" y="${H - 6}" text-anchor="middle">${fmtDot(series[0].d)} (오늘)</text></svg>`;
+    }
+    const min = Math.min(...vals), max = Math.max(...vals);
+    const span = (max - min) || Math.max(1, Math.round(max * 0.02));
+    const y = (v) => T + ph - ((v - min) / span) * ph;
+    const x = (i) => L + (i / (series.length - 1)) * pw;
+    const pts = series.map((p, i) => `${x(i).toFixed(1)},${y(p.v).toFixed(1)}`);
+    const area = `M${x(0).toFixed(1)},${(T + ph).toFixed(1)} L${pts.join(' L')} L${x(series.length - 1).toFixed(1)},${(T + ph).toFixed(1)} Z`;
+    const dots = series.map((p, i) => `<circle class="${i === series.length - 1 ? 'tc-dot-last' : 'tc-dot'}" cx="${x(i).toFixed(1)}" cy="${y(p.v).toFixed(1)}" r="${i === series.length - 1 ? 4 : 2.6}"/>`).join('');
+    const last = series[series.length - 1];
+    return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="일별 최저가 추이 차트">` +
+      `<defs><linearGradient id="tcGrad" x1="0" y1="0" x2="0" y2="1"><stop class="tc-grad-1" offset="0"/><stop class="tc-grad-2" offset="1"/></linearGradient></defs>` +
+      `<line class="tc-grid" x1="${L}" y1="${T}" x2="${W - R}" y2="${T}"/><line class="tc-grid" x1="${L}" y1="${T + ph}" x2="${W - R}" y2="${T + ph}"/>` +
+      `<text class="tc-axis" x="${L - 4}" y="${T + 3}" text-anchor="end">${Number(max).toLocaleString('ko-KR')}</text>` +
+      `<text class="tc-axis" x="${L - 4}" y="${T + ph + 3}" text-anchor="end">${Number(min).toLocaleString('ko-KR')}</text>` +
+      `<path class="tc-area" d="${area}"/><polyline class="tc-line" points="${pts.join(' ')}"/>${dots}` +
+      `<text class="tc-val" x="${(W - R).toFixed(1)}" y="${Math.max(y(last.v) - 8, T + 8).toFixed(1)}" text-anchor="end">${fmt(last.v)}</text>` +
+      `<text class="tc-axis" x="${L}" y="${H - 6}" text-anchor="start">${fmtDot(series[0].d)}</text>` +
+      `<text class="tc-axis" x="${W - R}" y="${H - 6}" text-anchor="end">${fmtDot(last.d)}</text></svg>`;
+  }
+
+  // 몰 이동 링크는 허용한 6개 몰의 https 주소만 연다.
+  const ALLOWED_MALL_URL_RE = /^https:\/\/(?:www\.|m\.)?(?:jjangbaseball\.com|baseballmeta\.com|yagooshop\.com|yaguland\.com|yaguno1\.com|baseballds\.com)\//;
+  function safeUrl(u) { const s = String(u || ''); return ALLOWED_MALL_URL_RE.test(s) ? s : '#'; }
+
+  // 상세 비교 창의 몰별 금액 행: 몰 배지 · 최종가 · 차액 · 이동 버튼(이 버튼을 눌렀을 때만 몰로 이동)
+  function mallRowDetailHtml(it, ctx) {
+    const isBest = !!(ctx && ctx.ids.has(it.id));
+    const delta = ctx && it.total != null && !it.sold_out ? it.total - ctx.total : null;
+    const diff = isBest ? '<span class="badge best">최저가</span>' : (delta != null && delta > 0 ? `<span class="om-diff">+${fmt(delta)}</span>` : '');
+    const shipTxt = it.shipping_unknown
+      ? `상품 ${fmt(it.price)} + 배송비 미확인`
+      : `상품 ${fmt(it.price)} + 배송비 ${it.shipping_fee === 0 ? '무료' : fmt(it.shipping_fee)}`;
+    const noSize = sizeFilterActive(it.category) && !sizeMatchItem(it) && ((it.options || []).length || it.category === '글러브');
+    const tags = [
+      dealBadge(it),
+      it.is_lowest ? '<span class="badge low">역대 최저</span>' : '',
+      it.sold_out ? '<span class="badge soldout">품절</span>' : '',
+      it.stale ? '<span class="badge stale">이전 수집</span>' : '',
+      sizeFilterActive(it.category) && sizeConfirmed(it) ? '<span class="badge sizeok">📏 내 사이즈 있음</span>' : '',
+      noSize ? '<span class="badge nosize">📏 내 사이즈 없음</span>' : '',
+      it.shipping_unknown ? '<span class="badge stale">배송비 미확인</span>' : '',
+    ].join('');
+    const optTxt = it.has_option_surcharge ? `<span class="chip opt">옵션 추가금 +${Number(it.option_surcharge_min || 0).toLocaleString('ko-KR')}원~</span>` : '';
+    const opts = it.options || [];
+    const soldOpts = it.soldout_options || [];
+    let optHtml = '';
+    if (opts.length || soldOpts.length) {
+      const showN = 14;
+      const show = opts.slice(0, showN).map(esc).join(' ');
+      const more = opts.length > showN ? ` 외 ${opts.length - showN}개` : '';
+      const soldTxt = soldOpts.length ? ` · 품절: ${soldOpts.slice(0, 8).map(x => `<s>${esc(x)}</s>`).join(' ')}${soldOpts.length > 8 ? ` 외 ${soldOpts.length - 8}개` : ''}` : '';
+      optHtml = `<div class="dmall-opts">옵션: ${show}${more}${soldTxt}</div>`;
+    } else if (it.category === '글러브') {
+      const inch = extractInches(it.name);
+      if (inch.length) optHtml = `<div class="dmall-opts">크기: ${inch.map(x => `${x}인치`).join(' / ')}</div>`;
+    }
+    const goLabel = it.sold_out ? '품절 · 몰에서 확인 ↗' : '이 몰에서 보기 ↗';
+    return `<div class="dmall${isBest ? ' best' : ''}${it.sold_out ? ' so' : ''}" data-id="${esc(it.id)}">
+      <div class="dmall-top">
+        <span class="badge mall mall-${esc(it.mall)}">${esc(it.mall_name)}</span>
+        ${diff}${tags}
+        <a class="om-go" href="${esc(safeUrl(it.url))}" target="_blank" rel="noopener noreferrer" aria-label="${esc(it.mall_name)}에서 보기 (새 창)">${goLabel}</a>
+      </div>
+      <div class="dmall-price-row">
+        <strong class="dmall-price">${fmt(it.total)}</strong>
+        <span class="dmall-sub">${shipTxt}</span>
+      </div>
+      ${it.shipping_note ? `<div class="dmall-sub">🚚 ${esc(it.shipping_note)}</div>` : ''}
+      ${optTxt ? `<div class="dmall-chips">${optTxt}</div>` : ''}
+      ${optHtml}
+    </div>`;
+  }
+
+  function renderDetail() {
+    const gid = state.detailGid;
+    const g = gid && state.groupById.get(gid);
+    const body = $('detailBody');
+    if (!g) { body.innerHTML = ''; return; }
+    const members = g.items.slice();
+    const ctx = bestCtx(members, g.category);
+    const series = groupHistorySeries(g);
+    const trend = trendForGroup(g, series);
+    const wished = !!state.wishlist[g.id];
+    const img = g.image
+      ? `<img loading="lazy" src="${esc(g.image)}" alt="" onerror="this.style.display='none';this.nextElementSibling&&(this.nextElementSibling.style.display='block')"><span class="noimg" style="display:none">⚾</span>`
+      : '<span class="noimg">⚾</span>';
+    // 전체 몰 정렬: 최저가 몰 먼저 → 품절/이전 수집 뒤 → 최종가 오름차순
+    const ordered = members.slice().sort((a, b) => {
+      const ab = (ctx && ctx.ids.has(a.id)) ? 0 : 1;
+      const bb = (ctx && ctx.ids.has(b.id)) ? 0 : 1;
+      if (ab !== bb) return ab - bb;
+      return (Number(a.sold_out) - Number(b.sold_out)) || (Number(a.stale) - Number(b.stale)) ||
+        ((a.total == null ? 1e15 : a.total) - (b.total == null ? 1e15 : b.total)) ||
+        String(a.mall_name).localeCompare(String(b.mall_name), 'ko');
+    });
+    const multi = g.mallCount >= 2;
+    const ageChips = [...(g.ageSet || [])].map(a => `<span class="achip age">${esc(a)}용</span>`).join('');
+    const chips = attrChipsHtml(g, 99) + ageChips;
+    const bestSummary = ctx
+      ? `<div class="d-best-summary"><span>${ctx.shippingUnknown ? '상품가 (배송비 미확인)' : (ctx.tie ? '공동 최저가' : '최저가')}</span><strong class="bp">${fmt(ctx.total)}</strong><span>${ctx.tie ? ctx.ties.map(m => esc(m.mall_name)).join(' · ') : esc(ctx.first.mall_name)}</span>${ctx.shippingUnknown ? '<span>· 배송비 미확인</span>' : (ctx.gap ? `<span>· 다음 몰보다 ${fmt(ctx.gap)} 저렴</span>` : '')}</div>`
+      : '<div class="d-best-summary"><span>현재 모든 몰 품절</span></div>';
+    const recent = series.slice(-5);
+    const pointTxt = series.length > 1
+      ? `<div class="trend-points">수집일별 최저가: ${recent.map(p => `${p.d.slice(5).replace('-', '.')} ${fmt(p.v)}`).join(' → ')}${series.length > recent.length ? ` (최근 ${recent.length}일)` : ''}</div>`
+      : '';
+    body.innerHTML = `
+      <div class="d-head">
+        <div class="d-thumb">${img}</div>
+        <div class="d-main">
+          <div class="row"><span class="badge cmpc ${multi ? 'multi' : 'single'}">${g.mallCount}개 몰 비교</span>${chips ? `<span class="attr-row">${chips}</span>` : ''}</div>
+          <h2 class="d-title" id="dTitle">${esc(g.name)}</h2>
+          <div class="meta">${esc(g.brandLabel)} · ${esc(g.category)}</div>
+        </div>
+        <button class="d-close" type="button" data-close-detail aria-label="닫기">✕</button>
+      </div>
+      ${bestSummary}
+      <div class="tool-row" style="margin-top:8px">
+        <button class="btn-wish${wished ? ' on' : ''}" type="button" data-wish="${esc(g.id)}" aria-pressed="${wished ? 'true' : 'false'}"><span aria-hidden="true">${wished ? '❤️' : '🤍'}</span> ${wished ? '찜함' : '찜하기'}</button>
+      </div>
+      <h3 class="d-sec">🏬 쇼핑몰별 금액 (${members.length}곳 · 최저가순)</h3>
+      <div class="dmall-list">${ordered.map(it => mallRowDetailHtml(it, ctx)).join('')}</div>
+      <div class="trend-card">
+        <div class="trend-head">
+          <h3 class="d-sec">📈 일별 최저가 추이 <span class="dmall-sub">(배송비 포함)</span></h3>
+          <span class="trend-badge ${trend.kind}">${esc(trend.label)}</span>
+        </div>
+        <div class="trend-chart">${trendChartSvg(series)}</div>
+        <div class="trend-note">${esc(trend.detail)}</div>
+        ${pointTxt}
+      </div>`;
+  }
+
+  let lastFocusEl = null;
+  function openDetail(gid) {
+    if (!state.groupById.has(gid)) return;
+    const wasClosed = !state.detailGid;
+    state.detailGid = gid;
+    renderDetail();
+    $('detailBg').classList.add('open');
+    if (document.body && document.body.style) document.body.style.overflow = 'hidden';
+    const m = $('detailModal');
+    if (m) m.scrollTop = 0;
+    if (wasClosed) {
+      lastFocusEl = document.activeElement || null;
+      try {
+        if (window.history && !(window.history.state && window.history.state.detail)) window.history.pushState({ detail: gid }, '');
+      } catch (e) {}
+    }
+    const cb = document.querySelector('#detailBody [data-close-detail]');
+    if (cb && cb.focus) { try { cb.focus(); } catch (e) {} }
+  }
+  function closeDetail(fromPop) {
+    if (!state.detailGid) return;
+    state.detailGid = null;
+    $('detailBg').classList.remove('open');
+    if (document.body && document.body.style) document.body.style.overflow = '';
+    try {
+      if (!fromPop && window.history && window.history.state && window.history.state.detail) window.history.back();
+    } catch (e) {}
+    if (lastFocusEl && lastFocusEl.focus) { try { lastFocusEl.focus(); } catch (e) {} }
+    lastFocusEl = null;
+  }
+  window.addEventListener('popstate', () => { if (state.detailGid) closeDetail(true); });
 
   function renderList() {
     const list = $('list');
@@ -1164,13 +1586,13 @@ footer{margin-top:26px;font-size:11.5px;color:var(--muted);line-height:1.6;text-
             <div class="thumb"><span class="noimg">⚾</span></div>
             <div class="g-main">
               <div class="row"><span class="badge stale">목록에 없음</span></div>
-              <a class="name" href="${esc(w.url || '#')}" target="_blank" rel="noopener">${esc(w.name || gid)}</a>
+              <a class="name" href="${esc(safeUrl(w.url))}" target="_blank" rel="noopener noreferrer">${esc(w.name || gid)}</a>
               <div class="meta">${esc(w.category || '')} · 이번 수집 목록에 없어요 (품절·판매 종료 가능)</div>
             </div>
           </div>
           <div class="g-foot">
             <button class="btn-wish on" type="button" data-wish="${esc(gid)}" aria-pressed="true">❤️ 찜함</button>
-            ${w.url ? `<a class="btn-go" href="${esc(w.url)}" target="_blank" rel="noopener">상품 보러가기 ↗</a>` : ''}
+            ${w.url ? `<a class="btn-go" href="${esc(safeUrl(w.url))}" target="_blank" rel="noopener noreferrer">상품 보러가기 ↗</a>` : ''}
           </div>
         </article>`;
       }
@@ -1195,6 +1617,7 @@ footer{margin-top:26px;font-size:11.5px;color:var(--muted);line-height:1.6;text-
     renderTabs();
     renderToolbar();
     renderList();
+    if (state.detailGid) renderDetail();
   }
 
   // ---------------- toast ----------------
@@ -1207,64 +1630,8 @@ footer{margin-top:26px;font-size:11.5px;color:var(--muted);line-height:1.6;text-
     toastTimer = setTimeout(() => el.classList.remove('show'), 2200);
   }
 
-  // ---------------- events ----------------
-  $('btnRefresh').addEventListener('click', () => loadData(true));
-
-  $('tabs').addEventListener('click', (e) => {
-    const btn = e.target.closest('.tab');
-    if (!btn) return;
-    state.tab = btn.dataset.tab;
-    if (state.tab === 'wish') state.brand = '';
-    savePrefs();
-    renderTabs();
-    renderToolbar();
-    renderList();
-    window.scrollTo({ top: Math.max(0, document.querySelector('.sticky-head').offsetTop - 4), behavior: 'smooth' });
-  });
-
-  $('selSort').addEventListener('change', (e) => { state.sort = e.target.value; savePrefs(); renderToolbar(); renderList(); });
-  $('selBrand').addEventListener('change', (e) => { state.brand = e.target.value; savePrefs(); renderList(); });
-  $('selPrice').addEventListener('change', (e) => { state.priceBand = e.target.value; savePrefs(); renderList(); });
-  $('catFilters').addEventListener('change', (e) => {
-    const sel = e.target.closest('select[data-fkey]');
-    if (!sel) return;
-    const tabKey = catKeyOf(state.tab);
-    const fs = catFilterState(tabKey);
-    fs[sel.dataset.fkey] = sel.value;
-    savePrefs();
-    renderList();
-  });
-
-  $('btnDeal').addEventListener('click', () => { state.onlyDeal = !state.onlyDeal; savePrefs(); renderToolbar(); renderList(); });
-  $('btnSoldout').addEventListener('click', () => { state.hideSoldout = !state.hideSoldout; savePrefs(); renderToolbar(); renderList(); });
-  $('btnSize').addEventListener('click', () => {
-    if (!state.sizeOnly && state.tab !== 'wish' && !hasSizeValue(state.tab, state.profile)) {
-      openModal();
-      toast('먼저 사이즈를 입력해 주세요');
-      return;
-    }
-    state.sizeOnly = !state.sizeOnly;
-    savePrefs(); renderToolbar(); renderList();
-  });
-  $('btnSettings').addEventListener('click', openModal);
-
-  // 타 몰 비교 토글 + wish toggle (이벤트 위임) - 찜 단위는 상품(그룹) 카드
-  $('list').addEventListener('click', (e) => {
-    const tgl = e.target.closest('[data-toggle]');
-    if (tgl) {
-      const gid = tgl.getAttribute('data-toggle');
-      const open = !state.openGroups.has(gid);
-      if (open) state.openGroups.add(gid); else state.openGroups.delete(gid);
-      tgl.setAttribute('aria-expanded', open ? 'true' : 'false');
-      tgl.classList.toggle('open', open);
-      const card = tgl.closest('.gcard');
-      const panel = card && card.querySelector('.other-malls');
-      if (panel) panel.hidden = !open;
-      return;
-    }
-    const btn = e.target.closest('[data-wish]');
-    if (!btn) return;
-    const gid = btn.getAttribute('data-wish');
+  // 찜 토글 (카드·상세 창 공용)
+  function toggleWish(gid) {
     if (state.wishlist[gid]) {
       delete state.wishlist[gid];
       toast('찜 목록에서 뺐어요');
@@ -1282,6 +1649,95 @@ footer{margin-top:26px;font-size:11.5px;color:var(--muted);line-height:1.6;text-
     }
     saveWishlist();
     renderTabs(); renderToolbar(); renderList();
+    if (state.detailGid === gid) renderDetail();
+  }
+
+  // ---------------- events ----------------
+  $('btnRefresh').addEventListener('click', () => loadData(true));
+
+  $('tabs').addEventListener('click', (e) => {
+    const btn = e.target.closest('.tab');
+    if (!btn) return;
+    state.tab = btn.dataset.tab;
+    if (state.tab === 'wish') state.brand = '';
+    savePrefs();
+    renderTabs();
+    renderToolbar();
+    renderList();
+    window.scrollTo({ top: Math.max(0, document.querySelector('.sticky-head').offsetTop - 4), behavior: 'smooth' });
+  });
+
+  $('btnFilter').addEventListener('click', () => {
+    const panel = $('filterPanel');
+    panel.hidden = !panel.hidden;
+    renderToolbar();
+  });
+
+  $('ageSeg').addEventListener('click', (e) => {
+    const btn = e.target.closest('button[data-age]');
+    if (!btn) return;
+    state.age = AGE_VALUES.includes(btn.dataset.age) ? btn.dataset.age : '';
+    savePrefs(); renderToolbar(); renderList();
+  });
+
+  $('activeChips').addEventListener('click', (e) => {
+    const chip = e.target.closest('[data-clear]');
+    if (!chip) return;
+    const what = chip.dataset.clear;
+    if (what === 'age') state.age = '';
+    else if (what === 'deal') state.onlyDeal = false;
+    else if (what === 'size') state.sizeOnly = false;
+    else if (what === 'brand') state.brand = '';
+    else if (what === 'price') state.priceBand = '';
+    else if (what.startsWith('cat:')) {
+      const key = what.slice(4);
+      const fs = catFilterState(catKeyOf(state.tab));
+      fs[key] = '';
+      $('selPrice').value = state.priceBand;
+    }
+    savePrefs(); renderToolbar(); renderList();
+  });
+
+  $('selSort').addEventListener('change', (e) => { state.sort = e.target.value; savePrefs(); renderToolbar(); renderList(); });
+  $('selBrand').addEventListener('change', (e) => { state.brand = e.target.value; savePrefs(); renderToolbar(); renderList(); });
+  $('selPrice').addEventListener('change', (e) => { state.priceBand = e.target.value; savePrefs(); renderToolbar(); renderList(); });
+  $('catFilters').addEventListener('change', (e) => {
+    const sel = e.target.closest('select[data-fkey]');
+    if (!sel) return;
+    const tabKey = catKeyOf(state.tab);
+    const fs = catFilterState(tabKey);
+    fs[sel.dataset.fkey] = sel.value;
+    savePrefs();
+    renderToolbar(); renderList();
+  });
+
+  $('btnDeal').addEventListener('click', () => { state.onlyDeal = !state.onlyDeal; savePrefs(); renderToolbar(); renderList(); });
+  $('btnSoldout').addEventListener('click', () => { state.hideSoldout = !state.hideSoldout; savePrefs(); renderToolbar(); renderList(); });
+  $('btnSize').addEventListener('click', () => {
+    if (!state.sizeOnly && state.tab !== 'wish' && !hasSizeValue(state.tab, state.profile)) {
+      openModal();
+      toast('먼저 사이즈를 입력해 주세요');
+      return;
+    }
+    state.sizeOnly = !state.sizeOnly;
+    savePrefs(); renderToolbar(); renderList();
+  });
+  $('btnSettings').addEventListener('click', openModal);
+
+  // 카드 클릭: 찜 버튼을 뺀 카드(썸네일·제목·카드 전체)를 누르면 몰로 바로 가지 않고 상세 비교 창을 연다.
+  $('list').addEventListener('click', (e) => {
+    const wishBtn = e.target.closest('[data-wish]');
+    if (wishBtn) { toggleWish(wishBtn.getAttribute('data-wish')); return; }
+    const openEl = e.target.closest('[data-open]');
+    if (openEl) { openDetail(openEl.getAttribute('data-open')); return; }
+  });
+
+  // 상세 비교 창: 배경/닫기 버튼으로 닫고, 몰 링크(a.om-go)는 일반 링크 이동으로 둔다.
+  $('detailBg').addEventListener('click', (e) => {
+    if (e.target === $('detailBg')) { closeDetail(); return; }
+    if (e.target.closest('[data-close-detail]')) { closeDetail(); return; }
+    const wishBtn = e.target.closest('[data-wish]');
+    if (wishBtn) { toggleWish(wishBtn.getAttribute('data-wish')); return; }
   });
 
   // ---------------- modal ----------------
@@ -1295,7 +1751,7 @@ footer{margin-top:26px;font-size:11.5px;color:var(--muted);line-height:1.6;text-
   function closeModal() { $('modalBg').classList.remove('open'); }
   $('btnModalClose').addEventListener('click', closeModal);
   $('modalBg').addEventListener('click', (e) => { if (e.target === $('modalBg')) closeModal(); });
-  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeModal(); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { closeDetail(); closeModal(); } });
 
   $('btnModalSave').addEventListener('click', () => {
     const foot = Number($('inFoot').value);
@@ -1326,7 +1782,7 @@ footer{margin-top:26px;font-size:11.5px;color:var(--muted);line-height:1.6;text-
       exported_at: new Date().toISOString(),
       profile: state.profile,
       wishlist: state.wishlist,
-      prefs: { version: 3, tab: state.tab, sort: state.sort, brand: state.brand, onlyDeal: state.onlyDeal, hideSoldout: state.hideSoldout, sizeOnly: state.sizeOnly, priceBand: state.priceBand, catFilters: state.catFilters },
+      prefs: { version: 4, tab: state.tab, sort: state.sort, age: state.age, brand: state.brand, onlyDeal: state.onlyDeal, hideSoldout: state.hideSoldout, sizeOnly: state.sizeOnly, priceBand: state.priceBand, catFilters: state.catFilters },
     };
     const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
     const a = document.createElement('a');
@@ -1364,6 +1820,7 @@ footer{margin-top:26px;font-size:11.5px;color:var(--muted);line-height:1.6;text-
           const p = data.prefs;
           if (p.tab) state.tab = p.tab;
           if (SORTS.includes(p.sort)) state.sort = p.sort;
+          state.age = AGE_VALUES.includes(p.age) ? p.age : '';
           if (typeof p.brand === 'string') state.brand = p.brand;
           if (typeof p.onlyDeal === 'boolean') state.onlyDeal = p.onlyDeal;
           if (typeof p.hideSoldout === 'boolean') state.hideSoldout = p.hideSoldout;
