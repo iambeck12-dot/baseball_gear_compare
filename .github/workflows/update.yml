@@ -93,8 +93,10 @@ jobs:
       - name: Build Pages artifact
         if: steps.gate.outputs.run == 'true'
         run: |
-          mkdir -p _site/data
+          mkdir -p _site/data _site/icons
           cp index.html _site/index.html
+          cp manifest.webmanifest sw.js _site/
+          cp icons/icon-192.png icons/icon-512.png icons/maskable-512.png icons/apple-touch-icon.png _site/icons/
           cp data/gear.json data/status.json data/history.json _site/data/
 
       - name: Upload Pages artifact
