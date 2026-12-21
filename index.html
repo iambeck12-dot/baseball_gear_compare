@@ -758,8 +758,10 @@ footer{margin-top:26px;font-size:11.5px;color:var(--muted);line-height:1.6;text-
   function mallRowHtml(it, ctx) {
     const isBest = !!ctx && ctx.ids.has(it.id);
     const bestBadge = isBest ? `<span class="badge best">${ctx.tie ? '공동 최저가' : '최저가'}</span>` : '';
-    const diff = ctx && !isBest && it.total != null && !it.sold_out
-      ? `<span class="mline-diff">+${fmt(it.total - ctx.total)}</span>` : '';
+    // 내 사이즈가 없거나 이전 수집이라 최저가 후보에서 빠진 행은 ctx.total보다 싸게 보일 수 있으므로
+    // 차액은 기준가보다 비쌀 때만 표시한다(음수 "+-N원" 방지).
+    const delta = ctx && !isBest && it.total != null && !it.sold_out ? it.total - ctx.total : null;
+    const diff = delta != null && delta > 0 ? `<span class="mline-diff">+${fmt(delta)}</span>` : '';
     const chips = rowChips(it);
     return `<div class="mline${isBest ? ' best' : ''}${it.sold_out ? ' so' : ''}" data-id="${esc(it.id)}">
       <div class="mline-head">
