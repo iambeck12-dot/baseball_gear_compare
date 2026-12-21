@@ -167,7 +167,7 @@
 
 ```bash
 pip install -r requirements.txt
-python3 -m unittest discover -s tests          # 수집기·프론트 로직 테스트 22개
+python3 -m unittest discover -s tests          # 수집기·프론트 로직 테스트 24개
 python3 scraper/collector.py --delay 1.2 --limit 20
 # 디버그: 한 몰/한 품목만, 적은 수로
 python3 scraper/collector.py --only-mall yaguland --only-category helmet --limit 2 --data-dir /tmp/gear-test
