@@ -194,11 +194,111 @@ class ListOnlyItemTests(unittest.TestCase):
     def test_items_from_candidates_skips_missing_price(self):
         cat = next(c for c in collector.CATEGORIES if c["key"] == "glove")
         cands = [self._cand(price=None, orig=None, goods_no="1"), self._cand(goods_no="2")]
-        items, missing = collector._items_from_candidates("jjangbaseball", collector.MALLS["jjangbaseball"],
-                                                          cat, cands, 10, "2026-12-21T22:00:00+09:00")
+        items, missing, suspect = collector._items_from_candidates(
+            "jjangbaseball", collector.MALLS["jjangbaseball"], cat, cands, 10, "2026-12-21T22:00:00+09:00")
         self.assertEqual(len(items), 1)
         self.assertEqual(missing, 1)
+        self.assertEqual(suspect, 0)
         self.assertEqual(items[0]["goods_no"], "2")
+
+    def test_items_from_candidates_rejects_suspect_prices(self):
+        # 1,000원 미만·정가 대비 85% 초과 할인은 오독 가격으로 보고 버린다('회원공개'·쿠폰 문구 방지)
+        cat = next(c for c in collector.CATEGORIES if c["key"] == "glove")
+        cands = [self._cand(price=11, orig=None, goods_no="1"),
+                 self._cand(price=10000, orig=200000, goods_no="2"),
+                 self._cand(price=80000, orig=100000, goods_no="3")]
+        items, missing, suspect = collector._items_from_candidates(
+            "jjangbaseball", collector.MALLS["jjangbaseball"], cat, cands, 10, "2026-12-21T22:00:00+09:00")
+        self.assertEqual([it["goods_no"] for it in items], ["3"])
+        self.assertEqual(missing, 0)
+        self.assertEqual(suspect, 2)
+
+    def test_price_helpers_ignore_percent_and_strikethrough(self):
+        from bs4 import BeautifulSoup
+        soup = BeautifulSoup("<strong><span class='jj_pct'>12.5%</span> <del>50,000원</del> 43,750원</strong>", "html.parser")
+        self.assertEqual(collector.element_price(soup), 43750)
+        soup2 = BeautifulSoup("<strong class='item_price'><span>회원공개</span> <span>가격문의</span></strong>", "html.parser")
+        self.assertIsNone(collector.element_price(soup2))
+        self.assertEqual(collector.parse_price_amounts("12.5% 3,900원"), [3900])
+
+
+class HistoryBasisTests(unittest.TestCase):
+    def _it(self, **kw):
+        base = {"id": "jjangbaseball:1", "price": 100000, "total": 102800, "spec_source": "list",
+                "shipping_estimated": True, "shipping_unknown": False}
+        base.update(kw)
+        return base
+
+    def test_estimated_items_do_not_inherit_detail_lowest_or_compare_total(self):
+        history = {"latest": {"jjangbaseball:1": {"price": 100000, "total": 102800, "date": "2026-12-20"}},
+                   "lowest": {"jjangbaseball:1": {"price": 100000, "total": 102800, "date": "2026-12-20"}},
+                   "series": {"jjangbaseball:1": [{"d": "2026-12-20", "p": 100000, "t": 102800}]}}
+        it = self._it()
+        collector.update_history(history, [it], "2026-12-21", "2026-12-21T22:00:00+09:00")
+        # 전날(기준 없음=상세)과 오늘(estimated): total이 아닌 price로 비교 → 가격 그대로면 특가·역대최저 아님
+        self.assertFalse(it["is_deal"])
+        self.assertFalse(it["is_lowest"])
+        self.assertEqual(history["latest"]["jjangbaseball:1"]["basis"], "estimated")
+        self.assertEqual(it["lowest_total"], 102800)  # 기준이 바뀌어 lowest 재설정
+
+    def test_same_basis_uses_total_and_compact_d2(self):
+        history = {"latest": {}, "lowest": {}, "series": {}}
+        d1 = self._it()
+        collector.update_history(history, [d1], "2026-12-20", "2026-12-20T22:00:00+09:00")
+        d2 = self._it(price=90000, total=92800, shipping_fee=2800)
+        collector.update_history(history, [d2], "2026-12-21", "2026-12-21T22:00:00+09:00")
+        self.assertTrue(d2["is_deal"])
+        self.assertTrue(d2["is_lowest"])
+        self.assertEqual(d2["drop_amount"], 10000)
+        # 가격이 그대로인 날은 점을 새로 쌓지 않고 d2만 늘린다
+        d3 = self._it(price=90000, total=92800, shipping_fee=2800)
+        collector.update_history(history, [d3], "2026-12-22", "2026-12-22T22:00:00+09:00")
+        s = history["series"]["jjangbaseball:1"]
+        self.assertEqual(len(s), 2)
+        self.assertEqual(s[-1]["d"], "2026-12-21")
+        self.assertEqual(s[-1]["d2"], "2026-12-22")
+        self.assertFalse(d3["is_deal"])
+
+    def test_old_history_pruned(self):
+        history = {"latest": {"gone:1": {"price": 1000, "total": 1000, "date": "2026-01-01", "basis": "detail"}},
+                   "lowest": {"gone:1": {"price": 1000, "total": 1000, "date": "2026-01-01", "basis": "detail"}},
+                   "series": {"gone:1": [{"d": "2026-01-01", "p": 1000, "t": 1000, "b": "detail"}]}}
+        it = self._it(id="jjangbaseball:2")
+        collector.update_history(history, [it], "2026-12-21", "2026-12-21T22:00:00+09:00")
+        self.assertNotIn("gone:1", history["series"])
+        self.assertNotIn("gone:1", history["latest"])
+        self.assertNotIn("gone:1", history["lowest"])
+
+
+class MatchingReviewTests(unittest.TestCase):
+    def _item(self, mall, name, goods_no, **kw):
+        base = {"id": f"{mall}:{goods_no}", "mall": mall, "goods_no": goods_no, "name": name,
+                "category": "글러브", "category_key": "glove", "price": 100000, "total": 100000,
+                "options": [], "soldout_options": [], "stale": False, "shipping_unknown": False}
+        base.update(kw)
+        return base
+
+    def test_code_chain_matches(self):
+        # 6000253 → 6000253100 → UA6000253100 체인도 같은 그룹으로 묶여야 한다
+        items = [self._item("a", "브랜드 글러브 6000253", "1", brand="미즈노"),
+                 self._item("b", "미즈노 글러브 6000253100", "2", brand="미즈노"),
+                 self._item("c", "미즈노 UA6000253100 글러브", "3", brand="미즈노")]
+        collector.assign_product_groups(items)
+        self.assertEqual(len({it["group_id"] for it in items}), 1)
+
+    def test_duplicate_name_same_mall_not_token_matched(self):
+        # 같은 몰에 같은 토큰·색상 상품이 여러 개면(색상만 상품명에 없음) 임의 짝짓기를 하지 않는다
+        items = [self._item("baseballds", "SSK PROEDGE 인조잔디화", "1"),
+                 self._item("baseballds", "SSK PROEDGE 인조잔디화", "2"),
+                 self._item("skyline", "SSK PROEDGE 인조잔디화", "3")]
+        collector.assign_product_groups(items)
+        self.assertNotEqual(items[0]["group_id"], items[1]["group_id"])
+        self.assertNotEqual(items[0]["group_id"], items[2]["group_id"])
+        # 몰마다 하나씩이면 기존처럼 묶는다
+        items2 = [self._item("baseballds", "SSK PROEDGE 인조잔디화", "1"),
+                  self._item("skyline", "SSK PROEDGE 인조잔디화", "2")]
+        collector.assign_product_groups(items2)
+        self.assertEqual(items2[0]["group_id"], items2[1]["group_id"])
 
 
 if __name__ == "__main__":
