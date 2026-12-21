@@ -122,7 +122,7 @@
 | `total` | `price + shipping_fee` (배송비 포함 최종 예상가) |
 | `options`, `soldout_options`, `sold_out` | 판매 가능한 옵션 이름 목록, 품절 옵션, 전체 품절 여부 |
 | `has_option_surcharge`, `option_surcharge_min`, `extra_options` | 옵션·추가상품 추가금 여부와 최소 추가금 |
-| `attrs` | 카테고리별 세부 속성 (`{"glove_position": "내야", "glove_material": "소가죽", "glove_tier": "주니어·실전", "glove_grade": "3등급"}`). 야구화·배팅장갑은 `{}`이며 확장 시 키가 추가됩니다. 위 ‘세부 필터’ 참고 |
+| `attrs` | 카테고리별 세부 속성 (`{"glove_position": "내야", "glove_material": "소가죽", "glove_tier": "유소년·주니어", "glove_grade": "SSK 3등급"}`). 야구화·배팅장갑은 `{}`이며 확장 시 키가 추가됩니다. 위 ‘세부 필터’ 참고 |
 | `is_deal`, `drop_amount`, `drop_pct`, `prev_total`, `prev_price`, `prev_date` | 직전 수집 대비 가격 하락(특가) 정보 |
 | `is_lowest`, `lowest_total` | 역대 최저가 여부 |
 | `stale` | 이번 수집 실패로 직전 성공 데이터를 그대로 보여 주는 상품인지 |
