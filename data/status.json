@@ -1,0 +1,134 @@
+{
+  "version": 1,
+  "date": "2026-12-21",
+  "updated_at": "2026-12-21T15:16:10+09:00",
+  "attempted_at": "2026-12-21T15:16:10+09:00",
+  "all_ok": true,
+  "any_success": true,
+  "any_failure": false,
+  "preserved_items": 0,
+  "total_items": 120,
+  "request_count": 127,
+  "malls": {
+    "jjangbaseball": {
+      "name": "짱베이스볼",
+      "url": "https://www.jjangbaseball.com",
+      "ok": true,
+      "partial": false,
+      "count": 40,
+      "categories": {
+        "야구화": {
+          "ok": true,
+          "count": 20,
+          "error": null,
+          "meta": {
+            "pages_fetched": 1,
+            "raw_found": 40,
+            "irrelevant_filtered": 3,
+            "fallback_unfiltered": false,
+            "detail_failed": 0
+          },
+          "collected_at": "2026-12-21T15:16:10+09:00"
+        },
+        "배팅장갑": {
+          "ok": true,
+          "count": 20,
+          "error": null,
+          "meta": {
+            "pages_fetched": 1,
+            "raw_found": 40,
+            "irrelevant_filtered": 0,
+            "fallback_unfiltered": false,
+            "detail_failed": 0
+          },
+          "collected_at": "2026-12-21T15:16:10+09:00"
+        }
+      },
+      "collected_at": "2026-12-21T15:16:10+09:00",
+      "last_success_at": "2026-12-21T15:16:10+09:00",
+      "last_attempt_at": "2026-12-21T15:16:10+09:00",
+      "error": null,
+      "duration_sec": 71.9
+    },
+    "baseballmeta": {
+      "name": "야구메타",
+      "url": "https://baseballmeta.com",
+      "ok": true,
+      "partial": false,
+      "count": 40,
+      "categories": {
+        "야구화": {
+          "ok": true,
+          "count": 20,
+          "error": null,
+          "meta": {
+            "pages_fetched": 2,
+            "raw_found": 40,
+            "irrelevant_filtered": 7,
+            "fallback_unfiltered": false,
+            "detail_failed": 0
+          },
+          "collected_at": "2026-12-21T15:16:10+09:00"
+        },
+        "배팅장갑": {
+          "ok": true,
+          "count": 20,
+          "error": null,
+          "meta": {
+            "pages_fetched": 1,
+            "raw_found": 20,
+            "irrelevant_filtered": 0,
+            "fallback_unfiltered": false,
+            "detail_failed": 0
+          },
+          "collected_at": "2026-12-21T15:16:10+09:00"
+        }
+      },
+      "collected_at": "2026-12-21T15:16:10+09:00",
+      "last_success_at": "2026-12-21T15:16:10+09:00",
+      "last_attempt_at": "2026-12-21T15:16:10+09:00",
+      "error": null,
+      "duration_sec": 83.1
+    },
+    "yagooshop": {
+      "name": "스타디움샵",
+      "url": "https://www.yagooshop.com",
+      "ok": true,
+      "partial": false,
+      "count": 40,
+      "categories": {
+        "야구화": {
+          "ok": true,
+          "count": 20,
+          "error": null,
+          "meta": {
+            "pages_fetched": 1,
+            "raw_found": 20,
+            "irrelevant_filtered": 0,
+            "fallback_unfiltered": false,
+            "detail_failed": 0
+          },
+          "collected_at": "2026-12-21T15:16:10+09:00"
+        },
+        "배팅장갑": {
+          "ok": true,
+          "count": 20,
+          "error": null,
+          "meta": {
+            "pages_fetched": 1,
+            "raw_found": 20,
+            "irrelevant_filtered": 0,
+            "fallback_unfiltered": false,
+            "detail_failed": 0
+          },
+          "collected_at": "2026-12-21T15:16:10+09:00"
+        }
+      },
+      "collected_at": "2026-12-21T15:16:10+09:00",
+      "last_success_at": "2026-12-21T15:16:10+09:00",
+      "last_attempt_at": "2026-12-21T15:16:10+09:00",
+      "error": null,
+      "duration_sec": 72.6
+    }
+  }
+}
