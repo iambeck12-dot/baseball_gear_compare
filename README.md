@@ -2,7 +2,7 @@
 
 야구 전문몰 **6곳**(**짱베이스볼**, **야구메타**, **스타디움샵**, **야구랜드**, **야구일번지**, **야구백화점**)의
 **7개 품목**(**야구화**·**배팅장갑**·**글러브**·**배트**·**헬멧**·**보호대**·**기타용품**) 가격을
-매일 아침 자동으로 모아, **같은 상품(모델)끼리 한 카드로 묶어 몰별 가격을 비교**해 주는 개인용 웹앱(PWA)입니다.
+매일 새벽 4시·오후 4시 두 번 자동으로 모아, **같은 상품(모델)끼리 한 카드로 묶어 몰별 가격을 비교**해 주는 개인용 웹앱(PWA)입니다.
 
 - 웹앱: https://iambeck12-dot.github.io/baseball_gear_compare/
 - 수집 작업(Actions): https://github.com/iambeck12-dot/baseball_gear_compare/actions/workflows/update.yml
@@ -34,7 +34,7 @@
 | `data/gear.json` | 최신 상품 목록 (가격·배송비·옵션·품절·특가·`group_id`·`age_group`·`popular_rank`·`attrs`·`match_stats`) |
 | `data/status.json` | 몰별/품목별 수집 성공 여부·건수·수집 시각(KST)·오류·제외 몰(`excluded_malls`) |
 | `data/history.json` | 상품별 최근값·최저가·일별 시계열(`series`: `{d, p, t}` 90일) — 특가 계산과 가격 추이 차트에 사용 |
-| `.github/workflows/update.yml` | 매일 07:37 KST(+예비 08:17) 수집 → 커밋 → GitHub Pages 배포 (timeout 30분, 6몰 병렬 수집으로 5~10분) |
+| `.github/workflows/update.yml` | 매일 04:05 · 16:05 KST 수집(+예비 04:45 · 16:45, 해당 회차가 이미 성공했으면 건너뜀) → 커밋 → GitHub Pages 배포 (timeout 30분, 6몰 병렬 수집으로 5~10분) |
 | `tests/` | 수집기·프론트 로직 골든 테스트 (`python3 -m unittest discover -s tests`) |
 
 ## 수집 방식

@@ -43,8 +43,10 @@ header.top{background:linear-gradient(160deg,var(--brand) 0%,var(--brand2) 100%)
 header.top .wrap{padding-bottom:0}
 h1{margin:0;font-size:21px;letter-spacing:-.02em;display:flex;align-items:center;gap:6px}
 .sub{margin:4px 0 10px;font-size:12.5px;opacity:.86}
-.updated{font-size:13px;font-weight:600;background:rgba(255,255,255,.14);display:inline-flex;gap:6px;align-items:center;padding:5px 10px;border-radius:999px}
+.updated{font-size:13px;font-weight:600;background:rgba(255,255,255,.16);display:inline-flex;flex-wrap:wrap;gap:4px 8px;align-items:center;padding:6px 12px;border-radius:14px;border:1px solid rgba(255,255,255,.22);max-width:100%}
+.updated .utime{font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
 .updated .age{font-weight:400;opacity:.85}
+.update-note{font-size:11.5px;opacity:.82;margin:5px 0 0}
 .mall-badges{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 12px}
 .mall-badge{font-size:12px;padding:4px 9px;border-radius:999px;background:rgba(255,255,255,.14);display:inline-flex;gap:5px;align-items:center;border:1px solid transparent}
 .mall-badge.ok{background:rgba(255,255,255,.16)}
@@ -316,6 +318,7 @@ button.name-btn{background:none;border:0;padding:0;text-align:left;font:inherit;
     <h1>⚾ 야구용품 최저가 비교</h1>
     <div class="sub">짱베이스볼 · 야구메타 · 스타디움샵 · 야구랜드 · 야구일번지 · 야구백화점 6곳의 야구화·배팅장갑·글러브·배트·헬멧·보호대·기타용품을 같은 상품(모델)끼리 묶어 몰별 가격과 일별 가격 추이를 비교해요</div>
     <div class="updated" id="updated"><span>불러오는 중…</span></div>
+    <div class="update-note">🕒 자동 업데이트: 매일 04:00 · 16:00 KST (하루 2회)</div>
     <div class="mall-badges" id="mallBadges"></div>
     <div class="actions-top">
       <button class="btn btn-refresh" id="btnRefresh" type="button">🔄 최신 데이터 새로고침</button>
@@ -389,7 +392,7 @@ button.name-btn{background:none;border:0;padding:0;text-align:left;font:inherit;
   카드 1개 = 같은 상품(모델) 1개예요. 카드를 누르면 쇼핑몰별 금액·옵션·일별 가격 추이를 볼 수 있고, 원하는 쇼핑몰의 버튼을 눌렀을 때만 그 몰로 이동해요.<br>
   몰별 가격은 각 쇼핑몰 상품 페이지 기준이며 실제 결제 금액은 옵션·배송지에 따라 달라질 수 있어요. 야구백화점은 상품 페이지에 배송비 정보가 없어 '배송비 미확인'으로 표시해요.<br>
   수집 쇼핑몰: 짱베이스볼 · 야구메타 · 스타디움샵 · 야구랜드 · 야구일번지 · 야구백화점 (야수베이스볼은 네이버 스마트스토어만 있어 자동 수집에서 제외)<br>
-  자동 수집: 매일 07:37 KST (예비 08:17) · 데이터는 GitHub 저장소 <span id="repoName">iambeck12-dot/baseball_gear_compare</span>에 저장 · 개인용
+  자동 업데이트: 매일 04:00 · 16:00 KST (실패 시 예비 실행 04:45 · 16:45) · 데이터는 GitHub 저장소 <span id="repoName">iambeck12-dot/baseball_gear_compare</span>에 저장 · 개인용
 </footer>
 
 <!-- 사이즈 설정 / 백업 모달 -->
@@ -549,6 +552,12 @@ button.name-btn{background:none;border:0;padding:0;text-align:left;font:inherit;
     const pad = (x) => String(x).padStart(2, '0');
     const date = withYear ? `${p.y}.${pad(p.mo)}.${pad(p.d)}` : `${pad(p.mo)}.${pad(p.d)}`;
     return `${date} (${WD[p.wd]}) ${pad(p.h)}:${pad(p.mi)}`;
+  }
+  function fmtKstStamp(iso) {
+    const p = kstParts(iso);
+    if (!p) return '-';
+    const pad = (x) => String(x).padStart(2, '0');
+    return `${p.y}-${pad(p.mo)}-${pad(p.d)} (${WD[p.wd]}) ${pad(p.h)}:${pad(p.mi)} KST`;
   }
   function agoKst(iso) {
     const t = new Date(iso).getTime();
@@ -895,7 +904,7 @@ button.name-btn{background:none;border:0;padding:0;text-align:left;font:inherit;
     const gear = state.gear, st = state.status;
     const upd = $('updated');
     if (gear) {
-      upd.innerHTML = `<span>마지막 갱신: ${esc(fmtKst(gear.updated_at, true))}</span><span class="age">(${esc(agoKst(gear.updated_at))})</span>`;
+      upd.innerHTML = `<span>🕒 마지막 업데이트</span><strong class="utime">${esc(fmtKstStamp(gear.updated_at))}</strong><span class="age">(${esc(agoKst(gear.updated_at))})</span>`;
     } else {
       upd.innerHTML = '<span>데이터를 불러오지 못했어요</span>';
     }
@@ -929,7 +938,7 @@ button.name-btn{background:none;border:0;padding:0;text-align:left;font:inherit;
     }
     if (gear && gear.updated_at) {
       const hrs = (Date.now() - new Date(gear.updated_at).getTime()) / 3600000;
-      if (hrs > 30) html += `<div class="banner">🕒 마지막 갱신이 ${Math.floor(hrs)}시간 전이에요. GitHub 저장소는 60일간 활동이 없으면 예약 수집이 꺼질 수 있으니, 오래됐다면 재수집을 실행해 주세요.</div>`;
+      if (hrs > 14) html += `<div class="banner">🕒 마지막 업데이트가 ${Math.floor(hrs)}시간 전이에요. 자동 업데이트(매일 04:00 · 16:00 KST)가 지연되거나 실패했을 수 있으니, 잠시 뒤 새로고침하거나 GitHub에서 재수집을 실행해 주세요.</div>`;
     }
     banners.innerHTML = html;
   }
