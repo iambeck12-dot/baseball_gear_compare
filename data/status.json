@@ -1,20 +1,29 @@
 {
   "version": 1,
   "date": "2026-12-21",
-  "updated_at": "2026-12-21T19:52:58+09:00",
-  "attempted_at": "2026-12-21T19:52:58+09:00",
-  "all_ok": true,
+  "updated_at": "2026-12-21T21:59:55+09:00",
+  "attempted_at": "2026-12-21T21:59:55+09:00",
+  "all_ok": false,
+  "all_collected": false,
   "any_success": true,
   "any_failure": false,
+  "skipped_malls": [
+    "mizuno"
+  ],
   "preserved_items": 0,
-  "total_items": 718,
-  "request_count": 809,
+  "total_items": 1187,
+  "request_count": 1352,
   "malls": {
     "jjangbaseball": {
       "name": "짱베이스볼",
       "url": "https://www.jjangbaseball.com",
       "type": "godomall",
+      "official": false,
       "ok": true,
+      "skipped": false,
+      "skip_kind": null,
+      "skip_reason": null,
+      "skip_streak": 0,
       "partial": false,
       "count": 123,
       "categories": {
@@ -37,7 +46,7 @@
               20
             ]
           },
-          "collected_at": "2026-12-21T19:52:58+09:00"
+          "collected_at": "2026-12-21T21:59:55+09:00"
         },
         "배팅장갑": {
           "ok": true,
@@ -58,7 +67,7 @@
               20
             ]
           },
-          "collected_at": "2026-12-21T19:52:58+09:00"
+          "collected_at": "2026-12-21T21:59:55+09:00"
         },
         "글러브": {
           "ok": true,
@@ -81,7 +90,7 @@
               10
             ]
           },
-          "collected_at": "2026-12-21T19:52:58+09:00"
+          "collected_at": "2026-12-21T21:59:55+09:00"
         },
         "배트": {
           "ok": true,
@@ -102,7 +111,7 @@
               15
             ]
           },
-          "collected_at": "2026-12-21T19:52:58+09:00"
+          "collected_at": "2026-12-21T21:59:55+09:00"
         },
         "헬멧": {
           "ok": true,
@@ -123,7 +132,7 @@
               15
             ]
           },
-          "collected_at": "2026-12-21T19:52:58+09:00"
+          "collected_at": "2026-12-21T21:59:55+09:00"
         },
         "보호대": {
           "ok": true,
@@ -144,7 +153,7 @@
               15
             ]
           },
-          "collected_at": "2026-12-21T19:52:58+09:00"
+          "collected_at": "2026-12-21T21:59:55+09:00"
         },
         "기타용품": {
           "ok": true,
@@ -169,20 +178,32 @@
               4
             ]
           },
-          "collected_at": "2026-12-21T19:52:58+09:00"
+          "collected_at": "2026-12-21T21:59:55+09:00"
         }
       },
-      "collected_at": "2026-12-21T19:52:58+09:00",
-      "last_success_at": "2026-12-21T19:52:58+09:00",
-      "last_attempt_at": "2026-12-21T19:52:58+09:00",
+      "collected_at": "2026-12-21T21:59:55+09:00",
+      "last_success_at": "2026-12-21T21:59:55+09:00",
+      "last_attempt_at": "2026-12-21T21:59:55+09:00",
       "error": null,
-      "duration_sec": 216.9
+      "duration_sec": 243.3,
+      "requests": 132,
+      "robots": {
+        "status": "rules",
+        "source": "live",
+        "checked_at": "2026-12-21T21:59:56+09:00",
+        "raw": "User-agent: *\nAllow: /\nAllow: /data/skin/\nAllow: /data/common/\nAllow: /data/icon/\nDisallow: /admin/\nDisallow: /config/\nDisallow: /data/\nDisallow: /module/\nDisallow: /tmp/\nDisallow: /order/\nDisallow: /payment/\nDisallow: /member/\nDisallow: /mypage/\n\nUser-agent: DirBuster-1.0-RC1\nUser-agent: Nikto\nUser-agent: sqlmap\nUser-agent: Acunetix\nUser-agent: Nessus\nUser-agent: masscan\nUser-agent: ZmEu\nDisallow: /\n\nSitemap: https://www.jjangbaseball.com/sitemap.xml\n\n# GEO Bot Policy provided by GODOMALL\nUser-agent: GPTBot\nUser-agent: ClaudeBot\nUser-agent: Bingbot\nUser-agent: OAI-SearchBot\nUser-agent: Claude-SearchBot\nUser-agent: PerplexityBot\nUser-agent: ChatGPT-User\nUser-agent: Claude-User\nUser-agent: Perplexity-User\nAllow: /\nAllow: /data/common/favicon.ico\nAllow: /data/goods/\nDisallow: /admin/\nDisallow: /config/\nDisallow: /data/\nDisallow: /module/\nDisallow: /tmp/\nDisallow: /order/\nDisallow: /payment/\nDisallow: /member/\nDisallow: /mypage/\nDisallow: /us/order/\nDisallow: /us/payment/\nDisallow: /us/member/\nDisallow: /us/mypage/\nDisallow: /jp/order/\nDisallow: /jp/payment/\nDisallow: /jp/member/\nDisallow: /jp/mypage/\nDisallow: /cn/order/\nDisallow: /cn/payment/\nDisallow: /cn/member/\nDisallow: /cn/mypage/\nCrawl-delay: 10\n"
+      }
     },
     "baseballmeta": {
       "name": "야구메타",
       "url": "https://baseballmeta.com",
       "type": "godomall",
+      "official": false,
       "ok": true,
+      "skipped": false,
+      "skip_kind": null,
+      "skip_reason": null,
+      "skip_streak": 0,
       "partial": false,
       "count": 121,
       "categories": {
@@ -205,7 +226,7 @@
               20
             ]
           },
-          "collected_at": "2026-12-21T19:52:58+09:00"
+          "collected_at": "2026-12-21T21:59:55+09:00"
         },
         "배팅장갑": {
           "ok": true,
@@ -226,7 +247,7 @@
               20
             ]
           },
-          "collected_at": "2026-12-21T19:52:58+09:00"
+          "collected_at": "2026-12-21T21:59:55+09:00"
         },
         "글러브": {
           "ok": true,
@@ -249,7 +270,7 @@
               10
             ]
           },
-          "collected_at": "2026-12-21T19:52:58+09:00"
+          "collected_at": "2026-12-21T21:59:55+09:00"
         },
         "배트": {
           "ok": true,
@@ -270,7 +291,7 @@
               15
             ]
           },
-          "collected_at": "2026-12-21T19:52:58+09:00"
+          "collected_at": "2026-12-21T21:59:55+09:00"
         },
         "헬멧": {
           "ok": true,
@@ -291,7 +312,7 @@
               15
             ]
           },
-          "collected_at": "2026-12-21T19:52:58+09:00"
+          "collected_at": "2026-12-21T21:59:55+09:00"
         },
         "보호대": {
           "ok": true,
@@ -312,7 +333,7 @@
               15
             ]
           },
-          "collected_at": "2026-12-21T19:52:58+09:00"
+          "collected_at": "2026-12-21T21:59:55+09:00"
         },
         "기타용품": {
           "ok": true,
@@ -337,20 +358,32 @@
               4
             ]
           },
-          "collected_at": "2026-12-21T19:52:58+09:00"
+          "collected_at": "2026-12-21T21:59:55+09:00"
         }
       },
-      "collected_at": "2026-12-21T19:52:58+09:00",
-      "last_success_at": "2026-12-21T19:52:58+09:00",
-      "last_attempt_at": "2026-12-21T19:52:58+09:00",
+      "collected_at": "2026-12-21T21:59:55+09:00",
+      "last_success_at": "2026-12-21T21:59:55+09:00",
+      "last_attempt_at": "2026-12-21T21:59:55+09:00",
       "error": null,
-      "duration_sec": 231.0
+      "duration_sec": 266.6,
+      "requests": 133,
+      "robots": {
+        "status": "rules",
+        "source": "live",
+        "checked_at": "2026-12-21T21:59:56+09:00",
+        "raw": "User-agent: *\nallow: /\n\nUser-agent: Googlebot\nUser-agent: Cowbot\nUser-agent: NaverBot\nUser-agent: Yeti\nUser-agent: Daumoa\nDisallow: /admin/\nDisallow: /config/\nDisallow: /data/\nDisallow: /module/\nDisallow: /tmp/\n# Default Bot Policy List provided by GODOMALL\nUser-agent: mj12bot\nUser-agent: SemrushBot\nDisallow: /\n\nUser-agent: facebookexternalhit\nUser-agent: DotBot\nUser-agent: Screaming Frog SEO Spide\nUser-agent: heritrix\nUser-agent: owasp\nUser-agent: Geofeed\nUser-agent: DirBuster-1.0-RC1\nUser-agent: PFINAPP\nUser-agent: Droid Build\nUser-agent: Googlebot\nUser-agent: Cowbot\nUser-agent: Yeti\nUser-agent: Ads-Naver\nUser-agent: Blueno\nUser-agent: Daumoa\nDisallow: /admin/\nDisallow: /config/\nDisallow: /data/\nDisallow: /module/\nDisallow: /tmp/\nCrawl-delay: 10\n\n# GEO Bot Policy provided by GODOMALL\nUser-agent: GPTBot\nUser-agent: ClaudeBot\nUser-agent: Bingbot\nUser-agent: OAI-SearchBot\nUser-agent: Claude-SearchBot\nUser-agent: PerplexityBot\nUser-agent: ChatGPT-User\nUser-agent: Claude-User\nUser-agent: Perplexity-User\nAllow: /\nAllow: /data/common/favicon.ico\nAllow: /data/goods/\nDisallow: /admin/\nDisallow: /config/\nDisallow: /data/\nDisallow: /module/\nDisallow: /tmp/\nDisallow: /order/\nDisallow: /payment/\nDisallow: /member/\nDisallow: /mypage/\nDisallow: /us/order/\nDisallow: /us/payment/\nDisallow: /us/member/\nDisallow: /us/mypage/\nDisallow: /jp/order/\nDisallow: /jp/payment/\nDisallow: /jp/member/\nDisallow: /jp/mypage/\nDisallow: /cn/order/\nDisallow: /cn/payment/\nDisallow: /cn/member/\nDisallow: /cn/mypage/\nCrawl-delay: 10\n"
+      }
     },
     "yagooshop": {
       "name": "스타디움샵",
       "url": "https://www.yagooshop.com",
       "type": "godomall",
+      "official": false,
       "ok": true,
+      "skipped": false,
+      "skip_kind": null,
+      "skip_reason": null,
+      "skip_streak": 0,
       "partial": false,
       "count": 123,
       "categories": {
@@ -373,7 +406,7 @@
               20
             ]
           },
-          "collected_at": "2026-12-21T19:52:58+09:00"
+          "collected_at": "2026-12-21T21:59:55+09:00"
         },
         "배팅장갑": {
           "ok": true,
@@ -394,7 +427,7 @@
               20
             ]
           },
-          "collected_at": "2026-12-21T19:52:58+09:00"
+          "collected_at": "2026-12-21T21:59:55+09:00"
         },
         "글러브": {
           "ok": true,
@@ -417,7 +450,7 @@
               10
             ]
           },
-          "collected_at": "2026-12-21T19:52:58+09:00"
+          "collected_at": "2026-12-21T21:59:55+09:00"
         },
         "배트": {
           "ok": true,
@@ -438,7 +471,7 @@
               15
             ]
           },
-          "collected_at": "2026-12-21T19:52:58+09:00"
+          "collected_at": "2026-12-21T21:59:55+09:00"
         },
         "헬멧": {
           "ok": true,
@@ -459,7 +492,7 @@
               15
             ]
           },
-          "collected_at": "2026-12-21T19:52:58+09:00"
+          "collected_at": "2026-12-21T21:59:55+09:00"
         },
         "보호대": {
           "ok": true,
@@ -480,7 +513,7 @@
               15
             ]
           },
-          "collected_at": "2026-12-21T19:52:58+09:00"
+          "collected_at": "2026-12-21T21:59:55+09:00"
         },
         "기타용품": {
           "ok": true,
@@ -505,20 +538,32 @@
               4
             ]
           },
-          "collected_at": "2026-12-21T19:52:58+09:00"
+          "collected_at": "2026-12-21T21:59:55+09:00"
         }
       },
-      "collected_at": "2026-12-21T19:52:58+09:00",
-      "last_success_at": "2026-12-21T19:52:58+09:00",
-      "last_attempt_at": "2026-12-21T19:52:58+09:00",
+      "collected_at": "2026-12-21T21:59:55+09:00",
+      "last_success_at": "2026-12-21T21:59:55+09:00",
+      "last_attempt_at": "2026-12-21T21:59:55+09:00",
       "error": null,
-      "duration_sec": 197.9
+      "duration_sec": 215.0,
+      "requests": 134,
+      "robots": {
+        "status": "rules",
+        "source": "live",
+        "checked_at": "2026-12-21T21:59:56+09:00",
+        "raw": "User-agent: *\r\nallow:\r\n\r\nUser-agent: Googlebot\r\nUser-agent: Cowbot\r\nUser-agent: NaverBot\r\nUser-agent: Yeti\r\nUser-agent: Daumoa\r\nDisallow: /admin/\r\nDisallow: /config/\r\nDisallow: /data/\r\nDisallow: /module/\r\nDisallow: /tmp/\r\n# Default Bot Policy List provided by GODOMALL\r\nUser-agent: mj12bot\r\nUser-agent: SemrushBot\r\nUser-agent: ClaudeBot\r\nUser-agent: GPTBot\r\nDisallow: /\r\n\r\nUser-agent: facebookexternalhit\r\nAllow: /\r\n\r\nUser-agent: DotBot\r\nUser-agent: Screaming Frog SEO Spide\r\nUser-agent: heritrix\r\nUser-agent: bingbot\r\nUser-agent: owasp\r\nUser-agent: Geofeed\r\nUser-agent: DirBuster-1.0-RC1\r\nUser-agent: PFINAPP\r\nUser-agent: Droid Build\r\nUser-agent: Googlebot\r\nUser-agent: Cowbot\r\nUser-agent: Yeti\r\nUser-agent: Ads-Naver\r\nUser-agent: Blueno\r\nUser-agent: Daumoa\r\nDisallow: /admin/\r\nDisallow: /config/\r\nDisallow: /data/\r\nDisallow: /module/\r\nDisallow: /tmp/\r\nCrawl-delay: 10\r\n"
+      }
     },
     "yaguland": {
       "name": "야구랜드",
       "url": "https://m.yaguland.com",
       "type": "cafe24_mobile",
+      "official": false,
       "ok": true,
+      "skipped": false,
+      "skip_kind": null,
+      "skip_reason": null,
+      "skip_streak": 0,
       "partial": false,
       "count": 123,
       "categories": {
@@ -528,6 +573,7 @@
           "error": null,
           "meta": {
             "type": "cafe24_mobile",
+            "skin": "df_prl",
             "popular_supported": false,
             "pages_fetched": 2,
             "raw_found": 48,
@@ -541,7 +587,7 @@
               20
             ]
           },
-          "collected_at": "2026-12-21T19:52:58+09:00"
+          "collected_at": "2026-12-21T21:59:55+09:00"
         },
         "배팅장갑": {
           "ok": true,
@@ -549,6 +595,7 @@
           "error": null,
           "meta": {
             "type": "cafe24_mobile",
+            "skin": "df_prl",
             "popular_supported": false,
             "pages_fetched": 2,
             "raw_found": 48,
@@ -562,7 +609,7 @@
               20
             ]
           },
-          "collected_at": "2026-12-21T19:52:58+09:00"
+          "collected_at": "2026-12-21T21:59:55+09:00"
         },
         "글러브": {
           "ok": true,
@@ -570,6 +617,7 @@
           "error": null,
           "meta": {
             "type": "cafe24_mobile",
+            "skin": "df_prl",
             "popular_supported": false,
             "pages_fetched": 1,
             "raw_found": 24,
@@ -585,7 +633,7 @@
               10
             ]
           },
-          "collected_at": "2026-12-21T19:52:58+09:00"
+          "collected_at": "2026-12-21T21:59:55+09:00"
         },
         "배트": {
           "ok": true,
@@ -593,6 +641,7 @@
           "error": null,
           "meta": {
             "type": "cafe24_mobile",
+            "skin": "df_prl",
             "popular_supported": false,
             "pages_fetched": 2,
             "raw_found": 48,
@@ -606,7 +655,7 @@
               15
             ]
           },
-          "collected_at": "2026-12-21T19:52:58+09:00"
+          "collected_at": "2026-12-21T21:59:55+09:00"
         },
         "헬멧": {
           "ok": true,
@@ -614,6 +663,7 @@
           "error": null,
           "meta": {
             "type": "cafe24_mobile",
+            "skin": "df_prl",
             "popular_supported": false,
             "pages_fetched": 2,
             "raw_found": 48,
@@ -627,7 +677,7 @@
               15
             ]
           },
-          "collected_at": "2026-12-21T19:52:58+09:00"
+          "collected_at": "2026-12-21T21:59:55+09:00"
         },
         "보호대": {
           "ok": true,
@@ -635,10 +685,11 @@
           "error": null,
           "meta": {
             "type": "cafe24_mobile",
+            "skin": "df_prl",
             "popular_supported": false,
-            "pages_fetched": 2,
-            "raw_found": 48,
-            "irrelevant_filtered": 10,
+            "pages_fetched": 1,
+            "raw_found": 24,
+            "irrelevant_filtered": 9,
             "fallback_unfiltered": false,
             "detail_failed": 0,
             "search_keywords": [
@@ -648,7 +699,7 @@
               15
             ]
           },
-          "collected_at": "2026-12-21T19:52:58+09:00"
+          "collected_at": "2026-12-21T21:59:55+09:00"
         },
         "기타용품": {
           "ok": true,
@@ -656,6 +707,7 @@
           "error": null,
           "meta": {
             "type": "cafe24_mobile",
+            "skin": "df_prl",
             "popular_supported": false,
             "pages_fetched": 1,
             "raw_found": 24,
@@ -673,20 +725,32 @@
               4
             ]
           },
-          "collected_at": "2026-12-21T19:52:58+09:00"
+          "collected_at": "2026-12-21T21:59:55+09:00"
         }
       },
-      "collected_at": "2026-12-21T19:52:58+09:00",
-      "last_success_at": "2026-12-21T19:52:58+09:00",
-      "last_attempt_at": "2026-12-21T19:52:58+09:00",
+      "collected_at": "2026-12-21T21:59:55+09:00",
+      "last_success_at": "2026-12-21T21:59:55+09:00",
+      "last_attempt_at": "2026-12-21T21:59:55+09:00",
       "error": null,
-      "duration_sec": 185.3
+      "duration_sec": 185.3,
+      "requests": 135,
+      "robots": {
+        "status": "rules",
+        "source": "live",
+        "checked_at": "2026-12-21T21:59:57+09:00",
+        "raw": "User-agent: Googlebot\r\nDisallow:\r\nDisallow: /admin\r\nDisallow: /exec/front/\r\nDisallow: /api\r\nDisallow: /member/\r\nDisallow: /myshop/\r\nDisallow: /protected/\r\nDisallow: /skin-*/\r\nDisallow: /board/*/modify.html\r\nDisallow: /board/*/reply.html\r\nDisallow: /board/*/write.html\r\nDisallow: /amp/board/\r\nDisallow: /*board*page=\r\nDisallow: /*article*page=\r\nDisallow: /*board*category_no=\r\nDisallow: /*article*category_no=\r\nDisallow: /*page_4=\r\nDisallow: /*page_6=\r\n\r\nUser-agent: Googlebot-image\r\nDisallow:\r\n\r\nUser-agent: bingbot\r\nDisallow: /admin\r\nDisallow: /exec/front/\r\nDisallow: /api\r\nDisallow: /member/\r\nDisallow: /myshop/\r\nDisallow: /protected/\r\nDisallow: /skin-*/\r\nDisallow: /board/*/modify.html\r\nDisallow: /board/*/reply.html\r\nDisallow: /board/*/write.html\r\nDisallow: /amp/board/\r\nDisallow: /*board*page=\r\nDisallow: /*article*page=\r\nDisallow: /*board*category_no=\r\nDisallow: /*article*category_no=\r\nDisallow: /*page_4=\r\nDisallow: /*page_6=\r\nCrawl-delay: 10\r\n\r\nUser-agent: *\r\nDisallow: /admin\r\nDisallow: /exec/front/\r\nDisallow: /api\r\nDisallow: /member/\r\nDisallow: /myshop/\r\nDisallow: /protected/\r\nDisallow: /skin-*/\r\nDisallow: /board/*/modify.html\r\nDisallow: /board/*/reply.html\r\nDisallow: /board/*/write.html\r\nDisallow: /amp/board/\r\nDisallow: /*board*page=\r\nDisallow: /*article*page=\r\nDisallow: /*board*category_no=\r\nDisallow: /*article*category_no=\r\nDisallow: /*page_4=\r\nDisallow: /*page_6=\r\n\r\nSitemap: https://yaguland.com/sitemap.xml"
+      }
     },
     "yaguno1": {
       "name": "야구일번지",
       "url": "https://www.yaguno1.com",
       "type": "makeshop",
+      "official": false,
       "ok": true,
+      "skipped": false,
+      "skip_kind": null,
+      "skip_reason": null,
+      "skip_streak": 0,
       "partial": false,
       "count": 119,
       "categories": {
@@ -707,7 +771,7 @@
               "023"
             ]
           },
-          "collected_at": "2026-12-21T19:52:58+09:00"
+          "collected_at": "2026-12-21T21:59:55+09:00"
         },
         "배팅장갑": {
           "ok": true,
@@ -726,7 +790,7 @@
               "021"
             ]
           },
-          "collected_at": "2026-12-21T19:52:58+09:00"
+          "collected_at": "2026-12-21T21:59:55+09:00"
         },
         "글러브": {
           "ok": true,
@@ -745,7 +809,7 @@
               "022"
             ]
           },
-          "collected_at": "2026-12-21T19:52:58+09:00"
+          "collected_at": "2026-12-21T21:59:55+09:00"
         },
         "배트": {
           "ok": true,
@@ -764,7 +828,7 @@
               "024"
             ]
           },
-          "collected_at": "2026-12-21T19:52:58+09:00"
+          "collected_at": "2026-12-21T21:59:55+09:00"
         },
         "헬멧": {
           "ok": true,
@@ -783,7 +847,7 @@
               "039"
             ]
           },
-          "collected_at": "2026-12-21T19:52:58+09:00"
+          "collected_at": "2026-12-21T21:59:55+09:00"
         },
         "보호대": {
           "ok": true,
@@ -802,7 +866,7 @@
               "025"
             ]
           },
-          "collected_at": "2026-12-21T19:52:58+09:00"
+          "collected_at": "2026-12-21T21:59:55+09:00"
         },
         "기타용품": {
           "ok": true,
@@ -823,20 +887,32 @@
               "030"
             ]
           },
-          "collected_at": "2026-12-21T19:52:58+09:00"
+          "collected_at": "2026-12-21T21:59:55+09:00"
         }
       },
-      "collected_at": "2026-12-21T19:52:58+09:00",
-      "last_success_at": "2026-12-21T19:52:58+09:00",
-      "last_attempt_at": "2026-12-21T19:52:58+09:00",
+      "collected_at": "2026-12-21T21:59:55+09:00",
+      "last_success_at": "2026-12-21T21:59:55+09:00",
+      "last_attempt_at": "2026-12-21T21:59:55+09:00",
       "error": null,
-      "duration_sec": 215.9
+      "duration_sec": 207.3,
+      "requests": 146,
+      "robots": {
+        "status": "rules",
+        "source": "live",
+        "checked_at": "2026-12-21T21:59:56+09:00",
+        "raw": "User-agent: *\nAllow: /\nDisallow: /makeshop/\n"
+      }
     },
     "baseballds": {
       "name": "야구백화점",
       "url": "https://www.baseballds.com",
       "type": "makeshop",
+      "official": false,
       "ok": true,
+      "skipped": false,
+      "skip_kind": null,
+      "skip_reason": null,
+      "skip_streak": 0,
       "partial": false,
       "count": 109,
       "categories": {
@@ -857,7 +933,7 @@
               "003"
             ]
           },
-          "collected_at": "2026-12-21T19:52:58+09:00"
+          "collected_at": "2026-12-21T21:59:55+09:00"
         },
         "배팅장갑": {
           "ok": true,
@@ -876,7 +952,7 @@
               "005"
             ]
           },
-          "collected_at": "2026-12-21T19:52:58+09:00"
+          "collected_at": "2026-12-21T21:59:55+09:00"
         },
         "글러브": {
           "ok": true,
@@ -895,7 +971,7 @@
               "001"
             ]
           },
-          "collected_at": "2026-12-21T19:52:58+09:00"
+          "collected_at": "2026-12-21T21:59:55+09:00"
         },
         "배트": {
           "ok": true,
@@ -914,7 +990,7 @@
               "002"
             ]
           },
-          "collected_at": "2026-12-21T19:52:58+09:00"
+          "collected_at": "2026-12-21T21:59:55+09:00"
         },
         "헬멧": {
           "ok": true,
@@ -933,7 +1009,7 @@
               "008"
             ]
           },
-          "collected_at": "2026-12-21T19:52:58+09:00"
+          "collected_at": "2026-12-21T21:59:55+09:00"
         },
         "보호대": {
           "ok": true,
@@ -952,7 +1028,7 @@
               "008"
             ]
           },
-          "collected_at": "2026-12-21T19:52:58+09:00"
+          "collected_at": "2026-12-21T21:59:55+09:00"
         },
         "기타용품": {
           "ok": true,
@@ -972,14 +1048,1462 @@
               "011"
             ]
           },
-          "collected_at": "2026-12-21T19:52:58+09:00"
+          "collected_at": "2026-12-21T21:59:55+09:00"
         }
       },
-      "collected_at": "2026-12-21T19:52:58+09:00",
-      "last_success_at": "2026-12-21T19:52:58+09:00",
-      "last_attempt_at": "2026-12-21T19:52:58+09:00",
+      "collected_at": "2026-12-21T21:59:55+09:00",
+      "last_success_at": "2026-12-21T21:59:55+09:00",
+      "last_attempt_at": "2026-12-21T21:59:55+09:00",
       "error": null,
-      "duration_sec": 166.3
+      "duration_sec": 167.7,
+      "requests": 124,
+      "robots": {
+        "status": "rules",
+        "source": "live",
+        "checked_at": "2026-12-21T21:59:56+09:00",
+        "raw": "User-agent: *\nAllow: /\nDisallow: /makeshop/\n"
+      }
+    },
+    "yagumania": {
+      "name": "야구매니아",
+      "url": "https://m.yagumania.net",
+      "type": "cafe24_mobile",
+      "official": false,
+      "ok": true,
+      "skipped": false,
+      "skip_kind": null,
+      "skip_reason": null,
+      "skip_streak": 0,
+      "partial": false,
+      "count": 74,
+      "categories": {
+        "야구화": {
+          "ok": true,
+          "count": 12,
+          "error": null,
+          "meta": {
+            "type": "cafe24_mobile",
+            "skin": "df_prl",
+            "popular_supported": false,
+            "pages_fetched": 1,
+            "raw_found": 24,
+            "irrelevant_filtered": 0,
+            "fallback_unfiltered": false,
+            "detail_failed": 0,
+            "search_keywords": [
+              "야구화"
+            ],
+            "search_limits": [
+              12
+            ]
+          },
+          "collected_at": "2026-12-21T21:59:55+09:00"
+        },
+        "배팅장갑": {
+          "ok": true,
+          "count": 12,
+          "error": null,
+          "meta": {
+            "type": "cafe24_mobile",
+            "skin": "df_prl",
+            "popular_supported": false,
+            "pages_fetched": 1,
+            "raw_found": 24,
+            "irrelevant_filtered": 0,
+            "fallback_unfiltered": false,
+            "detail_failed": 0,
+            "search_keywords": [
+              "배팅장갑"
+            ],
+            "search_limits": [
+              12
+            ]
+          },
+          "collected_at": "2026-12-21T21:59:55+09:00"
+        },
+        "글러브": {
+          "ok": true,
+          "count": 12,
+          "error": null,
+          "meta": {
+            "type": "cafe24_mobile",
+            "skin": "df_prl",
+            "popular_supported": false,
+            "pages_fetched": 1,
+            "raw_found": 24,
+            "irrelevant_filtered": 0,
+            "fallback_unfiltered": false,
+            "detail_failed": 0,
+            "search_keywords": [
+              "유소년 글러브",
+              "글러브"
+            ],
+            "search_limits": [
+              6,
+              6
+            ]
+          },
+          "collected_at": "2026-12-21T21:59:55+09:00"
+        },
+        "배트": {
+          "ok": true,
+          "count": 9,
+          "error": null,
+          "meta": {
+            "type": "cafe24_mobile",
+            "skin": "df_prl",
+            "popular_supported": false,
+            "pages_fetched": 2,
+            "raw_found": 48,
+            "irrelevant_filtered": 31,
+            "fallback_unfiltered": false,
+            "detail_failed": 0,
+            "search_keywords": [
+              "야구배트"
+            ],
+            "search_limits": [
+              9
+            ]
+          },
+          "collected_at": "2026-12-21T21:59:55+09:00"
+        },
+        "헬멧": {
+          "ok": true,
+          "count": 9,
+          "error": null,
+          "meta": {
+            "type": "cafe24_mobile",
+            "skin": "df_prl",
+            "popular_supported": false,
+            "pages_fetched": 1,
+            "raw_found": 24,
+            "irrelevant_filtered": 3,
+            "fallback_unfiltered": false,
+            "detail_failed": 0,
+            "search_keywords": [
+              "헬멧"
+            ],
+            "search_limits": [
+              9
+            ]
+          },
+          "collected_at": "2026-12-21T21:59:55+09:00"
+        },
+        "보호대": {
+          "ok": true,
+          "count": 9,
+          "error": null,
+          "meta": {
+            "type": "cafe24_mobile",
+            "skin": "df_prl",
+            "popular_supported": false,
+            "pages_fetched": 1,
+            "raw_found": 24,
+            "irrelevant_filtered": 0,
+            "fallback_unfiltered": false,
+            "detail_failed": 0,
+            "search_keywords": [
+              "보호대"
+            ],
+            "search_limits": [
+              9
+            ]
+          },
+          "collected_at": "2026-12-21T21:59:55+09:00"
+        },
+        "기타용품": {
+          "ok": true,
+          "count": 11,
+          "error": null,
+          "meta": {
+            "type": "cafe24_mobile",
+            "skin": "df_prl",
+            "popular_supported": false,
+            "pages_fetched": 1,
+            "raw_found": 24,
+            "irrelevant_filtered": 0,
+            "fallback_unfiltered": false,
+            "detail_failed": 0,
+            "search_keywords": [
+              "야구가방",
+              "야구유니폼",
+              "야구양말"
+            ],
+            "search_limits": [
+              5,
+              4,
+              2
+            ]
+          },
+          "collected_at": "2026-12-21T21:59:55+09:00"
+        }
+      },
+      "collected_at": "2026-12-21T21:59:55+09:00",
+      "last_success_at": "2026-12-21T21:59:55+09:00",
+      "last_attempt_at": "2026-12-21T21:59:55+09:00",
+      "error": null,
+      "duration_sec": 116.1,
+      "requests": 83,
+      "robots": {
+        "status": "rules",
+        "source": "live",
+        "checked_at": "2026-12-21T21:59:57+09:00",
+        "raw": "User-agent: *\nDisallow: /admin\nDisallow: /exec/front/\nDisallow: /api\nDisallow: /member/\nDisallow: /myshop/\nDisallow: /protected/\nDisallow: /skin-*/\nDisallow: /board/*/modify.html\nDisallow: /board/*/reply.html\nDisallow: /board/*/write.html\nDisallow: /amp/board/\nDisallow: /*board*page=\nDisallow: /*article*page=\nDisallow: /*board*category_no=\nDisallow: /*article*category_no=\nDisallow: /*page_4=\nDisallow: /*page_6=\n\nUser-agent: Googlebot\nDisallow: /admin\nDisallow: /exec/front/\nDisallow: /api\nDisallow: /member/\nDisallow: /myshop/\nDisallow: /protected/\nDisallow: /skin-*/\nDisallow: /board/*/modify.html\nDisallow: /board/*/reply.html\nDisallow: /board/*/write.html\nDisallow: /amp/board/\nDisallow: /*board*page=\nDisallow: /*article*page=\nDisallow: /*board*category_no=\nDisallow: /*article*category_no=\nDisallow: /*page_4=\nDisallow: /*page_6=\n\nUser-agent: bingbot\nDisallow: /admin\nDisallow: /exec/front/\nDisallow: /api\nDisallow: /member/\nDisallow: /myshop/\nDisallow: /protected/\nDisallow: /skin-*/\nDisallow: /board/*/modify.html\nDisallow: /board/*/reply.html\nDisallow: /board/*/write.html\nDisallow: /amp/board/\nDisallow: /*board*page=\nDisallow: /*article*page=\nDisallow: /*board*category_no=\nDisallow: /*article*category_no=\nDisallow: /*page_4=\nDisallow: /*page_6=\nCrawl-delay: 10"
+      }
+    },
+    "whatbaseball": {
+      "name": "왓베이스볼",
+      "url": "https://m.whatbaseball.com",
+      "type": "cafe24_mobile",
+      "official": false,
+      "ok": true,
+      "skipped": false,
+      "skip_kind": null,
+      "skip_reason": null,
+      "skip_streak": 0,
+      "partial": false,
+      "count": 74,
+      "categories": {
+        "야구화": {
+          "ok": true,
+          "count": 12,
+          "error": null,
+          "meta": {
+            "type": "cafe24_mobile",
+            "skin": "prdlist",
+            "popular_supported": false,
+            "pages_fetched": 1,
+            "raw_found": 20,
+            "irrelevant_filtered": 0,
+            "fallback_unfiltered": false,
+            "detail_failed": 0,
+            "search_keywords": [
+              "야구화"
+            ],
+            "search_limits": [
+              12
+            ]
+          },
+          "collected_at": "2026-12-21T21:59:55+09:00"
+        },
+        "배팅장갑": {
+          "ok": true,
+          "count": 12,
+          "error": null,
+          "meta": {
+            "type": "cafe24_mobile",
+            "skin": "prdlist",
+            "popular_supported": false,
+            "pages_fetched": 1,
+            "raw_found": 20,
+            "irrelevant_filtered": 0,
+            "fallback_unfiltered": false,
+            "detail_failed": 0,
+            "search_keywords": [
+              "배팅장갑"
+            ],
+            "search_limits": [
+              12
+            ]
+          },
+          "collected_at": "2026-12-21T21:59:55+09:00"
+        },
+        "글러브": {
+          "ok": true,
+          "count": 12,
+          "error": null,
+          "meta": {
+            "type": "cafe24_mobile",
+            "skin": "prdlist",
+            "popular_supported": false,
+            "pages_fetched": 1,
+            "raw_found": 20,
+            "irrelevant_filtered": 2,
+            "fallback_unfiltered": false,
+            "detail_failed": 0,
+            "search_keywords": [
+              "유소년 글러브",
+              "글러브"
+            ],
+            "search_limits": [
+              6,
+              6
+            ]
+          },
+          "collected_at": "2026-12-21T21:59:55+09:00"
+        },
+        "배트": {
+          "ok": true,
+          "count": 9,
+          "error": null,
+          "meta": {
+            "type": "cafe24_mobile",
+            "skin": "prdlist",
+            "popular_supported": false,
+            "pages_fetched": 1,
+            "raw_found": 20,
+            "irrelevant_filtered": 2,
+            "fallback_unfiltered": false,
+            "detail_failed": 0,
+            "search_keywords": [
+              "야구배트"
+            ],
+            "search_limits": [
+              9
+            ]
+          },
+          "collected_at": "2026-12-21T21:59:55+09:00"
+        },
+        "헬멧": {
+          "ok": true,
+          "count": 9,
+          "error": null,
+          "meta": {
+            "type": "cafe24_mobile",
+            "skin": "prdlist",
+            "popular_supported": false,
+            "pages_fetched": 1,
+            "raw_found": 20,
+            "irrelevant_filtered": 5,
+            "fallback_unfiltered": false,
+            "detail_failed": 0,
+            "search_keywords": [
+              "헬멧"
+            ],
+            "search_limits": [
+              9
+            ]
+          },
+          "collected_at": "2026-12-21T21:59:55+09:00"
+        },
+        "보호대": {
+          "ok": true,
+          "count": 9,
+          "error": null,
+          "meta": {
+            "type": "cafe24_mobile",
+            "skin": "prdlist",
+            "popular_supported": false,
+            "pages_fetched": 1,
+            "raw_found": 20,
+            "irrelevant_filtered": 4,
+            "fallback_unfiltered": false,
+            "detail_failed": 0,
+            "search_keywords": [
+              "보호대"
+            ],
+            "search_limits": [
+              9
+            ]
+          },
+          "collected_at": "2026-12-21T21:59:55+09:00"
+        },
+        "기타용품": {
+          "ok": true,
+          "count": 11,
+          "error": null,
+          "meta": {
+            "type": "cafe24_mobile",
+            "skin": "prdlist",
+            "popular_supported": false,
+            "pages_fetched": 1,
+            "raw_found": 20,
+            "irrelevant_filtered": 2,
+            "fallback_unfiltered": false,
+            "detail_failed": 0,
+            "search_keywords": [
+              "야구가방",
+              "야구유니폼",
+              "야구양말"
+            ],
+            "search_limits": [
+              5,
+              4,
+              2
+            ]
+          },
+          "collected_at": "2026-12-21T21:59:55+09:00"
+        }
+      },
+      "collected_at": "2026-12-21T21:59:55+09:00",
+      "last_success_at": "2026-12-21T21:59:55+09:00",
+      "last_attempt_at": "2026-12-21T21:59:55+09:00",
+      "error": null,
+      "duration_sec": 110.3,
+      "requests": 82,
+      "robots": {
+        "status": "rules",
+        "source": "live",
+        "checked_at": "2026-12-21T21:59:57+09:00",
+        "raw": "User-agent: *\nDisallow: /admin\nDisallow: /api\nDisallow: /exec/front/\nDisallow: /member/\nDisallow: /myshop/\nDisallow: /protected/\nDisallow: /skin-*/\nDisallow: /board/*/modify.html\nDisallow: /board/*/reply.html\nDisallow: /board/*/write.html\nDisallow: /amp/board/\nDisallow: /*board*page=\nDisallow: /*article*page=\nDisallow: /*board*category_no=\nDisallow: /*article*category_no=\nDisallow: /*page_4=\nDisallow: /*page_6=\n\nUser-agent: bingbot\nCrawl-delay: 10\nDisallow: /admin\nDisallow: /exec/front/\nDisallow: /api\nDisallow: /member/\nDisallow: /myshop/\nDisallow: /protected/\nDisallow: /skin-*/\nDisallow: /board/*/modify.html\nDisallow: /board/*/reply.html\nDisallow: /board/*/write.html\nDisallow: /amp/board/\nDisallow: /*board*page=\nDisallow: /*article*page=\nDisallow: /*board*category_no=\nDisallow: /*article*category_no=\nDisallow: /*page_4=\nDisallow: /*page_6=\n\nUser-agent: Yeti\nCrawl-delay: 10\nAllow: /\n\nUser-agent: Googlebot\nDisallow:\nDisallow: /admin\nDisallow: /exec/front/\nDisallow: /api\nDisallow: /member/\nDisallow: /myshop/\nDisallow: /protected/\nDisallow: /skin-*/\nDisallow: /board/*/modify.html\nDisallow: /board/*/reply.html\nDisallow: /board/*/write.html\nDisallow: /amp/board/\nDisallow: /*board*page=\nDisallow: /*article*page=\nDisallow: /*board*category_no=\nDisallow: /*article*category_no=\nDisallow: /*page_4=\nDisallow: /*page_6=\n\nUser-agent: Googlebot-image\nDisallow:"
+      }
+    },
+    "yaguholic": {
+      "name": "야구홀릭",
+      "url": "https://m.yaguholic.com",
+      "type": "cafe24_mobile",
+      "official": false,
+      "ok": true,
+      "skipped": false,
+      "skip_kind": null,
+      "skip_reason": null,
+      "skip_streak": 0,
+      "partial": false,
+      "count": 74,
+      "categories": {
+        "야구화": {
+          "ok": true,
+          "count": 12,
+          "error": null,
+          "meta": {
+            "type": "cafe24_mobile",
+            "skin": "prdlist",
+            "popular_supported": false,
+            "pages_fetched": 1,
+            "raw_found": 20,
+            "irrelevant_filtered": 0,
+            "fallback_unfiltered": false,
+            "detail_failed": 0,
+            "search_keywords": [
+              "야구화"
+            ],
+            "search_limits": [
+              12
+            ]
+          },
+          "collected_at": "2026-12-21T21:59:55+09:00"
+        },
+        "배팅장갑": {
+          "ok": true,
+          "count": 12,
+          "error": null,
+          "meta": {
+            "type": "cafe24_mobile",
+            "skin": "prdlist",
+            "popular_supported": false,
+            "pages_fetched": 1,
+            "raw_found": 20,
+            "irrelevant_filtered": 0,
+            "fallback_unfiltered": false,
+            "detail_failed": 0,
+            "search_keywords": [
+              "배팅장갑"
+            ],
+            "search_limits": [
+              12
+            ]
+          },
+          "collected_at": "2026-12-21T21:59:55+09:00"
+        },
+        "글러브": {
+          "ok": true,
+          "count": 12,
+          "error": null,
+          "meta": {
+            "type": "cafe24_mobile",
+            "skin": "prdlist",
+            "popular_supported": false,
+            "pages_fetched": 1,
+            "raw_found": 20,
+            "irrelevant_filtered": 0,
+            "fallback_unfiltered": false,
+            "detail_failed": 0,
+            "search_keywords": [
+              "유소년 글러브",
+              "글러브"
+            ],
+            "search_limits": [
+              6,
+              6
+            ]
+          },
+          "collected_at": "2026-12-21T21:59:55+09:00"
+        },
+        "배트": {
+          "ok": true,
+          "count": 9,
+          "error": null,
+          "meta": {
+            "type": "cafe24_mobile",
+            "skin": "prdlist",
+            "popular_supported": false,
+            "pages_fetched": 1,
+            "raw_found": 20,
+            "irrelevant_filtered": 0,
+            "fallback_unfiltered": false,
+            "detail_failed": 0,
+            "search_keywords": [
+              "야구배트"
+            ],
+            "search_limits": [
+              9
+            ]
+          },
+          "collected_at": "2026-12-21T21:59:55+09:00"
+        },
+        "헬멧": {
+          "ok": true,
+          "count": 9,
+          "error": null,
+          "meta": {
+            "type": "cafe24_mobile",
+            "skin": "prdlist",
+            "popular_supported": false,
+            "pages_fetched": 1,
+            "raw_found": 20,
+            "irrelevant_filtered": 0,
+            "fallback_unfiltered": false,
+            "detail_failed": 0,
+            "search_keywords": [
+              "헬멧"
+            ],
+            "search_limits": [
+              9
+            ]
+          },
+          "collected_at": "2026-12-21T21:59:55+09:00"
+        },
+        "보호대": {
+          "ok": true,
+          "count": 9,
+          "error": null,
+          "meta": {
+            "type": "cafe24_mobile",
+            "skin": "prdlist",
+            "popular_supported": false,
+            "pages_fetched": 1,
+            "raw_found": 20,
+            "irrelevant_filtered": 0,
+            "fallback_unfiltered": false,
+            "detail_failed": 0,
+            "search_keywords": [
+              "보호대"
+            ],
+            "search_limits": [
+              9
+            ]
+          },
+          "collected_at": "2026-12-21T21:59:55+09:00"
+        },
+        "기타용품": {
+          "ok": true,
+          "count": 11,
+          "error": null,
+          "meta": {
+            "type": "cafe24_mobile",
+            "skin": "prdlist",
+            "popular_supported": false,
+            "pages_fetched": 1,
+            "raw_found": 20,
+            "irrelevant_filtered": 0,
+            "fallback_unfiltered": false,
+            "detail_failed": 0,
+            "search_keywords": [
+              "야구가방",
+              "야구유니폼",
+              "야구양말"
+            ],
+            "search_limits": [
+              5,
+              4,
+              2
+            ]
+          },
+          "collected_at": "2026-12-21T21:59:55+09:00"
+        }
+      },
+      "collected_at": "2026-12-21T21:59:55+09:00",
+      "last_success_at": "2026-12-21T21:59:55+09:00",
+      "last_attempt_at": "2026-12-21T21:59:55+09:00",
+      "error": null,
+      "duration_sec": 111.7,
+      "requests": 82,
+      "robots": {
+        "status": "rules",
+        "source": "live",
+        "checked_at": "2026-12-21T21:59:56+09:00",
+        "raw": "User-agent: *\nDisallow: /admin\nDisallow: /api\nDisallow: /exec/front/\nDisallow: /member/\nDisallow: /myshop/\nDisallow: /protected/\nDisallow: /skin-*/\nDisallow: /board/*/modify.html\nDisallow: /board/*/reply.html\nDisallow: /board/*/write.html\nDisallow: /amp/board/\nDisallow: /*board*page=\nDisallow: /*article*page=\nDisallow: /*board*category_no=\nDisallow: /*article*category_no=\nDisallow: /*page_4=\nDisallow: /*page_6=\n\nUser-agent: Googlebot\nDisallow: /admin\nDisallow: /exec/front/\nDisallow: /api\nDisallow: /member/\nDisallow: /myshop/\nDisallow: /protected/\nDisallow: /skin-*/\nDisallow: /board/*/modify.html\nDisallow: /board/*/reply.html\nDisallow: /board/*/write.html\nDisallow: /amp/board/\nDisallow: /*board*page=\nDisallow: /*article*page=\nDisallow: /*board*category_no=\nDisallow: /*article*category_no=\nDisallow: /*page_4=\nDisallow: /*page_6=\n\nUser-agent: bingbot\nDisallow: /admin\nDisallow: /exec/front/\nDisallow: /api\nDisallow: /member/\nDisallow: /myshop/\nDisallow: /protected/\nDisallow: /skin-*/\nDisallow: /board/*/modify.html\nDisallow: /board/*/reply.html\nDisallow: /board/*/write.html\nDisallow: /amp/board/\nDisallow: /*board*page=\nDisallow: /*article*page=\nDisallow: /*board*category_no=\nDisallow: /*article*category_no=\nDisallow: /*page_4=\nDisallow: /*page_6=\nCrawl-delay: 10"
+      }
+    },
+    "ideesports": {
+      "name": "이데스포츠",
+      "url": "https://m.ideesports.com",
+      "type": "cafe24_category",
+      "official": false,
+      "ok": true,
+      "skipped": false,
+      "skip_kind": null,
+      "skip_reason": null,
+      "skip_streak": 0,
+      "partial": false,
+      "count": 29,
+      "categories": {
+        "야구화": {
+          "ok": true,
+          "count": 2,
+          "error": null,
+          "meta": {
+            "type": "cafe24_category",
+            "skin": "ideesports",
+            "popular_supported": false,
+            "pages_fetched": 1,
+            "raw_found": 2,
+            "irrelevant_filtered": 0,
+            "fallback_unfiltered": false,
+            "detail_failed": 0,
+            "search_keywords": [],
+            "category_codes": [
+              "346"
+            ],
+            "empty_category": false
+          },
+          "collected_at": "2026-12-21T21:59:55+09:00"
+        },
+        "배팅장갑": {
+          "ok": true,
+          "count": 0,
+          "error": null,
+          "meta": {
+            "type": "cafe24_category",
+            "skin": "ideesports",
+            "popular_supported": false,
+            "pages_fetched": 1,
+            "raw_found": 3,
+            "irrelevant_filtered": 3,
+            "fallback_unfiltered": false,
+            "detail_failed": 0,
+            "search_keywords": [],
+            "category_codes": [
+              "353"
+            ],
+            "empty_category": true
+          },
+          "collected_at": "2026-12-21T21:59:55+09:00"
+        },
+        "글러브": {
+          "ok": true,
+          "count": 10,
+          "error": null,
+          "meta": {
+            "type": "cafe24_category",
+            "skin": "ideesports",
+            "popular_supported": false,
+            "pages_fetched": 2,
+            "raw_found": 15,
+            "irrelevant_filtered": 5,
+            "fallback_unfiltered": false,
+            "detail_failed": 0,
+            "search_keywords": [],
+            "category_codes": [
+              "404"
+            ],
+            "empty_category": false
+          },
+          "collected_at": "2026-12-21T21:59:55+09:00"
+        },
+        "배트": {
+          "ok": true,
+          "count": 3,
+          "error": null,
+          "meta": {
+            "type": "cafe24_category",
+            "skin": "ideesports",
+            "popular_supported": false,
+            "pages_fetched": 2,
+            "raw_found": 14,
+            "irrelevant_filtered": 11,
+            "fallback_unfiltered": false,
+            "detail_failed": 0,
+            "search_keywords": [],
+            "category_codes": [
+              "291"
+            ],
+            "empty_category": false
+          },
+          "collected_at": "2026-12-21T21:59:55+09:00"
+        },
+        "헬멧": {
+          "ok": true,
+          "count": 0,
+          "error": null,
+          "meta": {
+            "type": "cafe24_category",
+            "skin": "ideesports",
+            "popular_supported": false,
+            "pages_fetched": 1,
+            "raw_found": 8,
+            "irrelevant_filtered": 8,
+            "fallback_unfiltered": false,
+            "detail_failed": 0,
+            "search_keywords": [],
+            "category_codes": [
+              "599"
+            ],
+            "empty_category": true
+          },
+          "collected_at": "2026-12-21T21:59:55+09:00"
+        },
+        "보호대": {
+          "ok": true,
+          "count": 8,
+          "error": null,
+          "meta": {
+            "type": "cafe24_category",
+            "skin": "ideesports",
+            "popular_supported": false,
+            "pages_fetched": 1,
+            "raw_found": 8,
+            "irrelevant_filtered": 0,
+            "fallback_unfiltered": false,
+            "detail_failed": 0,
+            "search_keywords": [],
+            "category_codes": [
+              "599"
+            ],
+            "empty_category": false
+          },
+          "collected_at": "2026-12-21T21:59:55+09:00"
+        },
+        "기타용품": {
+          "ok": true,
+          "count": 6,
+          "error": null,
+          "meta": {
+            "type": "cafe24_category",
+            "skin": "ideesports",
+            "popular_supported": false,
+            "pages_fetched": 3,
+            "raw_found": 19,
+            "irrelevant_filtered": 13,
+            "fallback_unfiltered": false,
+            "detail_failed": 0,
+            "search_keywords": [],
+            "category_codes": [
+              "172",
+              "598"
+            ],
+            "empty_category": false
+          },
+          "collected_at": "2026-12-21T21:59:55+09:00"
+        }
+      },
+      "collected_at": "2026-12-21T21:59:55+09:00",
+      "last_success_at": "2026-12-21T21:59:55+09:00",
+      "last_attempt_at": "2026-12-21T21:59:55+09:00",
+      "error": null,
+      "duration_sec": 54.9,
+      "requests": 41,
+      "robots": {
+        "status": "rules",
+        "source": "live",
+        "checked_at": "2026-12-21T21:59:57+09:00",
+        "raw": "User-agent: *\nDisallow: /admin\nDisallow: /api\nDisallow: /exec/front/\nDisallow: /member/\nDisallow: /myshop/\nDisallow: /protected/\nDisallow: /skin-*/\nDisallow: /board/*/modify.html\nDisallow: /board/*/reply.html\nDisallow: /board/*/write.html\nDisallow: /amp/board/\nDisallow: /*board*page=\nDisallow: /*article*page=\nDisallow: /*board*category_no=\nDisallow: /*article*category_no=\nDisallow: /*page_4=\nDisallow: /*page_6=\n\nUser-agent: Googlebot\nDisallow: /admin\nDisallow: /exec/front/\nDisallow: /api\nDisallow: /member/\nDisallow: /myshop/\nDisallow: /protected/\nDisallow: /skin-*/\nDisallow: /board/*/modify.html\nDisallow: /board/*/reply.html\nDisallow: /board/*/write.html\nDisallow: /amp/board/\nDisallow: /*board*page=\nDisallow: /*article*page=\nDisallow: /*board*category_no=\nDisallow: /*article*category_no=\nDisallow: /*page_4=\nDisallow: /*page_6=\n\nUser-agent: bingbot\nDisallow: /admin\nDisallow: /exec/front/\nDisallow: /api\nDisallow: /member/\nDisallow: /myshop/\nDisallow: /protected/\nDisallow: /skin-*/\nDisallow: /board/*/modify.html\nDisallow: /board/*/reply.html\nDisallow: /board/*/write.html\nDisallow: /amp/board/\nDisallow: /*board*page=\nDisallow: /*article*page=\nDisallow: /*board*category_no=\nDisallow: /*article*category_no=\nDisallow: /*page_4=\nDisallow: /*page_6=\nCrawl-delay: 10"
+      }
+    },
+    "skyline": {
+      "name": "스카이라인레포츠",
+      "url": "https://skylinebaseball.com",
+      "type": "cafe24_category",
+      "official": false,
+      "ok": true,
+      "skipped": false,
+      "skip_kind": null,
+      "skip_reason": null,
+      "skip_streak": 0,
+      "partial": false,
+      "count": 50,
+      "categories": {
+        "야구화": {
+          "ok": true,
+          "count": 12,
+          "error": null,
+          "meta": {
+            "type": "cafe24_category",
+            "skin": "skyline",
+            "popular_supported": false,
+            "pages_fetched": 2,
+            "raw_found": 24,
+            "irrelevant_filtered": 7,
+            "fallback_unfiltered": false,
+            "detail_failed": 0,
+            "search_keywords": [],
+            "category_codes": [
+              "655"
+            ],
+            "empty_category": false
+          },
+          "collected_at": "2026-12-21T21:59:55+09:00"
+        },
+        "배팅장갑": {
+          "ok": true,
+          "count": 10,
+          "error": null,
+          "meta": {
+            "type": "cafe24_category",
+            "skin": "skyline",
+            "popular_supported": false,
+            "pages_fetched": 2,
+            "raw_found": 19,
+            "irrelevant_filtered": 9,
+            "fallback_unfiltered": false,
+            "detail_failed": 0,
+            "search_keywords": [],
+            "category_codes": [
+              "644"
+            ],
+            "empty_category": false
+          },
+          "collected_at": "2026-12-21T21:59:55+09:00"
+        },
+        "글러브": {
+          "ok": true,
+          "count": 4,
+          "error": null,
+          "meta": {
+            "type": "cafe24_category",
+            "skin": "skyline",
+            "popular_supported": false,
+            "pages_fetched": 2,
+            "raw_found": 24,
+            "irrelevant_filtered": 20,
+            "fallback_unfiltered": false,
+            "detail_failed": 0,
+            "search_keywords": [],
+            "category_codes": [
+              "618"
+            ],
+            "empty_category": false
+          },
+          "collected_at": "2026-12-21T21:59:55+09:00"
+        },
+        "배트": {
+          "ok": true,
+          "count": 9,
+          "error": null,
+          "meta": {
+            "type": "cafe24_category",
+            "skin": "skyline",
+            "popular_supported": false,
+            "pages_fetched": 2,
+            "raw_found": 24,
+            "irrelevant_filtered": 7,
+            "fallback_unfiltered": false,
+            "detail_failed": 0,
+            "search_keywords": [],
+            "category_codes": [
+              "603"
+            ],
+            "empty_category": false
+          },
+          "collected_at": "2026-12-21T21:59:55+09:00"
+        },
+        "헬멧": {
+          "ok": true,
+          "count": 9,
+          "error": null,
+          "meta": {
+            "type": "cafe24_category",
+            "skin": "skyline",
+            "popular_supported": false,
+            "pages_fetched": 2,
+            "raw_found": 24,
+            "irrelevant_filtered": 12,
+            "fallback_unfiltered": false,
+            "detail_failed": 0,
+            "search_keywords": [],
+            "category_codes": [
+              "612"
+            ],
+            "empty_category": false
+          },
+          "collected_at": "2026-12-21T21:59:55+09:00"
+        },
+        "보호대": {
+          "ok": true,
+          "count": 2,
+          "error": null,
+          "meta": {
+            "type": "cafe24_category",
+            "skin": "skyline",
+            "popular_supported": false,
+            "pages_fetched": 2,
+            "raw_found": 24,
+            "irrelevant_filtered": 22,
+            "fallback_unfiltered": false,
+            "detail_failed": 0,
+            "search_keywords": [],
+            "category_codes": [
+              "612"
+            ],
+            "empty_category": false
+          },
+          "collected_at": "2026-12-21T21:59:55+09:00"
+        },
+        "기타용품": {
+          "ok": true,
+          "count": 4,
+          "error": null,
+          "meta": {
+            "type": "cafe24_category",
+            "skin": "skyline",
+            "popular_supported": false,
+            "pages_fetched": 5,
+            "raw_found": 60,
+            "irrelevant_filtered": 49,
+            "fallback_unfiltered": false,
+            "detail_failed": 0,
+            "search_keywords": [],
+            "category_codes": [
+              "636",
+              "649",
+              "640"
+            ],
+            "empty_category": false
+          },
+          "collected_at": "2026-12-21T21:59:55+09:00"
+        }
+      },
+      "collected_at": "2026-12-21T21:59:55+09:00",
+      "last_success_at": "2026-12-21T21:59:55+09:00",
+      "last_attempt_at": "2026-12-21T21:59:55+09:00",
+      "error": null,
+      "duration_sec": 91.5,
+      "requests": 68,
+      "robots": {
+        "status": "rules",
+        "source": "live",
+        "checked_at": "2026-12-21T21:59:56+09:00",
+        "raw": "User-agent: *\nDisallow: /admin\nDisallow: /api\nDisallow: /exec/front/\nDisallow: /member/\nDisallow: /myshop/\nDisallow: /protected/\nDisallow: /skin-*/\nDisallow: /board/*/modify.html\nDisallow: /board/*/reply.html\nDisallow: /board/*/write.html\nDisallow: /amp/board/\nDisallow: /*board*page=\nDisallow: /*article*page=\nDisallow: /*board*category_no=\nDisallow: /*article*category_no=\nDisallow: /*page_4=\nDisallow: /*page_6=\n\nUser-agent: bingbot\nCrawl-delay: 10\nDisallow: /admin\nDisallow: /exec/front/\nDisallow: /api\nDisallow: /member/\nDisallow: /myshop/\nDisallow: /protected/\nDisallow: /skin-*/\nDisallow: /board/*/modify.html\nDisallow: /board/*/reply.html\nDisallow: /board/*/write.html\nDisallow: /amp/board/\nDisallow: /*board*page=\nDisallow: /*article*page=\nDisallow: /*board*category_no=\nDisallow: /*article*category_no=\nDisallow: /*page_4=\nDisallow: /*page_6=\n\nUser-agent: Googlebot\nDisallow: /admin\nDisallow: /exec/front/\nDisallow: /api\nDisallow: /member/\nDisallow: /myshop/\nDisallow: /protected/\nDisallow: /skin-*/\nDisallow: /board/*/modify.html\nDisallow: /board/*/reply.html\nDisallow: /board/*/write.html\nDisallow: /amp/board/\nDisallow: /*board*page=\nDisallow: /*article*page=\nDisallow: /*board*category_no=\nDisallow: /*article*category_no=\nDisallow: /*page_4=\nDisallow: /*page_6="
+      }
+    },
+    "mizuno": {
+      "name": "미즈노 코리아",
+      "url": "https://kor.mizuno.com",
+      "type": "unavailable",
+      "official": true,
+      "ok": false,
+      "skipped": true,
+      "skip_kind": "blocked",
+      "skip_reason": "공식몰 온라인 카탈로그에 야구 카테고리·상품이 없음(검색 결과 0건 · /category/야구/ 404)",
+      "skip_streak": 1,
+      "partial": false,
+      "count": 0,
+      "categories": {},
+      "collected_at": null,
+      "last_success_at": null,
+      "last_attempt_at": "2026-12-21T21:59:55+09:00",
+      "error": null,
+      "duration_sec": 0.0,
+      "requests": 0
+    },
+    "goldballpark": {
+      "name": "골드볼파크",
+      "url": "https://www.goldballpark.co.kr",
+      "type": "godomall",
+      "official": false,
+      "ok": true,
+      "skipped": false,
+      "skip_kind": null,
+      "skip_reason": null,
+      "skip_streak": 0,
+      "partial": false,
+      "count": 71,
+      "categories": {
+        "야구화": {
+          "ok": true,
+          "count": 9,
+          "error": null,
+          "meta": {
+            "type": "godomall",
+            "popular_supported": true,
+            "pages_fetched": 3,
+            "raw_found": 56,
+            "irrelevant_filtered": 47,
+            "fallback_unfiltered": false,
+            "detail_failed": 0,
+            "search_keywords": [
+              "야구화"
+            ],
+            "search_limits": [
+              12
+            ]
+          },
+          "collected_at": "2026-12-21T21:59:55+09:00"
+        },
+        "배팅장갑": {
+          "ok": true,
+          "count": 12,
+          "error": null,
+          "meta": {
+            "type": "godomall",
+            "popular_supported": true,
+            "pages_fetched": 1,
+            "raw_found": 24,
+            "irrelevant_filtered": 0,
+            "fallback_unfiltered": false,
+            "detail_failed": 0,
+            "search_keywords": [
+              "배팅장갑"
+            ],
+            "search_limits": [
+              12
+            ]
+          },
+          "collected_at": "2026-12-21T21:59:55+09:00"
+        },
+        "글러브": {
+          "ok": true,
+          "count": 12,
+          "error": null,
+          "meta": {
+            "type": "godomall",
+            "popular_supported": true,
+            "pages_fetched": 1,
+            "raw_found": 24,
+            "irrelevant_filtered": 0,
+            "fallback_unfiltered": false,
+            "detail_failed": 0,
+            "search_keywords": [
+              "유소년 글러브",
+              "글러브"
+            ],
+            "search_limits": [
+              6,
+              6
+            ]
+          },
+          "collected_at": "2026-12-21T21:59:55+09:00"
+        },
+        "배트": {
+          "ok": true,
+          "count": 9,
+          "error": null,
+          "meta": {
+            "type": "godomall",
+            "popular_supported": true,
+            "pages_fetched": 1,
+            "raw_found": 12,
+            "irrelevant_filtered": 1,
+            "fallback_unfiltered": false,
+            "detail_failed": 0,
+            "search_keywords": [
+              "야구배트"
+            ],
+            "search_limits": [
+              9
+            ]
+          },
+          "collected_at": "2026-12-21T21:59:55+09:00"
+        },
+        "헬멧": {
+          "ok": true,
+          "count": 9,
+          "error": null,
+          "meta": {
+            "type": "godomall",
+            "popular_supported": true,
+            "pages_fetched": 1,
+            "raw_found": 24,
+            "irrelevant_filtered": 2,
+            "fallback_unfiltered": false,
+            "detail_failed": 0,
+            "search_keywords": [
+              "헬멧"
+            ],
+            "search_limits": [
+              9
+            ]
+          },
+          "collected_at": "2026-12-21T21:59:55+09:00"
+        },
+        "보호대": {
+          "ok": true,
+          "count": 9,
+          "error": null,
+          "meta": {
+            "type": "godomall",
+            "popular_supported": true,
+            "pages_fetched": 1,
+            "raw_found": 18,
+            "irrelevant_filtered": 2,
+            "fallback_unfiltered": false,
+            "detail_failed": 0,
+            "search_keywords": [
+              "보호대"
+            ],
+            "search_limits": [
+              9
+            ]
+          },
+          "collected_at": "2026-12-21T21:59:55+09:00"
+        },
+        "기타용품": {
+          "ok": true,
+          "count": 11,
+          "error": null,
+          "meta": {
+            "type": "godomall",
+            "popular_supported": true,
+            "pages_fetched": 1,
+            "raw_found": 17,
+            "irrelevant_filtered": 0,
+            "fallback_unfiltered": false,
+            "detail_failed": 0,
+            "search_keywords": [
+              "야구가방",
+              "야구유니폼",
+              "야구양말"
+            ],
+            "search_limits": [
+              5,
+              4,
+              2
+            ]
+          },
+          "collected_at": "2026-12-21T21:59:55+09:00"
+        }
+      },
+      "collected_at": "2026-12-21T21:59:55+09:00",
+      "last_success_at": "2026-12-21T21:59:55+09:00",
+      "last_attempt_at": "2026-12-21T21:59:55+09:00",
+      "error": null,
+      "duration_sec": 171.2,
+      "requests": 81,
+      "robots": {
+        "status": "rules",
+        "source": "live",
+        "checked_at": "2026-12-21T21:59:57+09:00",
+        "raw": "User-agent: *\r\nAllow: /\r\n\r\nUser-agent: Googlebot\r\nUser-agent: Cowbot\r\nUser-agent: NaverBot\r\nUser-agent: Yeti\r\nUser-agent: Daumoa\r\nDisallow: /admin/\r\nDisallow: /config/\r\nDisallow: /data/\r\nDisallow: /module/\r\nDisallow: /tmp/\r\nCrawl-delay: 10\r\n\r\nUser-agent: mj12bot\r\nUser-agent: SemrushBot\r\nUser-agent: ClaudeBot\r\nUser-agent: GPTBot\r\nDisallow: /\r\n\r\nUser-agent: facebookexternalhit\r\nUser-agent: DotBot\r\nUser-agent: ScreamingFrogSEOSpider\r\nUser-agent: Heritrix\r\nUser-agent: bingbot\r\nUser-agent: owasp\r\nUser-agent: Geofeed\r\nUser-agent: DirBuster-1.0-RC1\r\nUser-agent: PFINAPP\r\nUser-agent: Droid Build\r\nUser-agent: Ads-Naver\r\nUser-agent: Blueno\r\nDisallow: /admin/\r\nDisallow: /config/\r\nDisallow: /data/\r\nDisallow: /module/\r\nDisallow: /tmp/\r\n"
+      }
+    },
+    "baseballm": {
+      "name": "베이스볼엠",
+      "url": "https://baseballm.com",
+      "type": "firstmall",
+      "official": false,
+      "ok": true,
+      "skipped": false,
+      "skip_kind": null,
+      "skip_reason": null,
+      "skip_streak": 0,
+      "partial": false,
+      "count": 73,
+      "categories": {
+        "야구화": {
+          "ok": true,
+          "count": 12,
+          "error": null,
+          "meta": {
+            "type": "firstmall",
+            "popular_supported": true,
+            "pages_fetched": 1,
+            "raw_found": 40,
+            "irrelevant_filtered": 0,
+            "fallback_unfiltered": false,
+            "detail_failed": 0,
+            "search_keywords": [],
+            "category_codes": [
+              "0004"
+            ]
+          },
+          "collected_at": "2026-12-21T21:59:55+09:00"
+        },
+        "배팅장갑": {
+          "ok": true,
+          "count": 12,
+          "error": null,
+          "meta": {
+            "type": "firstmall",
+            "popular_supported": true,
+            "pages_fetched": 1,
+            "raw_found": 40,
+            "irrelevant_filtered": 1,
+            "fallback_unfiltered": false,
+            "detail_failed": 0,
+            "search_keywords": [],
+            "category_codes": [
+              "0016"
+            ]
+          },
+          "collected_at": "2026-12-21T21:59:55+09:00"
+        },
+        "글러브": {
+          "ok": true,
+          "count": 12,
+          "error": null,
+          "meta": {
+            "type": "firstmall",
+            "popular_supported": true,
+            "pages_fetched": 1,
+            "raw_found": 40,
+            "irrelevant_filtered": 0,
+            "fallback_unfiltered": false,
+            "detail_failed": 0,
+            "search_keywords": [],
+            "category_codes": [
+              "0003"
+            ]
+          },
+          "collected_at": "2026-12-21T21:59:55+09:00"
+        },
+        "배트": {
+          "ok": true,
+          "count": 9,
+          "error": null,
+          "meta": {
+            "type": "firstmall",
+            "popular_supported": true,
+            "pages_fetched": 1,
+            "raw_found": 40,
+            "irrelevant_filtered": 0,
+            "fallback_unfiltered": false,
+            "detail_failed": 0,
+            "search_keywords": [],
+            "category_codes": [
+              "0002"
+            ]
+          },
+          "collected_at": "2026-12-21T21:59:55+09:00"
+        },
+        "헬멧": {
+          "ok": true,
+          "count": 9,
+          "error": null,
+          "meta": {
+            "type": "firstmall",
+            "popular_supported": true,
+            "pages_fetched": 1,
+            "raw_found": 40,
+            "irrelevant_filtered": 23,
+            "fallback_unfiltered": false,
+            "detail_failed": 0,
+            "search_keywords": [],
+            "category_codes": [
+              "0008"
+            ]
+          },
+          "collected_at": "2026-12-21T21:59:55+09:00"
+        },
+        "보호대": {
+          "ok": true,
+          "count": 8,
+          "error": null,
+          "meta": {
+            "type": "firstmall",
+            "popular_supported": true,
+            "pages_fetched": 2,
+            "raw_found": 43,
+            "irrelevant_filtered": 0,
+            "fallback_unfiltered": false,
+            "detail_failed": 0,
+            "search_keywords": [],
+            "category_codes": [
+              "0008",
+              "0020"
+            ]
+          },
+          "collected_at": "2026-12-21T21:59:55+09:00"
+        },
+        "기타용품": {
+          "ok": true,
+          "count": 11,
+          "error": null,
+          "meta": {
+            "type": "firstmall",
+            "popular_supported": true,
+            "pages_fetched": 2,
+            "raw_found": 80,
+            "irrelevant_filtered": 0,
+            "fallback_unfiltered": false,
+            "detail_failed": 0,
+            "search_keywords": [],
+            "category_codes": [
+              "0006",
+              "0014"
+            ]
+          },
+          "collected_at": "2026-12-21T21:59:55+09:00"
+        }
+      },
+      "collected_at": "2026-12-21T21:59:55+09:00",
+      "last_success_at": "2026-12-21T21:59:55+09:00",
+      "last_attempt_at": "2026-12-21T21:59:55+09:00",
+      "error": null,
+      "duration_sec": 110.9,
+      "requests": 82,
+      "robots": {
+        "status": "rules",
+        "source": "live",
+        "checked_at": "2026-12-21T21:59:56+09:00",
+        "raw": ""
+      }
+    },
+    "wilson": {
+      "name": "윌슨 코리아",
+      "url": "https://kr.wilson.com",
+      "type": "wilson",
+      "official": true,
+      "ok": true,
+      "skipped": false,
+      "skip_kind": null,
+      "skip_reason": null,
+      "skip_streak": 0,
+      "partial": false,
+      "count": 24,
+      "categories": {
+        "야구화": {
+          "ok": true,
+          "count": 0,
+          "error": null,
+          "meta": {
+            "type": "wilson",
+            "popular_supported": false,
+            "pages_fetched": 4,
+            "raw_found": 78,
+            "irrelevant_filtered": 78,
+            "fallback_unfiltered": false,
+            "detail_failed": 0,
+            "search_keywords": [],
+            "category_codes": [
+              "1072"
+            ],
+            "empty_category": true
+          },
+          "collected_at": "2026-12-21T21:59:55+09:00"
+        },
+        "배팅장갑": {
+          "ok": true,
+          "count": 0,
+          "error": null,
+          "meta": {
+            "type": "wilson",
+            "popular_supported": false,
+            "pages_fetched": 0,
+            "raw_found": 78,
+            "irrelevant_filtered": 78,
+            "fallback_unfiltered": false,
+            "detail_failed": 0,
+            "search_keywords": [],
+            "category_codes": [
+              "1072"
+            ],
+            "empty_category": true
+          },
+          "collected_at": "2026-12-21T21:59:55+09:00"
+        },
+        "글러브": {
+          "ok": true,
+          "count": 12,
+          "error": null,
+          "meta": {
+            "type": "wilson",
+            "popular_supported": false,
+            "pages_fetched": 0,
+            "raw_found": 78,
+            "irrelevant_filtered": 17,
+            "fallback_unfiltered": false,
+            "detail_failed": 0,
+            "search_keywords": [],
+            "category_codes": [
+              "1072"
+            ],
+            "empty_category": false
+          },
+          "collected_at": "2026-12-21T21:59:55+09:00"
+        },
+        "배트": {
+          "ok": true,
+          "count": 0,
+          "error": null,
+          "meta": {
+            "type": "wilson",
+            "popular_supported": false,
+            "pages_fetched": 0,
+            "raw_found": 78,
+            "irrelevant_filtered": 78,
+            "fallback_unfiltered": false,
+            "detail_failed": 0,
+            "search_keywords": [],
+            "category_codes": [
+              "1072"
+            ],
+            "empty_category": true
+          },
+          "collected_at": "2026-12-21T21:59:55+09:00"
+        },
+        "헬멧": {
+          "ok": true,
+          "count": 0,
+          "error": null,
+          "meta": {
+            "type": "wilson",
+            "popular_supported": false,
+            "pages_fetched": 0,
+            "raw_found": 78,
+            "irrelevant_filtered": 78,
+            "fallback_unfiltered": false,
+            "detail_failed": 0,
+            "search_keywords": [],
+            "category_codes": [
+              "1072"
+            ],
+            "empty_category": true
+          },
+          "collected_at": "2026-12-21T21:59:55+09:00"
+        },
+        "보호대": {
+          "ok": true,
+          "count": 9,
+          "error": null,
+          "meta": {
+            "type": "wilson",
+            "popular_supported": false,
+            "pages_fetched": 0,
+            "raw_found": 78,
+            "irrelevant_filtered": 67,
+            "fallback_unfiltered": false,
+            "detail_failed": 0,
+            "search_keywords": [],
+            "category_codes": [
+              "1072"
+            ],
+            "empty_category": false
+          },
+          "collected_at": "2026-12-21T21:59:55+09:00"
+        },
+        "기타용품": {
+          "ok": true,
+          "count": 3,
+          "error": null,
+          "meta": {
+            "type": "wilson",
+            "popular_supported": false,
+            "pages_fetched": 0,
+            "raw_found": 78,
+            "irrelevant_filtered": 75,
+            "fallback_unfiltered": false,
+            "detail_failed": 0,
+            "search_keywords": [],
+            "category_codes": [
+              "1072"
+            ],
+            "empty_category": false
+          },
+          "collected_at": "2026-12-21T21:59:55+09:00"
+        }
+      },
+      "collected_at": "2026-12-21T21:59:55+09:00",
+      "last_success_at": "2026-12-21T21:59:55+09:00",
+      "last_attempt_at": "2026-12-21T21:59:55+09:00",
+      "error": null,
+      "duration_sec": 38.9,
+      "requests": 29,
+      "robots": {
+        "status": "rules",
+        "source": "live",
+        "checked_at": "2026-12-21T21:59:56+09:00",
+        "raw": "User-agent: *\nSitemap: https://kr.wilson.com/sitemap.xml\n"
+      }
     }
   },
   "excluded_malls": [
