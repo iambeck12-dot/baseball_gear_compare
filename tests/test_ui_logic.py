@@ -102,12 +102,13 @@ def build_script(gear: dict, status: dict, history: dict) -> str:
     assert old in script, "start block not found in index.html"
     new = (
         "  loadStore();\n"
-        "  state.gear = __TEST_DATA__.gear; state.status = __TEST_DATA__.status; state.history = __TEST_DATA__.history;\n"
+        "  state.gear = __TEST_DATA__.gear; state.status = __TEST_DATA__.status; state.history = __TEST_DATA__.history; state.historyLoaded = true;\n"
         "  prepareGroups();\n"
         "  migrateWishlist();\n"
         "  renderAll();\n"
         "  var __api = window.__api = { state: state, renderAll: renderAll, renderHeader: renderHeader, renderToolbar: renderToolbar, renderList: renderList, "
         "filteredGroups: filteredGroups, openDetail: openDetail, closeDetail: closeDetail, renderDetail: renderDetail, "
+        "prepareGroups: prepareGroups, sizesHtml: sizesHtml, PAGE_SIZE: PAGE_SIZE, "
         "groupHistorySeries: groupHistorySeries, trendInfo: trendInfo, trendChartSvg: trendChartSvg, "
         "bestCtx: bestCtx, toggleWish: toggleWish, safeUrl: safeUrl, trendForGroup: trendForGroup, mallRowDetailHtml: mallRowDetailHtml, "
         "els: __els, tabs: __tabs, ageBtns: __ageBtns };\n"
@@ -368,6 +369,106 @@ class UiLogicTests(unittest.TestCase):
             self.assertEqual(self.js(f"__api.safeUrl({json.dumps(u)})"), u)
         self.assertEqual(self.js("__api.safeUrl('https://evil.example/shop')"), "#")
         self.assertEqual(self.js("__api.safeUrl('https://www.wilson.com.evil.example/')"), "#")
+
+    def test_12_history_d2_and_basis_trend_and_hidden_filter(self):
+        res = self.jval("""(function(){
+          var g = { items: [{ id: 'x:1', mall: 'x', name: '테스트', price: 100000, total: 102800, shipping_unknown: false, shipping_mixed: false, shipping_estimated: true, spec_source: 'list', category: '글러브', category_key: 'glove', options: [], soldout_options: [], stale: false, sold_out: false, mall_name: 'X', attrs: {} }] };
+          __api.state.history = { series: { 'x:1': [
+            { d: '2026-12-19', p: 100000, t: 102800, b: 'estimated', d2: '2026-12-20' },
+            { d: '2026-12-21', p: 90000, t: 92800, b: 'estimated', d2: '2026-12-21' }
+          ]}};
+          var s = __api.groupHistorySeries(g);
+          var tr = __api.trendForGroup(g, s);
+          var out = { dates: s.map(function(p){return p.d;}), kind: tr.kind };
+          // 기준이 바뀐 히스토리: detail(전날) → estimated(오늘), 판매가가 같으면 변동 없음
+          __api.state.history = { series: { 'x:1': [
+            { d: '2026-12-20', p: 100000, t: 102800, b: 'detail' },
+            { d: '2026-12-21', p: 100000, t: 100000, b: 'estimated' }
+          ]}};
+          var s2 = __api.groupHistorySeries(g);
+          var tr2 = __api.trendForGroup(g, s2);
+          out.kind2 = tr2.kind;
+          return out;
+        })()""")
+        self.assertEqual(len(res["dates"]), 3)
+        self.assertIn("2026-12-20", res["dates"])
+        self.assertEqual(res["kind"], "down")
+        self.assertEqual(res["kind2"], "flat")
+
+        # 목록 수집 데이터에서 값이 거의 '미표기'인 필터(글러브 소재)는 드롭다운을 숨긴다
+        self.js("""
+          __api.state.gear.items.forEach(function(it){ if (it.category_key === 'glove') { it.attrs = it.attrs || {}; it.attrs.glove_material = '미표기'; it.attrs.glove_position = '내야'; } });
+          __api.state.tab = '글러브'; __api.state.catFilters = {}; __api.prepareGroups(); __api.renderToolbar();
+        """)
+        cat_html = self.js("__api.els['catFilters'].innerHTML")
+        self.assertNotIn('data-fkey="material"', cat_html)
+        self.assertIn('data-fkey="position"', cat_html)
+
+    def test_11_pagination_more_button_and_list_mode_notes(self):
+        # 수천 개 상품 대비: 처음 PAGE_SIZE(40)개만 그리고 '더 보기'로 늘린다.
+        self.assertEqual(self.js("__api.PAGE_SIZE"), 40)
+        self.js("""
+          var base = __api.state.gear.items[0];
+          for (var i = 0; i < 60; i++) {
+            var c = JSON.parse(JSON.stringify(base));
+            c.id = 'extra:' + i; c.goods_no = 'X' + i; c.group_id = 'glove:EXTRA' + i;
+            c.category = '글러브'; c.category_key = 'glove'; c.name = '테스트 글러브 ' + i;
+            c.mall = 'jjangbaseball'; c.mall_name = '짱베이스볼'; c.spec_source = 'list';
+            c.options = []; c.soldout_options = []; c.option_groups = []; c.extra_options = [];
+            c.has_option_surcharge = false; c.shipping_unknown = false; c.shipping_estimated = true;
+            c.shipping_fee = 0; c.total = c.price; c.shipping_note = '무료배송(몰 기본)';
+            __api.state.gear.items.push(c);
+          }
+          __api.state.tab = '글러브'; __api.state.sort = 'total'; __api.state.age = ''; __api.state.brand = '';
+          __api.state.priceBand = ''; __api.state.onlyDeal = false; __api.state.hideSoldout = true;
+          __api.state.sizeOnly = false; __api.state.catFilters = {}; __api.state.listKey = '';
+          __api.prepareGroups(); __api.renderToolbar(); __api.renderList();
+        """)
+        total = self.js("__api.filteredGroups().length")
+        self.assertGreater(total, 40)
+        html = self.js("__api.els['list'].innerHTML")
+        cards = html.count('class="card gcard')
+        self.assertEqual(cards, 40)
+        self.assertIn('data-more="1"', html)
+        self.assertIn('더 보기 (40 /', html)
+        self.assertIn('맨 위로', html)
+        self.assertIn('개씩 표시 중', self.js("__api.els['countLine'].textContent"))
+        # '더 보기'를 누르면 표시 개수가 늘어난다(이벤트 위임 핸들러 직접 호출)
+        self.js("""
+          __api.els['list'].listeners.click[0]({ target: { closest: function(sel){
+            return sel === '[data-more]' ? {} : null; } } });
+        """)
+        html2 = self.js("__api.els['list'].innerHTML")
+        self.assertGreater(html2.count('class="card gcard'), 40)
+        self.assertEqual(self.js("__api.state.shown"), 80)
+        # 필터·정렬이 바뀌면 처음 40개부터 다시
+        self.js("__api.state.sort = 'total_desc'; __api.renderList();")
+        self.assertEqual(self.js("__api.state.shown"), 40)
+        self.assertEqual(self.js("__api.els['list'].innerHTML").count('class="card gcard'), 40)
+
+        # 목록 위주 수집 상품: 옵션·재고는 쇼핑몰에서 확인 안내
+        row = self.js("__api.mallRowDetailHtml({ id: 'jjangbaseball:1', mall: 'jjangbaseball', mall_name: '짱베이스볼', price: 3900, total: 6700, shipping_fee: 2800, shipping_unknown: false, shipping_note: '기본 2,800원 · 49,000원 이상 무료(몰 기본)', shipping_estimated: true, spec_source: 'list', options: [], soldout_options: [], url: 'https://www.jjangbaseball.com/goods/goods_view.php?goodsNo=1' }, null)")
+        self.assertIn('옵션·재고는 쇼핑몰에서 확인', row)
+        self.assertIn('배송비 추정', row)
+        self.assertIn('(몰 기본)', row)
+        sizes = self.js("__api.sizesHtml({ category: '야구화', name: '테스트 야구화', options: [], soldout_options: [], spec_source: 'list' })")
+        self.assertIn('옵션·재고는 쇼핑몰에서 확인', sizes)
+        # 상세 모달에도 목록 페이지 기준 안내가 붙는다
+        self.js("__api.openDetail('glove:EXTRA0');")
+        dhtml = self.js("__api.els['detailBody'].innerHTML")
+        self.assertIn('목록 기준', dhtml)
+        self.assertIn('옵션·재고는 쇼핑몰에서 확인', dhtml)
+        self.assertIn('배송비 추정', dhtml)
+        self.js("__api.closeDetail();")
+        # 배송비 추정·상품별 상이 몰이 경쟁 중이면 ≈ 최저가(배송비 확인 필요)로 표시한다
+        approx_res = self.jval("""(function(){
+          var a = { id: 'a:1', mall: 'yagumania', mall_name: '야구매니아', price: 100000, total: 103000, shipping_fee: 3000, shipping_base_fee: 3000, shipping_unknown: false, shipping_estimated: true, shipping_mixed: true, sold_out: false, stale: false };
+          var b = { id: 'b:1', mall: 'jjangbaseball', mall_name: '짱베이스볼', price: 101000, total: 101000, shipping_fee: 0, shipping_base_fee: 2800, shipping_unknown: false, shipping_estimated: true, shipping_mixed: false, sold_out: false, stale: false };
+          var ctx = __api.bestCtx([a, b], '글러브');
+          return { approx: ctx.approx, first: ctx.first.id };
+        })()""")
+        self.assertTrue(approx_res["approx"])
+        self.assertEqual(approx_res["first"], "b:1")
 
 
 if __name__ == "__main__":
