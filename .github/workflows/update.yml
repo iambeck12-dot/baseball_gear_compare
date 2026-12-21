@@ -3,10 +3,14 @@ name: Update gear prices
 on:
   workflow_dispatch:
   schedule:
-    # 매일 07:37 KST (UTC 22:37)
-    - cron: '37 22 * * *'
-    # 예비 08:17 KST (UTC 23:17) - 오늘 수집이 성공했으면 건너뜀
-    - cron: '17 23 * * *'
+    # 매일 04:05 KST (UTC 19:05 전날) — 새벽 1차 업데이트
+    - cron: '5 19 * * *'
+    # 예비 04:45 KST (UTC 19:45 전날) - 04시 수집이 성공했으면 건너뜀
+    - cron: '45 19 * * *'
+    # 매일 16:05 KST (UTC 07:05) — 오후 2차 업데이트
+    - cron: '5 7 * * *'
+    # 예비 16:45 KST (UTC 07:45) - 16시 수집이 성공했으면 건너뜀
+    - cron: '45 7 * * *'
 
 permissions:
   contents: write
@@ -37,21 +41,40 @@ jobs:
           import json, os
           from datetime import datetime, timezone, timedelta
           kst = timezone(timedelta(hours=9))
-          today = datetime.now(kst).date().isoformat()
+          now = datetime.now(kst)
+          today = now.date().isoformat()
           schedule = os.environ.get('SCHEDULE', '') or ''
+          # 예비 실행만 건너뜀 여부를 검사한다. 예비 실행은 각각 별도 cron 식이라 SCHEDULE 로 구분된다.
+          backup_slots = {
+              '45 19 * * *': ('morning', '04:00'),
+              '45 7 * * *': ('afternoon', '16:00'),
+          }
           run = True
-          reason = 'manual run or first scheduled run'
-          try:
-              with open('data/status.json', encoding='utf-8') as f:
-                  st = json.load(f)
-              if schedule == '17 23 * * *' and st.get('date') == today and st.get('all_ok'):
-                  run = False
-                  reason = 'backup schedule skipped: today data already collected'
-          except FileNotFoundError:
-              pass
-          except Exception as exc:
-              reason = f'status read error: {exc}'
-          print(f'today={today} schedule={schedule!r} run={run} ({reason})')
+          reason = 'manual run or primary schedule'
+          slot = backup_slots.get(schedule)
+          if slot:
+              slot_name, slot_label = slot
+              try:
+                  with open('data/status.json', encoding='utf-8') as f:
+                      st = json.load(f)
+                  updated = st.get('updated_at')
+                  if st.get('all_ok') and updated:
+                      ut = datetime.fromisoformat(updated).astimezone(kst)
+                      done = (
+                          ut.date().isoformat() == today
+                          and (
+                              (slot_name == 'morning' and 3 <= ut.hour < 12)
+                              or (slot_name == 'afternoon' and ut.hour >= 12)
+                          )
+                      )
+                      if done:
+                          run = False
+                          reason = f'backup schedule skipped: {slot_label} KST slot already collected at {ut.strftime("%H:%M")} KST'
+              except FileNotFoundError:
+                  pass
+              except Exception as exc:
+                  reason = f'status read error: {exc}'
+          print(f'today={today} now={now.strftime("%H:%M")} schedule={schedule!r} run={run} ({reason})')
           with open(os.environ['GITHUB_OUTPUT'], 'a', encoding='utf-8') as out:
               out.write(f"run={'true' if run else 'false'}\n")
           PY
