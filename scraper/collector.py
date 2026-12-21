@@ -2224,9 +2224,10 @@ def main() -> int:
     fresh_items: list[dict] = []
     for mall_id in MALLS:
         if args.only_mall and mall_id != args.only_mall:
-            # only-mall 디버그 실행에서는 나머지 몰의 기존 데이터를 그대로 유지
+            # only-mall 디버그 실행에서는 나머지 몰의 기존 데이터를 그대로 유지(기존 값도 결과에 포함)
             preserved = [it for it in old_items if it.get("mall") == mall_id]
             preserved_count += len(preserved)
+            fresh_items.extend(preserved)
             continue
         for cat in cats:
             fresh = fresh_by_key.get((mall_id, cat["label"]))
