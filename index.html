@@ -53,6 +53,14 @@ h1{margin:0;font-size:21px;letter-spacing:-.02em;display:flex;align-items:center
 .mall-badge.fail{background:rgba(255,120,120,.28);border-color:rgba(255,160,160,.5)}
 .mall-badge.stale{background:rgba(255,190,90,.3)}
 .mall-badge.excl{background:rgba(255,255,255,.08);border:1px dashed rgba(255,255,255,.35);opacity:.9}
+.mall-badge.skipped{background:rgba(255,255,255,.08);border:1px dashed rgba(255,255,255,.35)}
+.source-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:10px 0 0}
+.source-toggle{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:4px 13px;border-radius:999px;border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.12);color:inherit;font-size:12.5px;font-weight:700;cursor:pointer}
+.source-toggle .caret{display:inline-block;font-size:11px;transition:transform .15s ease}
+.source-toggle[aria-expanded="true"] .caret{transform:rotate(180deg)}
+.mall-badges[hidden]{display:none}
+.badge.official{background:#eef4ff;color:#1d4ed8}
+@media (prefers-color-scheme: dark){.badge.official{background:#1b2a4a;color:#9cc0ff}}
 .actions-top{display:flex;gap:8px;flex-wrap:wrap;padding-bottom:14px}
 .btn{border:0;border-radius:10px;padding:9px 13px;font-size:13.5px;font-weight:600;display:inline-flex;align-items:center;gap:6px;text-decoration:none}
 .btn-refresh{background:#fff;color:var(--brand)}
@@ -316,10 +324,13 @@ button.name-btn{background:none;border:0;padding:0;text-align:left;font:inherit;
 <header class="top">
   <div class="wrap">
     <h1>⚾ 야구용품 최저가 비교</h1>
-    <div class="sub">짱베이스볼 · 야구메타 · 스타디움샵 · 야구랜드 · 야구일번지 · 야구백화점 6곳의 야구화·배팅장갑·글러브·배트·헬멧·보호대·기타용품을 같은 상품(모델)끼리 묶어 몰별 가격과 일별 가격 추이를 비교해요</div>
+    <div class="sub">야구 전문몰·브랜드 공식몰 15곳의 야구화·배팅장갑·글러브·배트·헬멧·보호대·기타용품을 같은 상품(모델)끼리 묶어 몰별 가격과 일별 가격 추이를 비교해요</div>
     <div class="updated" id="updated"><span>불러오는 중…</span></div>
     <div class="update-note">🕒 자동 업데이트: 매일 04:00 · 16:00 KST (하루 2회)</div>
-    <div class="mall-badges" id="mallBadges"></div>
+    <div class="source-row">
+      <button class="source-toggle" id="btnSources" type="button" aria-expanded="false" aria-controls="mallBadges">📦 <span id="sourceSummary">출처</span> <span class="caret" aria-hidden="true">▾</span></button>
+    </div>
+    <div class="mall-badges" id="mallBadges" hidden></div>
     <div class="actions-top">
       <button class="btn btn-refresh" id="btnRefresh" type="button">🔄 최신 데이터 새로고침</button>
       <a class="btn btn-gh" id="linkGh" href="https://github.com/iambeck12-dot/baseball_gear_compare/actions/workflows/update.yml" target="_blank" rel="noopener">GitHub에서 재수집 실행 ↗</a>
@@ -391,7 +402,8 @@ button.name-btn{background:none;border:0;padding:0;text-align:left;font:inherit;
 <footer>
   카드 1개 = 같은 상품(모델) 1개예요. 카드를 누르면 쇼핑몰별 금액·옵션·일별 가격 추이를 볼 수 있고, 원하는 쇼핑몰의 버튼을 눌렀을 때만 그 몰로 이동해요.<br>
   몰별 가격은 각 쇼핑몰 상품 페이지 기준이며 실제 결제 금액은 옵션·배송지에 따라 달라질 수 있어요. 야구백화점은 상품 페이지에 배송비 정보가 없어 '배송비 미확인'으로 표시해요.<br>
-  수집 쇼핑몰: 짱베이스볼 · 야구메타 · 스타디움샵 · 야구랜드 · 야구일번지 · 야구백화점 (야수베이스볼은 네이버 스마트스토어만 있어 자동 수집에서 제외)<br>
+  수집 쇼핑몰(15곳): 짱베이스볼 · 야구메타 · 스타디움샵 · 야구랜드 · 야구일번지 · 야구백화점 · 야구매니아 · 왔베이스볼 · 야구홀릭 · 이데스포츠 · 스카이라인레포츠 · 골드볼파크 · 베이스볼엠 · 윌슨 코리아(공식몰) · 미즈노 코리아(공식몰, 온라인에 야구 상품 없음으로 건너뜀) — 야수베이스볼은 네이버 스마트스토어만 있어 자동 수집에서 제외<br>
+  공식몰 상품은 정가 기준(회원가·쿠폰·적립금 미반영)이며, 카드·상세에서 '공식몰' 배지로 구분해요. 챌린지·robots.txt로 막힌 몰은 우회하지 않고 '건너뜀'으로 표시해요.<br>
   자동 업데이트: 매일 04:00 · 16:00 KST (실패 시 예비 실행 04:45 · 16:45) · 데이터는 GitHub 저장소 <span id="repoName">iambeck12-dot/baseball_gear_compare</span>에 저장 · 개인용
 </footer>
 
@@ -910,20 +922,36 @@ button.name-btn{background:none;border:0;padding:0;text-align:left;font:inherit;
     }
 
     const badges = $('mallBadges');
+    const summaryEl = $('sourceSummary');
     if (st && st.malls) {
+      const entries = Object.entries(st.malls);
       const excl = st.excluded_malls || (gear && gear.excluded_malls) || [];
-      badges.innerHTML = Object.entries(st.malls).map(([id, m]) => {
+      const okN = entries.filter(([, m]) => m.ok).length;
+      const skippedN = entries.filter(([, m]) => m.skipped).length;
+      const failedN = entries.filter(([, m]) => !m.ok && !m.skipped).length;
+      if (summaryEl) summaryEl.textContent = `출처 · ${okN}개 몰` + (skippedN ? ` · 건너뜀 ${skippedN}` : '') + (failedN ? ` · 실패 ${failedN}` : '');
+      badges.innerHTML = entries.map(([id, m]) => {
+        const gm = (gear && (gear.malls || []).find(x => x.id === id)) || {};
+        const offTxt = (m.official || gm.official) ? ' · 공식몰' : '';
+        if (m.skipped) {
+          const why = m.skip_reason || '건너뜀';
+          return `<span class="mall-badge skipped" title="${esc(why)}">${esc(m.name)}${offTxt} · 건너뜀</span>`;
+        }
         const cls = m.ok ? 'ok' : (m.count ? 'stale' : 'fail');
         const mark = m.ok ? '✓' : '⚠';
         let label;
-        if (m.ok) label = `${m.name} ${mark} ${m.count}건`;
-        else label = `${m.name} ${mark} ${m.count ? '이전 데이터 ' + m.count + '건' : '실패'}` + (m.last_success_at ? ` · 성공 ${fmtKst(m.last_success_at)}` : '');
+        if (m.ok) label = `${m.name}${offTxt} ${mark} ${m.count}건`;
+        else label = `${m.name}${offTxt} ${mark} ${m.count ? '이전 데이터 ' + m.count + '건' : '실패'}` + (m.last_success_at ? ` · 성공 ${fmtKst(m.last_success_at)}` : '');
         const title = m.ok ? `${m.name} 수집 성공 (${m.count}건, ${m.duration_sec || 0}초)` : `${m.name} 수집 실패: ${m.error || '알 수 없는 오류'}`;
         return `<span class="mall-badge ${cls}" title="${esc(title)}">${esc(label)}</span>`;
       }).join('') + excl.map(m => `<span class="mall-badge excl" title="${esc(m.reason || '수집 제외')}">${esc(m.name)} · 수집 제외</span>`).join('');
     } else {
       badges.innerHTML = '';
+      if (summaryEl) summaryEl.textContent = '출처';
     }
+    if (badges) badges.hidden = !sourcesOpen;
+    const srcBtn = $('btnSources');
+    if (srcBtn) srcBtn.setAttribute('aria-expanded', sourcesOpen ? 'true' : 'false');
 
     const banners = $('banners');
     let html = '';
@@ -931,7 +959,7 @@ button.name-btn{background:none;border:0;padding:0;text-align:left;font:inherit;
       html += `<div class="err">데이터를 불러오지 못했어요: ${esc(state.loadError)}<br>잠시 뒤 <b>최신 데이터 새로고침</b>을 눌러 보거나, <a href="https://github.com/${REPO}/actions/workflows/update.yml" target="_blank" rel="noopener">GitHub에서 재수집</a>을 실행해 주세요.</div>`;
     }
     if (st && st.malls) {
-      const failed = Object.values(st.malls).filter(m => !m.ok);
+      const failed = Object.values(st.malls).filter(m => !m.ok && !m.skipped);
       if (failed.length) {
         html += '<div class="banner">⚠ ' + failed.map(m => esc(m.name) + '은(는) 이번 수집에 실패해 ' + (m.last_success_at ? esc(fmtKst(m.last_success_at)) + ' 기준 이전 데이터' : '데이터가 없음') + '을 보여주고 있어요.').join(' ') + '</div>';
       }
@@ -1070,7 +1098,7 @@ button.name-btn{background:none;border:0;padding:0;text-align:left;font:inherit;
     }
 
     const hints = [];
-    if (state.sort === 'popular') hints.push('🔥 인기순은 짱베이스볼·야구메타·스타디움샵의 판매인기순(고도몰 sort=sellcnt) 검색 순위 기준이에요. 판매순위 정보가 없는 야구랜드·야구일번지·야구백화점 상품은 뒤에 표시돼요.');
+    if (state.sort === 'popular') hints.push('🔥 인기순은 짱베이스볼·야구메타·스타디움샵(고도몰 sort=sellcnt)·골드볼파크·베이스볼엠의 판매인기순 검색 순위 기준이에요. 판매순위 정보가 없는 야구랜드·야구일번지·야구백화점·야구매니아·왔베이스볼·야구홀릭·이데스포츠·스카이라인레포츠·윌슨 코리아 상품은 뒤에 표시돼요.');
     if (state.age) hints.push(`👤 ${state.age}용 필터: 상품명·라인·규격 기준 분류이에요. 유소년 표기(유소년·주니어·티볼·키즈·아동 사이즈 등)가 없는 상품은 성인용으로 분류해요.`);
     if (state.sizeOnly) {
       const parts = [];
@@ -1260,7 +1288,7 @@ button.name-btn{background:none;border:0;padding:0;text-align:left;font:inherit;
     const staleAll = members.every(m => m.stale);
     // 카드에서는 최저가 몰 뱃지만 표시하고, 몰로 바로 가는 링크는 상세 비교 창 안에만 둔다.
     const mallBadges = ctx
-      ? (ctx.tie ? ctx.ties : [ctx.first]).map(m => `<span class="badge mall mall-${esc(m.mall)}">${esc(m.mall_name)}</span>`).join('')
+      ? (ctx.tie ? ctx.ties : [ctx.first]).map(m => `<span class="badge mall mall-${esc(m.mall)}">${esc(m.mall_name)}</span>${m.is_official ? ' <span class="badge official">공식몰</span>' : ''}`).join('')
       : '';
     const tieGap = ctx && !ctx.tie && ctx.gap ? `<span class="best-gap">다음 몰보다 ${fmt(ctx.gap)} 저렴</span>` : '';
     const headBest = soldAll
@@ -1380,8 +1408,8 @@ button.name-btn{background:none;border:0;padding:0;text-align:left;font:inherit;
       `<text class="tc-axis" x="${W - R}" y="${H - 6}" text-anchor="end">${fmtDot(last.d)}</text></svg>`;
   }
 
-  // 몰 이동 링크는 허용한 6개 몰의 https 주소만 연다.
-  const ALLOWED_MALL_URL_RE = /^https:\/\/(?:www\.|m\.)?(?:jjangbaseball\.com|baseballmeta\.com|yagooshop\.com|yaguland\.com|yaguno1\.com|baseballds\.com)\//;
+  // 몰 이동 링크는 허용한 15개 몰(공식몰 포함)의 https 주소만 연다.
+  const ALLOWED_MALL_URL_RE = /^https:\/\/(?:(?:www\.|m\.)?(?:jjangbaseball\.com|baseballmeta\.com|yagooshop\.com|yaguland\.com|yaguno1\.com|baseballds\.com|yagumania\.net|whatbaseball\.com|yaguholic\.com|ideesports\.com|skylinebaseball\.com|goldballpark\.co\.kr|baseballm\.com)|kr\.wilson\.com|kor\.mizuno\.com)\//;
   function safeUrl(u) { const s = String(u || ''); return ALLOWED_MALL_URL_RE.test(s) ? s : '#'; }
 
   // 상세 비교 창의 몰별 금액 행: 몰 배지 · 최종가 · 차액 · 이동 버튼(이 버튼을 눌렀을 때만 몰로 이동)
@@ -1419,7 +1447,7 @@ button.name-btn{background:none;border:0;padding:0;text-align:left;font:inherit;
     const goLabel = it.sold_out ? '품절 · 몰에서 확인 ↗' : '이 몰에서 보기 ↗';
     return `<div class="dmall${isBest ? ' best' : ''}${it.sold_out ? ' so' : ''}" data-id="${esc(it.id)}">
       <div class="dmall-top">
-        <span class="badge mall mall-${esc(it.mall)}">${esc(it.mall_name)}</span>
+        <span class="badge mall mall-${esc(it.mall)}">${esc(it.mall_name)}</span>${it.is_official ? ' <span class="badge official">공식몰</span>' : ''}
         ${diff}${tags}
         <a class="om-go" href="${esc(safeUrl(it.url))}" target="_blank" rel="noopener noreferrer" aria-label="${esc(it.mall_name)}에서 보기 (새 창)">${goLabel}</a>
       </div>
@@ -1428,6 +1456,7 @@ button.name-btn{background:none;border:0;padding:0;text-align:left;font:inherit;
         <span class="dmall-sub">${shipTxt}</span>
       </div>
       ${it.shipping_note ? `<div class="dmall-sub">🚚 ${esc(it.shipping_note)}</div>` : ''}
+      ${it.is_official ? '<div class="dmall-sub">🏅 공식몰 정가 기준 · 회원가·쿠폰·적립금 미반영</div>' : ''}
       ${optTxt ? `<div class="dmall-chips">${optTxt}</div>` : ''}
       ${optHtml}
     </div>`;
@@ -1662,7 +1691,15 @@ button.name-btn{background:none;border:0;padding:0;text-align:left;font:inherit;
   }
 
   // ---------------- events ----------------
+  let sourcesOpen = false;
   $('btnRefresh').addEventListener('click', () => loadData(true));
+  $('btnSources').addEventListener('click', () => {
+    sourcesOpen = !sourcesOpen;
+    const panel = $('mallBadges');
+    if (panel) panel.hidden = !sourcesOpen;
+    const b = $('btnSources');
+    if (b) b.setAttribute('aria-expanded', sourcesOpen ? 'true' : 'false');
+  });
 
   $('tabs').addEventListener('click', (e) => {
     const btn = e.target.closest('.tab');

@@ -54,7 +54,7 @@ class El {
   querySelectorAll() { return []; }
   closest() { return null; }
   scrollTo() {}
-  click() {}
+  click() { var fns = this.listeners.click || []; for (var i = 0; i < fns.length; i++) fns[i]({ target: this }); }
   remove() {}
 }
 function __el(id) { return __els[id] || (__els[id] = new El(id)); }
@@ -106,10 +106,10 @@ def build_script(gear: dict, status: dict, history: dict) -> str:
         "  prepareGroups();\n"
         "  migrateWishlist();\n"
         "  renderAll();\n"
-        "  var __api = window.__api = { state: state, renderAll: renderAll, renderToolbar: renderToolbar, renderList: renderList, "
+        "  var __api = window.__api = { state: state, renderAll: renderAll, renderHeader: renderHeader, renderToolbar: renderToolbar, renderList: renderList, "
         "filteredGroups: filteredGroups, openDetail: openDetail, closeDetail: closeDetail, renderDetail: renderDetail, "
         "groupHistorySeries: groupHistorySeries, trendInfo: trendInfo, trendChartSvg: trendChartSvg, "
-        "bestCtx: bestCtx, toggleWish: toggleWish, safeUrl: safeUrl, trendForGroup: trendForGroup, "
+        "bestCtx: bestCtx, toggleWish: toggleWish, safeUrl: safeUrl, trendForGroup: trendForGroup, mallRowDetailHtml: mallRowDetailHtml, "
         "els: __els, tabs: __tabs, ageBtns: __ageBtns };\n"
     )
     script = script.replace(old, new)
@@ -119,8 +119,8 @@ def build_script(gear: dict, status: dict, history: dict) -> str:
 
 def make_test_data():
     """통합 테스트로 모은 표본 데이터에 3몰 비교·다일 이력을 넣어 만든 테스트 데이터."""
-    sample = json.loads(Path("/workspace/tmp/ct2/gear.json").read_text(encoding="utf-8"))
-    status = json.loads(Path("/workspace/tmp/ct2/status.json").read_text(encoding="utf-8"))
+    sample = json.loads((ROOT / "tests" / "fixtures" / "gear_sample.json").read_text(encoding="utf-8"))
+    status = json.loads((ROOT / "tests" / "fixtures" / "status_sample.json").read_text(encoding="utf-8"))
     items = [it for it in sample["items"] if not it.get("stale")]
     # 1) 3몰 비교가 되는 그룹 하나 만들기: jjangbaseball 글러브 1개를 복제해 야구메타·스타디움샵 상품 추가
     base = next(it for it in items if it["mall"] == "jjangbaseball" and it["category"] == "글러브")
@@ -316,6 +316,58 @@ class UiLogicTests(unittest.TestCase):
             self.assertIn("select", html, tab)
             n = self.js("__api.filteredGroups().length")
             self.assertGreater(n, 0, tab)
+
+    def test_09_source_panel_collapsed_by_default_and_toggle(self):
+        # 상단 출처(몰별 건수)는 기본 접힘 1줄 토글이고, 누르면 펼쳐진다.
+        self.js("__api.renderHeader();")
+        self.assertTrue(self.js("__api.els['mallBadges'].hidden === true"))
+        self.assertEqual(self.js("__api.els['btnSources'].getAttribute('aria-expanded')"), "false")
+        summary = self.js("__api.els['sourceSummary'].textContent")
+        self.assertIn("출처 ·", summary)
+        self.assertIn("개 몰", summary)
+        self.js("__api.els['btnSources'].click();")
+        self.assertFalse(self.js("__api.els['mallBadges'].hidden === true"))
+        self.assertEqual(self.js("__api.els['btnSources'].getAttribute('aria-expanded')"), "true")
+        badges = self.js("__api.els['mallBadges'].innerHTML")
+        self.assertIn("짱베이스볼", badges)
+        self.assertIn("야수베이스볼 · 수집 제외", badges)
+        # 다시 누르면 접힌다
+        self.js("__api.els['btnSources'].click();")
+        self.assertTrue(self.js("__api.els['mallBadges'].hidden === true"))
+
+    def test_10_skipped_and_official_mall_display(self):
+        # status 에 건너뜀(skipped) 몰과 공식몰 항목을 넣어 출처 패널과 안내 배너를 확인
+        res = self.jval("""(function(){
+          var st = JSON.parse(JSON.stringify(__api.state.status));
+          st.malls.wilson = { name: '윌슨 코리아', ok: true, count: 12, official: true, duration_sec: 3 };
+          st.malls.mizuno = { name: '미즈노 코리아', ok: false, skipped: true, skip_reason: '온라인에 야구 상품 없음', official: true, count: 0 };
+          __api.state.status = st;
+          var gear = __api.state.gear;
+          gear.malls.push({ id: 'wilson', name: '윌슨 코리아', url: 'https://kr.wilson.com', type: 'wilson', official: true });
+          __api.renderHeader();
+          return {
+            summary: __api.els['sourceSummary'].textContent,
+            badges: __api.els['mallBadges'].innerHTML,
+            banners: __api.els['banners'].innerHTML
+          };
+        })()""")
+        self.assertIn("건너뜀 1", res["summary"])
+        self.assertIn("윌슨 코리아 · 공식몰 ✓ 12건", res["badges"])
+        self.assertIn("미즈노 코리아 · 공식몰 · 건너뜀", res["badges"])
+        self.assertIn("온라인에 야구 상품 없음", res["badges"])
+        self.assertNotIn("미즈노 코리아", res["banners"])
+        # 공식몰 상품 행에는 '공식몰' 배지와 정가 기준 안내가 붙는다
+        row = self.js("__api.mallRowDetailHtml({ id: 'wilson:1', mall: 'wilson', mall_name: '윌슨 코리아', is_official: true, price: 430000, total: 430000, shipping_fee: 0, shipping_unknown: false, options: [], soldout_options: [], url: 'https://kr.wilson.com/shop/detail.php?pno=ABC' }, null)")
+        self.assertIn("badge official", row)
+        self.assertIn("공식몰 정가 기준", row)
+        # 신규 몰 상품 링크 허용, 그 외 도메인은 막는다
+        for u in ["https://m.yagumania.net/product/detail.html?product_no=1", "https://m.whatbaseball.com/product/a/1/category/1/display/1/",
+                  "https://m.yaguholic.com/product/detail.html?product_no=1", "https://m.ideesports.com/product/detail.html?product_no=1",
+                  "https://skylinebaseball.com/product/detail.html?product_no=1", "https://www.goldballpark.co.kr/goods/goods_view.php?goodsNo=1",
+                  "https://baseballm.com/goods/view?no=1", "https://kr.wilson.com/shop/detail.php?pno=ABC"]:
+            self.assertEqual(self.js(f"__api.safeUrl({json.dumps(u)})"), u)
+        self.assertEqual(self.js("__api.safeUrl('https://evil.example/shop')"), "#")
+        self.assertEqual(self.js("__api.safeUrl('https://www.wilson.com.evil.example/')"), "#")
 
 
 if __name__ == "__main__":

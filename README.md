@@ -1,13 +1,17 @@
 # ⚾ 야구용품 최저가 비교 (baseball_gear_compare)
 
-야구 전문몰 **6곳**(**짱베이스볼**, **야구메타**, **스타디움샵**, **야구랜드**, **야구일번지**, **야구백화점**)의
+야구 전문몰·브랜드 공식몰 **15곳**(**짱베이스볼**, **야구메타**, **스타디움샵**, **야구랜드**, **야구매니아**, **왔베이스볼**, **야구홀릭**, **이데스포츠**, **스카이라인레포츠**, **골드볼파크**, **베이스볼엠**, **야구일번지**, **야구백화점**, **윌슨 코리아**(공식몰), **미즈노 코리아**(공식몰·온라인 야구 상품 없음으로 건너뜀))의
 **7개 품목**(**야구화**·**배팅장갑**·**글러브**·**배트**·**헬멧**·**보호대**·**기타용품**) 가격을
 매일 새벽 4시·오후 4시 두 번 자동으로 모아, **같은 상품(모델)끼리 한 카드로 묶어 몰별 가격을 비교**해 주는 개인용 웹앱(PWA)입니다.
 
 - 웹앱: https://iambeck12-dot.github.io/baseball_gear_compare/
 - 수집 작업(Actions): https://github.com/iambeck12-dot/baseball_gear_compare/actions/workflows/update.yml
 
-> **야수베이스볼**은 네이버 스마트스토어만 확인되고(자사몰 도메인 미확인) 스마트스토어 `robots.txt`가 `Disallow: /`에 429로 차단되므로 억지로 우회하지 않고 수집에서 제외합니다. 이 사실은 `data/status.json`·`data/gear.json`의 `excluded_malls`와 앱 헤더 배지·푸터에 표시합니다.
+> **야수베이스볼**은 네이버 스마트스토어만 확인되고(자사몰 도메인 미확인) 스마트스토어 `robots.txt`가 `Disallow: /`에 429로 차단되므로 억지로 우회하지 않고 수집에서 제외합니다. **미즈노 코리아**는 공식 온라인몰 카탈로그에 야구 카테고리·상품이 없어(전 키워드 검색 0건, `/category/야구/` 404, 2026-12-21 확인) `MALLS`에 두되 요청 없이 `skipped`로 기록합니다. 이 사실은 `data/status.json`·`data/gear.json`의 `excluded_malls`와 앱 출처 패널·푸터에 표시합니다.
+>
+> **공식몰 배지**: 윌슨 코리아·미즈노 코리아 상품은 `is_official: true`로 표시하고 카드·상세 몰 행·출처 패널에 `공식몰` 배지를 붙입니다. 공식몰 가격은 **공식몰 판매가 기준(회원가·쿠폰·적립금 미반영)**이며, 공식몰 상품은 코드(SKU·윌슨 `A2000-1789` 라인-패턴) 매칭으로만 다른 몰과 묶습니다(이름 토큰 매칭 제외).
+>
+> **출처(몰별 수집 건수)는 상단 접힘 1줄 토글**(`출처 · N개 몰 ▾`)로 확인합니다.
 
 ## 이번 개편(2026-12-21) 화면
 
@@ -30,7 +34,7 @@
 | `manifest.webmanifest` | PWA 매니페스트 (`야구용품 비교`, `standalone`, 아이콘 연결) |
 | `sw.js` | 서비스워커 (앱 껍데기만 네트워크 우선 캐시, `data/*.json`은 캐시하지 않음) |
 | `icons/` | 홈 화면 아이콘 |
-| `scraper/collector.py` | 6개 몰 수집기 (Python, requests + beautifulsoup4) |
+| `scraper/collector.py` | 15개 몰 수집기 (Python, requests + beautifulsoup4) |
 | `data/gear.json` | 최신 상품 목록 (가격·배송비·옵션·품절·특가·`group_id`·`age_group`·`popular_rank`·`attrs`·`match_stats`) |
 | `data/status.json` | 몰별/품목별 수집 성공 여부·건수·수집 시각(KST)·오류·제외 몰(`excluded_malls`) |
 | `data/history.json` | 상품별 최근값·최저가·일별 시계열(`series`: `{d, p, t}` 90일) — 특가 계산과 가격 추이 차트에 사용 |
@@ -39,7 +43,7 @@
 
 ## 수집 방식
 
-### 몰 6곳과 수집 유형
+### 몰 15곳과 수집 유형
 
 | 몰 | id | 유형 | 목록 | 상세 | 비고 |
 |---|---|---|---|---|---|
@@ -49,6 +53,15 @@
 | 야구랜드 | `yaguland` | `cafe24_mobile` | `https://m.yaguland.com/product/search.html?keyword=…` (모바일 도메인 + Android Chrome UA) | `/product/detail.html?product_no=…` | PC 도메인은 카페24 챌린지로 막혀 모바일로만 수집. 판매인기순 정렬 미지원 |
 | 야구일번지 | `yaguno1` | `makeshop` | `https://www.yaguno1.com/shop/shopbrand.html?type=X&xcode=…` (EUC-KR) | `/shop/shopdetail.html?branduid=…` | 키워드 검색 불가 → 카테고리 코드로 수집. 판매인기순 미지원 |
 | 야구백화점 | `baseballds` | `makeshop` | `https://www.baseballds.com/shop/shopbrand.html?type=X&xcode=…` (EUC-KR) | `/shop/shopdetail.html?branduid=…` | 카테고리 코드로 수집. **배송비 정보가 상품 페이지에 없음 → `shipping_unknown: true`, `shipping_note: "배송비 미표시(상품 페이지에 배송비 정보 없음)"`로 정직하게 표기** |
+| 야구매니아 | `yagumania` | `cafe24_mobile` | `https://m.yagumania.net/product/search.html?keyword=…` (모바일 UA) | `/product/detail.html?product_no=…` | 키워드 검색. `limit_scale 0.6`, `max_pages 3`. 배송비 `3,000원 · 70,000원 이상 무료` 반영 |
+| 왔베이스볼 | `whatbaseball` | `cafe24_mobile` (prdList) | `https://m.whatbaseball.com/product/search.html?keyword=…` | 위와 같음 | `ul.prdList > li`, 스펙 라벨(판매가·소비자가·제조사) 판독. 배송비 `2,500원 · 48,000원 이상 무료` |
+| 야구홀릭 | `yaguholic` | `cafe24_mobile` (prdList) | `https://m.yaguholic.com/product/search.html?keyword=…` | 위와 같음 | 2단 옵션(색상+사이즈) → 사이즈를 `options`, 색상은 `option_groups`로 분리. `배송 비용 : 무료` 문구 대응 |
+| 이데스포츠 | `ideesports` | `cafe24_category` | `https://m.ideesports.com/product/list_thumb.html?cate_no=…` | `/product/detail.html?product_no=…` | 키워드 검색이 1건뿐이라 카테고리 목록으로 수집. 버튼형 옵션(`ul.ec-product-button`), `SOLD OUT` 버튼 품절. 배송비 `3,500원 · 100,000원 이상 무료` |
+| 스카이라인레포츠 | `skyline` | `cafe24_category` | `https://skylinebaseball.com/product/list.html?cate_no=…` | 위와 같음 | 카테고리 코드: 야구화 655·배팅장갑 644·글러브 618·배트 603·헬멧/보호대 612·기타 636/649/640. `배송 비용 : 3,000원` |
+| 골드볼파크 | `goldballpark` | `godomall` (고도몰5 mplshop_C) | `/goods/goods_search.php?keyword=…` | `/goods/goods_view.php?goodsNo=…` | 가시 가격이 JS 렌더 → `input[name=set_goods_price]` fallback. 배송비 `3,000원 · 50,000원 이상 무료` |
+| 베이스볼엠 | `baseballm` | `firstmall` | `/goods/search_list?searchMode=catalog&category=…&page=…&per=40&sorting=ranking` (XHR) | `/goods/view?no=…` | 카탈로그 JS 렌더 → 목록 AJAX 직접 호출(1.0초 간격·캐시). 카테고리 코드: 야구화 0004·배팅장갑 0016·글러브 0003·배트 0002·헬멧/보호대 0008·스포츠보호대 0020·기타 0006/0014. 판매인기순 순위 있음 |
+| 윌슨 코리아 | `wilson` | `wilson` (공식몰) | `https://kr.wilson.com/shop/big_section.php?cno1=1072` + AJAX 더보기(`/main/exec.php`) | `/shop/detail.php?pno=…` | 목록을 몰당 1번만 받아 캐시 → 상품명 키워드로 7품목 분류(글러브 61·보호대 11·가방 5·배트 1). `.box.out` 품절. 전 상품 무료배송(사이트 고지). `is_official: true` |
+| 미즈노 코리아 | `mizuno` | `unavailable` (공식몰) | — | — | 온라인 카탈로그에 야구 카테고리·상품 없음(검색 0건·`/category/야구/` 404) → 요청 없이 `skipped`. `is_official: true` |
 
 ### 품목 7개 · 키워드 · 메이크샵 카테고리 코드
 
@@ -62,10 +75,11 @@
 | 보호대 | `protector` | 15 | 보호대 | 025 | 008 |
 | 기타용품 | `etc` | 18 | 야구가방 8 + 야구유니폼 6 + 야구양말 4 | 026, 028, 030 | 007, 011 |
 
-- 실제 몰당 수집 수는 `min(--limit, 품목 상한)`입니다. 워크플로는 `--limit 20 --delay 1.2`로 실행합니다(몰당 약 123건, 6몰 합계 약 738건 예상). 6몰은 몰별 독립 세션으로 병렬 수집하므로 각 몰의 요청 간격(1.0~1.5초)은 그대로 유지됩니다.
-- 한 검색어에서 `limit`을 채우면 다음 페이지로 넘어가고, 한 몰·한 품목이 실패해도 나머지는 저장하며 실패 품목은 직전 성공 데이터(`stale: true`)를 유지합니다. 0건/0원은 실패로 간주합니다.
+- 실제 몰당 수집 수는 `min(--limit, 품목 상한)`이고, 신규 몰은 `limit_scale 0.6`을 곱해 조율합니다. 워크플로는 `--limit 20 --delay 1.2`로 실행하며, 15몰은 몰별 독립 세션·호스트로 동시에 돕니다(전체 시간 ≈ 가장 오래 걸리는 몰 하나, 약 4~5분 예상). 실행 마감은 24분(워크플로 30분 − 설치·커밋 여유)이고, 연속 6회 요청 실패 시 그 몰을 `MallAbort`로 중단해 결과 저장·커밋이 반드시 돌게 합니다.
+- 한 검색어에서 `limit`을 채우면 다음 페이지로 넘어가고, 한 몰·한 품목이 실패해도 나머지는 저장하며 실패 품목은 직전 성공 데이터(`stale: true`, 최대 72시간)를 유지합니다. 키워드 검색 몰은 0건/0원을 실패로, 카테고리 목록 몰(이데스포츠·스카이라인·베이스볼엠·윌슨)은 그 카테고리에 상품이 원래 없는 경우(0건)를 정상(`empty_category: true`, `ok: true`)으로 봅니다.
 - 같은 상품번호가 두 품목 필터에 동시에 걸리면(예: 야구백화점 `xcode=008` → 헬멧·보호대) 먼저 수집된 품목 하나만 남깁니다.
-- 요청 간 1.0~1.5초 간격, 실패 시 2회 재시도. `robots.txt`는 6곳 모두 일반 크롤러 허용(스타디움샵은 AI 크롤러 이름만 차단).
+- 요청 간 1.0~1.5초 간격, 실패 시 2회 재시도. `robots.txt`는 **요청 직전 경로별로** 검사합니다(`Fetcher.get`). 4xx는 제한 없음, 5xx·오류는 RFC 9309에 따라 그 몰을 건너뜀(단 지난 확인 결과가 7일 이내면 캐시 사용). 챌린지(카페24 Turnstile·Cloudflare) 감지 시 재시도 없이 그 몰만 `skipped: true`(우회 없음). `skipped`는 실패 배너가 아니라 출처 패널에 `건너뜀 · 사유`로 표시합니다.
+- 예비 크론 게이트(`all_ok`)는 성공 몰 또는 **연속 2회 이상 스킵**(일시적 챌린지 아님)이면 통과시키고, 실제 수집 성공 여부는 `all_collected`로 따로 남깁니다.
 
 ### 관련성 필터(품목별)
 
@@ -154,7 +168,7 @@
 | `stale` | 이번 수집 실패로 직전 성공 데이터를 보여 주는 상품인지 |
 | `collected_at` | 수집 시각 (KST, ISO 8601) |
 
-`gear.json` 루트에는 `version: 2`, `categories`(7개), `malls`(6개, `type` 포함), `excluded_malls`, `match_stats`, `items`가 있습니다.
+`gear.json` 루트에는 `version: 2`, `categories`(7개), `malls`(15개, `type`·`official` 포함), `excluded_malls`, `match_stats`, `items`가 있습니다.
 
 ## 웹앱에서 저장하는 값 (브라우저 localStorage, 모두 `gear:` 접두어)
 
@@ -167,7 +181,7 @@
 
 ```bash
 pip install -r requirements.txt
-python3 -m unittest discover -s tests          # 수집기·프론트 로직 테스트 24개
+python3 -m unittest discover -s tests          # 수집기·프론트 로직 테스트 47개
 python3 scraper/collector.py --delay 1.2 --limit 20
 # 디버그: 한 몰/한 품목만, 적은 수로
 python3 scraper/collector.py --only-mall yaguland --only-category helmet --limit 2 --data-dir /tmp/gear-test

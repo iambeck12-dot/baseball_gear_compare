@@ -190,9 +190,17 @@ class NewMallParserTests(unittest.TestCase):
         d = collector.parse_yaguland_detail(html)
         self.assertEqual(d["price"], 169000)
         self.assertEqual(d["list_price"], 199000)
-        self.assertEqual(d["shipping_fee"], 3000)
+        # 169,000원 ≥ 50,000원(무료배송 기준) → 이 상품의 배송비는 0원(기본 배송비 3,000원)
+        self.assertEqual(d["shipping_fee"], 0)
         self.assertEqual(d["shipping_base_fee"], 3000)
         self.assertEqual(d["free_threshold"], 50000)
+        self.assertEqual(d["shipping_note"], "50,000원 이상 무료배송")
+        # 기준 미만 상품은 기본 배송비 3,000원
+        low = html.replace("169,000원", "29,000원").replace("179,000원", "49,000원").replace("199,000원", "59,000원")
+        d_low = collector.parse_yaguland_detail(low)
+        self.assertEqual(d_low["price"], 29000)
+        self.assertEqual(d_low["shipping_fee"], 3000)
+        self.assertEqual(d_low["shipping_note"], "기본 3,000원 · 50,000원 이상 무료배송")
 
     def test_yaguno1_list_and_detail(self):
         rows = collector.parse_makeshop_search(YAGUNO1_LIST, "yaguno1", collector.MALLS["yaguno1"])
@@ -230,12 +238,18 @@ class NewMallParserTests(unittest.TestCase):
 
 class RelevanceTests(unittest.TestCase):
     def test_mall_configs(self):
-        self.assertEqual(len(collector.MALLS), 6)
+        self.assertEqual(len(collector.MALLS), 15)
         self.assertEqual([c["key"] for c in collector.CATEGORIES],
                          ["shoes", "gloves", "glove", "bat", "helmet", "protector", "etc"])
         self.assertEqual(collector.EXCLUDED_MALLS[0]["name"], "야수베이스볼")
         types = {m["type"] for m in collector.MALLS.values()}
-        self.assertEqual(types, {"godomall", "cafe24_mobile", "makeshop"})
+        self.assertEqual(types, {"godomall", "cafe24_mobile", "cafe24_category", "makeshop",
+                                 "firstmall", "wilson", "unavailable"})
+        # 공식몰 배지 대상: 윌슨·미즈노(미즈노는 온라인 야구 상품 없음으로 건너뜀)
+        official = sorted(k for k, m in collector.MALLS.items() if m.get("official"))
+        self.assertEqual(official, ["mizuno", "wilson"])
+        self.assertEqual(collector.MALLS["mizuno"]["type"], "unavailable")
+        self.assertIn("야구", collector.MALLS["mizuno"]["skip_reason"])
 
     def test_relevance_new_categories(self):
         cases = [
