@@ -1,21 +1,21 @@
 {
   "version": 1,
   "date": "2026-12-21",
-  "updated_at": "2026-12-21T15:50:32+09:00",
-  "attempted_at": "2026-12-21T15:50:32+09:00",
+  "updated_at": "2026-12-21T16:10:37+09:00",
+  "attempted_at": "2026-12-21T16:10:37+09:00",
   "all_ok": true,
   "any_success": true,
   "any_failure": false,
   "preserved_items": 0,
-  "total_items": 240,
-  "request_count": 253,
+  "total_items": 450,
+  "request_count": 474,
   "malls": {
     "jjangbaseball": {
       "name": "짱베이스볼",
       "url": "https://www.jjangbaseball.com",
       "ok": true,
       "partial": false,
-      "count": 80,
+      "count": 150,
       "categories": {
         "야구화": {
           "ok": true,
@@ -26,9 +26,15 @@
             "raw_found": 80,
             "irrelevant_filtered": 11,
             "fallback_unfiltered": false,
-            "detail_failed": 0
+            "detail_failed": 0,
+            "search_keywords": [
+              "야구화"
+            ],
+            "search_limits": [
+              40
+            ]
           },
-          "collected_at": "2026-12-21T15:50:32+09:00"
+          "collected_at": "2026-12-21T16:10:37+09:00"
         },
         "배팅장갑": {
           "ok": true,
@@ -39,23 +45,50 @@
             "raw_found": 40,
             "irrelevant_filtered": 0,
             "fallback_unfiltered": false,
-            "detail_failed": 0
+            "detail_failed": 0,
+            "search_keywords": [
+              "배팅장갑"
+            ],
+            "search_limits": [
+              40
+            ]
           },
-          "collected_at": "2026-12-21T15:50:32+09:00"
+          "collected_at": "2026-12-21T16:10:37+09:00"
+        },
+        "글러브": {
+          "ok": true,
+          "count": 70,
+          "error": null,
+          "meta": {
+            "pages_fetched": 2,
+            "raw_found": 80,
+            "irrelevant_filtered": 5,
+            "fallback_unfiltered": false,
+            "detail_failed": 0,
+            "search_keywords": [
+              "유소년 글러브",
+              "글러브"
+            ],
+            "search_limits": [
+              40,
+              30
+            ]
+          },
+          "collected_at": "2026-12-21T16:10:37+09:00"
         }
       },
-      "collected_at": "2026-12-21T15:50:32+09:00",
-      "last_success_at": "2026-12-21T15:50:32+09:00",
-      "last_attempt_at": "2026-12-21T15:50:32+09:00",
+      "collected_at": "2026-12-21T16:10:37+09:00",
+      "last_success_at": "2026-12-21T16:10:37+09:00",
+      "last_attempt_at": "2026-12-21T16:10:37+09:00",
       "error": null,
-      "duration_sec": 129.6
+      "duration_sec": 232.2
     },
     "baseballmeta": {
       "name": "야구메타",
       "url": "https://baseballmeta.com",
       "ok": true,
       "partial": false,
-      "count": 80,
+      "count": 150,
       "categories": {
         "야구화": {
           "ok": true,
@@ -66,9 +99,15 @@
             "raw_found": 60,
             "irrelevant_filtered": 7,
             "fallback_unfiltered": false,
-            "detail_failed": 0
+            "detail_failed": 0,
+            "search_keywords": [
+              "야구화"
+            ],
+            "search_limits": [
+              40
+            ]
           },
-          "collected_at": "2026-12-21T15:50:32+09:00"
+          "collected_at": "2026-12-21T16:10:37+09:00"
         },
         "배팅장갑": {
           "ok": true,
@@ -79,23 +118,50 @@
             "raw_found": 40,
             "irrelevant_filtered": 0,
             "fallback_unfiltered": false,
-            "detail_failed": 0
+            "detail_failed": 0,
+            "search_keywords": [
+              "배팅장갑"
+            ],
+            "search_limits": [
+              40
+            ]
           },
-          "collected_at": "2026-12-21T15:50:32+09:00"
+          "collected_at": "2026-12-21T16:10:37+09:00"
+        },
+        "글러브": {
+          "ok": true,
+          "count": 70,
+          "error": null,
+          "meta": {
+            "pages_fetched": 5,
+            "raw_found": 76,
+            "irrelevant_filtered": 0,
+            "fallback_unfiltered": false,
+            "detail_failed": 0,
+            "search_keywords": [
+              "유소년 글러브",
+              "글러브"
+            ],
+            "search_limits": [
+              40,
+              30
+            ]
+          },
+          "collected_at": "2026-12-21T16:10:37+09:00"
         }
       },
-      "collected_at": "2026-12-21T15:50:32+09:00",
-      "last_success_at": "2026-12-21T15:50:32+09:00",
-      "last_attempt_at": "2026-12-21T15:50:32+09:00",
+      "collected_at": "2026-12-21T16:10:37+09:00",
+      "last_success_at": "2026-12-21T16:10:37+09:00",
+      "last_attempt_at": "2026-12-21T16:10:37+09:00",
       "error": null,
-      "duration_sec": 153.5
+      "duration_sec": 260.7
     },
     "yagooshop": {
       "name": "스타디움샵",
       "url": "https://www.yagooshop.com",
       "ok": true,
       "partial": false,
-      "count": 80,
+      "count": 150,
       "categories": {
         "야구화": {
           "ok": true,
@@ -106,9 +172,15 @@
             "raw_found": 60,
             "irrelevant_filtered": 1,
             "fallback_unfiltered": false,
-            "detail_failed": 0
+            "detail_failed": 0,
+            "search_keywords": [
+              "야구화"
+            ],
+            "search_limits": [
+              40
+            ]
           },
-          "collected_at": "2026-12-21T15:50:32+09:00"
+          "collected_at": "2026-12-21T16:10:37+09:00"
         },
         "배팅장갑": {
           "ok": true,
@@ -119,16 +191,43 @@
             "raw_found": 40,
             "irrelevant_filtered": 0,
             "fallback_unfiltered": false,
-            "detail_failed": 0
+            "detail_failed": 0,
+            "search_keywords": [
+              "배팅장갑"
+            ],
+            "search_limits": [
+              40
+            ]
           },
-          "collected_at": "2026-12-21T15:50:32+09:00"
+          "collected_at": "2026-12-21T16:10:37+09:00"
+        },
+        "글러브": {
+          "ok": true,
+          "count": 70,
+          "error": null,
+          "meta": {
+            "pages_fetched": 4,
+            "raw_found": 80,
+            "irrelevant_filtered": 2,
+            "fallback_unfiltered": false,
+            "detail_failed": 0,
+            "search_keywords": [
+              "유소년 글러브",
+              "글러브"
+            ],
+            "search_limits": [
+              40,
+              30
+            ]
+          },
+          "collected_at": "2026-12-21T16:10:37+09:00"
         }
       },
-      "collected_at": "2026-12-21T15:50:32+09:00",
-      "last_success_at": "2026-12-21T15:50:32+09:00",
-      "last_attempt_at": "2026-12-21T15:50:32+09:00",
+      "collected_at": "2026-12-21T16:10:37+09:00",
+      "last_success_at": "2026-12-21T16:10:37+09:00",
+      "last_attempt_at": "2026-12-21T16:10:37+09:00",
       "error": null,
-      "duration_sec": 129.6
+      "duration_sec": 240.7
     }
   }
 }
