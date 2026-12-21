@@ -43,9 +43,17 @@
 
 ## 수집 방식
 
+### 목록 페이지 중심 전체 수집(2026-12-21 전환)
+
+- 2026-12-21부터 **상세페이지를 건별로 열지 않고 목록 페이지(검색 결과·카테고리 목록)만으로** 상품을 모읍니다. 목록 한 페이지에 20~100개 상품의 **상품명·판매가·정가(할인가/취소선 정가 구분)·썸네일·상품 링크·품절 배지(가능한 몰)** 가 있어, 품목별 상한을 100~140개·몰별 `max_items` 400~600개로 크게 늘렸습니다(상세 수집 때는 품목당 15~30개·`limit_scale 0.6`로 제한).
+- 상세페이지 전용 정보는 목록에 없으므로 정직하게 채웁니다: ① `options`·`soldout_options`·`extra_options`는 비움(UI에 `옵션·재고는 쇼핑몰에서 확인` 안내) ② 소재·등급 등 상세 설명 기반 속성은 상품명 기반 파싱만 하고 나머지는 `미표기` ③ 배송비는 목록 표시값(베이스볼엠 `.besong` 등) → 없으면 `SHIPPING_DEFAULTS`의 몰 기본 정책으로 계산하고 `shipping_estimated: true`, `shipping_note`에 `(몰 기본)`을 붙임 → 정책 없는 몰은 `shipping_unknown: true`. 각 상품에 `spec_source: "list"`, `gear.json` 루트에 `collect_mode: "list"`를 기록합니다.
+- 기본 배송비 정책(2026-12-21 상세 수집 데이터로 확인): 짱베이스볼 2,800원·49,000원 이상 무료 / 야구메타 3,000원·50,000원 이상 무료 / 스타디움샵 3,000원·49,000원 이상 무료 / 야구랜드·야구홀릭·윌슨 무료 / 야구일번지 3,000원·50,000원 이상 무료 / 야구백화점 미표시 / 야구매니아 3,000원·70,000원 이상 무료(상품별 상이) / 왔베이스볼 2,500원·48,000원 이상 무료(상품별 상이) / 이데스포츠 3,500원·100,000원 이상 무료(상품별 상이) / 스카이라인 3,000원 / 골드볼파크 3,000원·50,000원 이상 무료 / 베이스볼엠 목록 표시값만(없으면 미확인).
+- 같은 상품 묶기(`assign_product_groups`)는 수천 개 상품에서도 빠르도록 쌍을 코드·브랜드·토큰 인덱스로 좁혀 비교합니다(기존 1,187개 데이터에서 기존 방식과 100% 동일한 그룹 결과 확인).
+- 화면은 상품이 수천 개여도 모바일이 느려지지 않게 **처음 40개(PAGE_SIZE)만 그리고 `더 보기 (남은 N개)` 버튼으로 40개씩 추가**합니다. 필터·정렬·탭을 바꾸면 다시 40개부터 보여 줍니다.
+
 ### 몰 15곳과 수집 유형
 
-| 몰 | id | 유형 | 목록 | 상세 | 비고 |
+| 몰 | id | 유형 | 목록 | 상세(미접속) | 비고 |
 |---|---|---|---|---|---|
 | 짱베이스볼 | `jjangbaseball` | `godomall` | `/goods/goods_search.php?keyword=…&sort=sellcnt` | `/goods/goods_view.php?goodsNo=…` | 판매인기순 순위 수집 |
 | 야구메타 | `baseballmeta` | `godomall` | 위와 같음 | 위와 같음 | 판매인기순 순위 수집 |
@@ -53,7 +61,7 @@
 | 야구랜드 | `yaguland` | `cafe24_mobile` | `https://m.yaguland.com/product/search.html?keyword=…` (모바일 도메인 + Android Chrome UA) | `/product/detail.html?product_no=…` | PC 도메인은 카페24 챌린지로 막혀 모바일로만 수집. 판매인기순 정렬 미지원 |
 | 야구일번지 | `yaguno1` | `makeshop` | `https://www.yaguno1.com/shop/shopbrand.html?type=X&xcode=…` (EUC-KR) | `/shop/shopdetail.html?branduid=…` | 키워드 검색 불가 → 카테고리 코드로 수집. 판매인기순 미지원 |
 | 야구백화점 | `baseballds` | `makeshop` | `https://www.baseballds.com/shop/shopbrand.html?type=X&xcode=…` (EUC-KR) | `/shop/shopdetail.html?branduid=…` | 카테고리 코드로 수집. **배송비 정보가 상품 페이지에 없음 → `shipping_unknown: true`, `shipping_note: "배송비 미표시(상품 페이지에 배송비 정보 없음)"`로 정직하게 표기** |
-| 야구매니아 | `yagumania` | `cafe24_mobile` | `https://m.yagumania.net/product/search.html?keyword=…` (모바일 UA) | `/product/detail.html?product_no=…` | 키워드 검색. `limit_scale 0.6`, `max_pages 3`. 배송비 `3,000원 · 70,000원 이상 무료` 반영 |
+| 야구매니아 | `yagumania` | `cafe24_mobile` | `https://m.yagumania.net/product/search.html?keyword=…` (모바일 UA) | `/product/detail.html?product_no=…` | 키워드 검색. `max_pages 12`, `max_items 450`. 몰 기본 배송비 `3,000원 · 70,000원 이상 무료(상품별 상이)` |
 | 왔베이스볼 | `whatbaseball` | `cafe24_mobile` (prdList) | `https://m.whatbaseball.com/product/search.html?keyword=…` | 위와 같음 | `ul.prdList > li`, 스펙 라벨(판매가·소비자가·제조사) 판독. 배송비 `2,500원 · 48,000원 이상 무료` |
 | 야구홀릭 | `yaguholic` | `cafe24_mobile` (prdList) | `https://m.yaguholic.com/product/search.html?keyword=…` | 위와 같음 | 2단 옵션(색상+사이즈) → 사이즈를 `options`, 색상은 `option_groups`로 분리. `배송 비용 : 무료` 문구 대응 |
 | 이데스포츠 | `ideesports` | `cafe24_category` | `https://m.ideesports.com/product/list_thumb.html?cate_no=…` | `/product/detail.html?product_no=…` | 키워드 검색이 1건뿐이라 카테고리 목록으로 수집. 버튼형 옵션(`ul.ec-product-button`), `SOLD OUT` 버튼 품절. 배송비 `3,500원 · 100,000원 이상 무료` |
@@ -67,15 +75,15 @@
 
 | 품목 | key | 몰당 상한(`limit`) | 고도몰·야구랜드 검색어 | 야구일번지 `xcode` | 야구백화점 `xcode` |
 |---|---|---|---|---|---|
-| 야구화 | `shoes` | 20 | 야구화 | 023 | 003 |
-| 배팅장갑 | `gloves` | 20 | 배팅장갑 | 021 | 005 |
-| 글러브 | `glove` | 30 | 유소년 글러브 15 + 글러브 15 | 022 | 001 |
-| 배트 | `bat` | 15 | 야구배트 | 024 | 002 |
-| 헬멧 | `helmet` | 15 | 헬멧 | 039 | 008 |
-| 보호대 | `protector` | 15 | 보호대 | 025 | 008 |
-| 기타용품 | `etc` | 18 | 야구가방 8 + 야구유니폼 6 + 야구양말 4 | 026, 028, 030 | 007, 011 |
+| 야구화 | `shoes` | 100 | 야구화 | 023 | 003 |
+| 배팅장갑 | `gloves` | 100 | 배팅장갑 | 021 | 005 |
+| 글러브 | `glove` | 140 | 유소년 글러브 50 + 글러브 90 | 022 | 001 |
+| 배트 | `bat` | 90 | 야구배트 | 024 | 002 |
+| 헬멧 | `helmet` | 70 | 헬멧 | 039 | 008 |
+| 보호대 | `protector` | 70 | 보호대 | 025 | 008 |
+| 기타용품 | `etc` | 100 | 야구가방 40 + 야구유니폼 35 + 야구양말 25 | 026, 028, 030 | 007, 011 |
 
-- 실제 몰당 수집 수는 `min(--limit, 품목 상한)`이고, 신규 몰은 `limit_scale 0.6`을 곱해 조율합니다. 워크플로는 `--limit 20 --delay 1.2`로 실행하며, 15몰은 몰별 독립 세션·호스트로 동시에 돕니다(전체 시간 ≈ 가장 오래 걸리는 몰 하나, 약 4~5분 예상). 실행 마감은 24분(워크플로 30분 − 설치·커밋 여유)이고, 연속 6회 요청 실패 시 그 몰을 `MallAbort`로 중단해 결과 저장·커밋이 반드시 돌게 합니다.
+- 실제 몰당 수집 수는 `min(--limit, 품목 상한, 남은 몰 상한(max_items))`입니다. 워크플로는 `--limit 120 --delay 1.2`로 실행하며, 15몰은 몰별 독립 세션·호스트로 동시에 돕니다(전체 시간 ≈ 가장 오래 걸리는 몰 하나, 로컬 실측 약 80초·381요청·5,411상품). 실행 마감은 24분(워크플로 30분 − 설치·커밋 여유)이고, 연속 6회 요청 실패 시 그 몰을 `MallAbort`로 중단해 결과 저장·커밋이 반드시 돌게 합니다.
 - 한 검색어에서 `limit`을 채우면 다음 페이지로 넘어가고, 한 몰·한 품목이 실패해도 나머지는 저장하며 실패 품목은 직전 성공 데이터(`stale: true`, 최대 72시간)를 유지합니다. 키워드 검색 몰은 0건/0원을 실패로, 카테고리 목록 몰(이데스포츠·스카이라인·베이스볼엠·윌슨)은 그 카테고리에 상품이 원래 없는 경우(0건)를 정상(`empty_category: true`, `ok: true`)으로 봅니다.
 - 같은 상품번호가 두 품목 필터에 동시에 걸리면(예: 야구백화점 `xcode=008` → 헬멧·보호대) 먼저 수집된 품목 하나만 남깁니다.
 - 요청 간 1.0~1.5초 간격, 실패 시 2회 재시도. `robots.txt`는 **요청 직전 경로별로** 검사합니다(`Fetcher.get`). 4xx는 제한 없음, 5xx·오류는 RFC 9309에 따라 그 몰을 건너뜀(단 지난 확인 결과가 7일 이내면 캐시 사용). 챌린지(카페24 Turnstile·Cloudflare) 감지 시 재시도 없이 그 몰만 `skipped: true`(우회 없음). `skipped`는 실패 배너가 아니라 출처 패널에 `건너뜀 · 사유`로 표시합니다.
@@ -155,7 +163,8 @@
 | `name`, `brand`, `brand_norm`, `url`, `image` | 상품명·브랜드·표준 브랜드명·상품 페이지·썸네일 |
 | `group_id` | 같은 상품(모델) 묶음 id |
 | `price`, `list_price`, `discount_pct` | 판매가·정가·할인율 |
-| `shipping_fee`, `shipping_base_fee`, `free_threshold`, `shipping_note`, `shipping_unknown` | 배송비·기본 배송료·무료배송 기준·안내 문구·배송비 미확인 여부(야구백화점) |
+| `shipping_fee`, `shipping_base_fee`, `free_threshold`, `shipping_note`, `shipping_unknown`, `shipping_estimated` | 배송비·기본 배송료·무료배송 기준·안내 문구·배송비 미확인 여부(야구백화점)·몰 기본 배송비 정책으로 계산한 추정치 여부(목록 수집) |
+| `spec_source` | `"list"`(목록 페이지만 수집, 옵션·상세 스펙은 쇼핑몰에서 확인) 또는 `"detail"`(상세까지 읽은 기존·테스트 데이터) |
 | `total` | `price + shipping_fee` (배송비 포함 최종 예상가). 배송비 미확인 몰은 상품가와 같고 UI에서 `배송비 미확인`으로 표시 |
 | `options`, `soldout_options`, `sold_out` | 판매 가능 옵션 · 품절 옵션 · 전체 품절 |
 | `has_option_surcharge`, `option_surcharge_min`, `extra_options` | 옵션·추가상품 추가금 |
@@ -168,7 +177,7 @@
 | `stale` | 이번 수집 실패로 직전 성공 데이터를 보여 주는 상품인지 |
 | `collected_at` | 수집 시각 (KST, ISO 8601) |
 
-`gear.json` 루트에는 `version: 2`, `categories`(7개), `malls`(15개, `type`·`official` 포함), `excluded_malls`, `match_stats`, `items`가 있습니다.
+`gear.json` 루트에는 `version: 2`, `collect_mode: "list"`, `categories`(7개), `malls`(15개, `type`·`official` 포함), `excluded_malls`, `match_stats`, `items`가 있습니다.
 
 ## 웹앱에서 저장하는 값 (브라우저 localStorage, 모두 `gear:` 접두어)
 
@@ -181,8 +190,8 @@
 
 ```bash
 pip install -r requirements.txt
-python3 -m unittest discover -s tests          # 수집기·프론트 로직 테스트 47개
-python3 scraper/collector.py --delay 1.2 --limit 20
+python3 -m unittest discover -s tests          # 수집기·프론트 로직 테스트 55개
+python3 scraper/collector.py --delay 1.2 --limit 120
 # 디버그: 한 몰/한 품목만, 적은 수로
 python3 scraper/collector.py --only-mall yaguland --only-category helmet --limit 2 --data-dir /tmp/gear-test
 python3 -m http.server 8000   # http://localhost:8000 에서 index.html 확인
@@ -191,6 +200,7 @@ python3 -m http.server 8000   # http://localhost:8000 에서 index.html 확인
 ## 주의
 
 - 개인용 최저가 비교 도구입니다. 가격·배송비·품절 정보는 수집 시점 기준이며 실제 결제 금액은 옵션·배송지·쿠폰에 따라 달라질 수 있습니다.
+- 2026-12-21부터 상세페이지를 열지 않고 목록 페이지만 수집합니다. `shipping_estimated: true`인 배송비는 몰 기본 정책으로 계산한 추정치이고(노트에 `(몰 기본)` 표시), 옵션·재고·소재 등 상세 스펙은 쇼핑몰에서 확인해야 합니다.
 - 야구백화점은 상품 페이지에 배송비 정보가 없어 `배송비 미확인`으로 표시합니다(실제 배송비는 몰에서 확인 필요).
 - 쇼핑몰 구조가 바뀌면 파서를 수정해야 합니다. `data/status.json`의 몰별 `ok`/`error`를 확인하세요.
 - 공개 저장소이므로 개인정보(아이 이름 등)는 담지 않습니다.

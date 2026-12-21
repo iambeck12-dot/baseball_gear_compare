@@ -1,5 +1,13 @@
 #!/usr/bin/env python3
-"""야구용품 최저가 비교 - 야구 전문몰 15곳 가격 수집기.
+"""야구용품 최저가 비교 - 야구 전문몰 15곳 가격 수집기(목록 페이지 중심 전체 수집).
+
+- 수집 방식(2026-12-21 전환): 상세페이지를 건별로 열지 않고 **목록 페이지(검색·카테고리)** 에서
+  한 번에 여러 상품의 상품명·판매가·정가·썸네일·상품 링크·품절 배지(가능한 몰)를 읽는다.
+  그래서 품목·몰별 상한을 크게 늘려(최대 12페이지·항목 상한) 쇼핑몰 상품을 최대한 빠짐없이 모은다.
+  상세페이지 전용 정보(옵션·가죽 소재·추가옵션·개별 배송비)는 목록에 없으므로
+  옵션은 비우고, 소재 등 속성은 '미표기'(상품명 기반 파싱만), 배송비는 목록 표시값 또는
+  몰 기본 배송비 정책(shipping_estimated=true, 노트에 '(몰 기본)')으로 정직하게 채운다.
+  기존 상세 파서(parse_*_detail)는 단위 테스트·향후 상세 보완용으로 남겨 둔다.
 
 - 품목(7): 야구화, 배팅장갑, 글러브, 배트, 헬멧, 보호대, 기타용품(가방·유니폼·양말 등)
 - 몰(15):
@@ -11,7 +19,7 @@
   - 자체몰: 윌슨 코리아(공식몰, big_section.php?cno1=1072 + AJAX 더보기, 이름 기반 품목 분류)
   - 미즈노 코리아(공식몰): 온라인 카탈로그에 야구 카테고리·상품이 없어 매 실행 '건너뜀(skipped)'으로 상태만 기록
   - 야수베이스볼은 네이버 스마트스토어만 있고 robots.txt Disallow: / · 429 차단으로 수집하지 않는다(상태에 제외 사유 기록).
-- 흐름: 목록 수집(고도몰은 판매인기순 sort=sellcnt) -> 관련 상품 필터 -> 상세 페이지에서 가격/배송비/옵션/품절/추가옵션 수집
+- 흐름: 목록 수집(고도몰은 판매인기순 sort=sellcnt) -> 관련 상품 필터 -> 목록 데이터로 상품 항목 생성(상세페이지 미접속)
 - 출력: data/gear.json, data/status.json, data/history.json
 - 한 몰(또는 한 몰의 한 품목)이 실패해도 나머지는 유지하고, 실패한 품목은 직전 성공 데이터를 보존한다.
 - 챌린지(Cloudflare·카페24 Turnstile)나 robots.txt 차단을 감지하면 그 몰만 skipped 로 표시하고 전체 실행은 계속한다.
@@ -52,44 +60,71 @@ MOBILE_UA = (
     "(KHTML, like Gecko) Chrome/131.0.0.0 Mobile Safari/537.36"
 )
 
+# 몰 기본 배송비 정책(2026-12-21 상세 수집 데이터로 확인한 몰별 공통 정책).
+#  - 목록 페이지만 수집하면 상품별 배송비가 안 보이므로 아래 정책으로 계산한다.
+#  - 계산 결과는 item.shipping_estimated=True, shipping_note 끝에 '(몰 기본)'을 붙여 정직하게 표시한다.
+#  - {"free": True}: 전 상품 무료배송 / {"base": n, "free_over": m}: m원 이상 무료(없으면 고정)
+#  - {"unknown": True}: 배송비 미표시 / {"list_only": True}: 목록 표시값만 신뢰, 없으면 미확인
+#  - mixed: 상품별로 무료·유료가 섬이는 몰(기본 정책으로 계산하되 노트에 '상품별 상이'를 붙임)
+SHIPPING_DEFAULTS = {
+    "jjangbaseball": {"base": 2800, "free_over": 49000},
+    "baseballmeta": {"base": 3000, "free_over": 50000},
+    "yagooshop": {"base": 3000, "free_over": 49000},
+    "yaguland": {"free": True},
+    "yaguno1": {"base": 3000, "free_over": 50000},
+    "baseballds": {"unknown": True, "note": "배송비 미표시(상품 페이지에 배송비 정보 없음)"},
+    "yagumania": {"base": 3000, "free_over": 70000, "mixed": True},
+    "whatbaseball": {"base": 2500, "free_over": 48000, "mixed": True},
+    "yaguholic": {"free": True},
+    "ideesports": {"base": 3500, "free_over": 100000, "mixed": True},
+    "skyline": {"base": 3000},
+    "goldballpark": {"base": 3000, "free_over": 50000},
+    "baseballm": {"list_only": True},
+    "wilson": {"free": True},
+}
+
 MALLS = {
-    "jjangbaseball": {"name": "짱베이스볼", "base": "https://www.jjangbaseball.com", "type": "godomall"},
-    "baseballmeta": {"name": "야구메타", "base": "https://baseballmeta.com", "type": "godomall"},
-    "yagooshop": {"name": "스타디움샵", "base": "https://www.yagooshop.com", "type": "godomall"},
+    "jjangbaseball": {"name": "짱베이스볼", "base": "https://www.jjangbaseball.com", "type": "godomall",
+                     "max_pages": 12, "max_items": 600},
+    "baseballmeta": {"name": "야구메타", "base": "https://baseballmeta.com", "type": "godomall",
+                    "max_pages": 12, "max_items": 600},
+    "yagooshop": {"name": "스타디움샵", "base": "https://www.yagooshop.com", "type": "godomall",
+                 "max_pages": 12, "max_items": 600},
     # 야구랜드: PC 도메인은 카페24 챌린지로 막혀 모바일 도메인 + 모바일 UA로만 수집한다.
     "yaguland": {
         "name": "야구랜드", "base": "https://m.yaguland.com", "type": "cafe24_mobile", "skin": "df_prl",
-        "mobile_ua": MOBILE_UA,
+        "mobile_ua": MOBILE_UA, "max_pages": 12, "max_items": 500,
     },
     # 메이크샵 2곳: 키워드 검색이 막혀 있어 카테고리 목록(shopbrand.html)으로 수집한다(EUC-KR).
-    "yaguno1": {"name": "야구일번지", "base": "https://www.yaguno1.com", "type": "makeshop", "encoding": "cp949"},
-    "baseballds": {"name": "야구백화점", "base": "https://www.baseballds.com", "type": "makeshop", "encoding": "cp949"},
+    "yaguno1": {"name": "야구일번지", "base": "https://www.yaguno1.com", "type": "makeshop", "encoding": "cp949",
+               "max_pages": 8, "max_items": 500},
+    "baseballds": {"name": "야구백화점", "base": "https://www.baseballds.com", "type": "makeshop", "encoding": "cp949",
+                  "max_pages": 8, "max_items": 500},
     # ------------------------------------------------------------------
     # 2026-12-21 신규 9몰 (mall-discovery-2026-12-21.md 검증 결과)
-    #   - 신규 몰은 limit_scale 로 품목당 상한을 줄여 실행 시간(워크플로 30분)을 안전하게 유지한다.
     #   - official: 브랜드 공식몰(정가 기준선) -> item.is_official / UI '공식몰' 배지
     #   - type "cafe24_mobile": 키워드 검색(/product/search.html?keyword=), skin 별 목록 파서
     #   - type "cafe24_category": 검색이 없거나 적어 카테고리 목록(list.html?cate_no=) 사용
     # ------------------------------------------------------------------
     "yagumania": {
         "name": "야구매니아", "base": "https://m.yagumania.net", "type": "cafe24_mobile", "skin": "df_prl",
-        "mobile_ua": MOBILE_UA, "limit_scale": 0.6, "max_pages": 3,
+        "mobile_ua": MOBILE_UA, "max_pages": 12, "max_items": 450,
     },
     "whatbaseball": {
         "name": "왓베이스볼", "base": "https://m.whatbaseball.com", "type": "cafe24_mobile", "skin": "prdlist",
-        "mobile_ua": MOBILE_UA, "limit_scale": 0.6, "max_pages": 3,
+        "mobile_ua": MOBILE_UA, "max_pages": 12, "max_items": 450,
     },
     "yaguholic": {
         "name": "야구홀릭", "base": "https://m.yaguholic.com", "type": "cafe24_mobile", "skin": "prdlist",
-        "mobile_ua": MOBILE_UA, "limit_scale": 0.6, "max_pages": 3,
+        "mobile_ua": MOBILE_UA, "max_pages": 12, "max_items": 450,
     },
     "ideesports": {
         "name": "이데스포츠", "base": "https://m.ideesports.com", "type": "cafe24_category", "skin": "ideesports",
-        "mobile_ua": MOBILE_UA, "max_pages": 2,
+        "mobile_ua": MOBILE_UA, "max_pages": 12, "max_items": 120,
     },
     "skyline": {
         "name": "스카이라인레포츠", "base": "https://skylinebaseball.com", "type": "cafe24_category", "skin": "skyline",
-        "mobile_ua": MOBILE_UA, "limit_scale": 0.6, "max_pages": 2,
+        "mobile_ua": MOBILE_UA, "max_pages": 12, "max_items": 400,
     },
     "mizuno": {
         "name": "미즈노 코리아", "base": "https://kor.mizuno.com", "type": "unavailable", "official": True,
@@ -97,17 +132,19 @@ MALLS = {
     },
     "goldballpark": {
         "name": "골드볼파크", "base": "https://www.goldballpark.co.kr", "type": "godomall",
-        "limit_scale": 0.6, "max_pages": 3,
+        "max_pages": 12, "max_items": 500,
     },
     "baseballm": {
         "name": "베이스볼엠", "base": "https://baseballm.com", "type": "firstmall",
-        "limit_scale": 0.6, "max_pages": 2,
+        "max_pages": 10, "max_items": 400,
     },
     "wilson": {
         "name": "윌슨 코리아", "base": "https://kr.wilson.com", "type": "wilson", "official": True,
-        "limit_scale": 0.6, "max_pages": 4,
+        "max_pages": 5, "max_items": 100,
     },
 }
+for _mid, _pol in SHIPPING_DEFAULTS.items():
+    MALLS[_mid]["shipping"] = _pol
 
 # 수집하지 않는 몰(억지 우회 없이 정직하게 상태에 남긴다)
 EXCLUDED_MALLS = [
@@ -117,41 +154,43 @@ EXCLUDED_MALLS = [
 
 # 품목별 '몰당 최대 수집 수'(limit)와 검색어(고도몰·야구랜드), 메이크샵 카테고리 코드(xcode),
 # 카페24 카테고리(cafe24_cate)·퍼스트몰 카테고리(firstmall) 코드.
+# 목록 페이지 중심 수집(2026-12-21): 상세페이지를 열지 않으므로 품목별 상한을 100~160개로 크게 늘렸다.
+# (실제 최대 수는 몰의 max_items·max_pages, 그리고 main 의 --limit·24분 실행 마감이 함께 제한한다)
 CATEGORIES = [
-    {"key": "shoes", "label": "야구화", "limit": 20,
+    {"key": "shoes", "label": "야구화", "limit": 100,
      "searches": [{"keyword": "야구화"}],
      "makeshop": {"yaguno1": ["023"], "baseballds": ["003"]},
      "cafe24_cate": {"ideesports": ["346"], "skyline": ["655"]},
      "firstmall": {"baseballm": ["0004"]}},
-    {"key": "gloves", "label": "배팅장갑", "limit": 20,
+    {"key": "gloves", "label": "배팅장갑", "limit": 100,
      "searches": [{"keyword": "배팅장갑"}],
      "makeshop": {"yaguno1": ["021"], "baseballds": ["005"]},
      "cafe24_cate": {"ideesports": ["353"], "skyline": ["644"]},
      "firstmall": {"baseballm": ["0016"]}},
     # 글러브(야수·투수·포수·1루 미트 포함): 초3 유소년용이 많은 '유소년 글러브'를 먼저,
     # 일반 '글러브'도 함께 수집한다(키 'gloves'는 배팅장갑, 글러브는 'glove').
-    {"key": "glove", "label": "글러브", "limit": 30,
-     "searches": [{"keyword": "유소년 글러브", "limit": 15}, {"keyword": "글러브", "limit": 15}],
+    {"key": "glove", "label": "글러브", "limit": 140,
+     "searches": [{"keyword": "유소년 글러브", "limit": 50}, {"keyword": "글러브", "limit": 90}],
      "makeshop": {"yaguno1": ["022"], "baseballds": ["001"]},
      "cafe24_cate": {"ideesports": ["404"], "skyline": ["618"]},
      "firstmall": {"baseballm": ["0003"]}},
-    {"key": "bat", "label": "배트", "limit": 15,
+    {"key": "bat", "label": "배트", "limit": 90,
      "searches": [{"keyword": "야구배트"}],
      "makeshop": {"yaguno1": ["024"], "baseballds": ["002"]},
      "cafe24_cate": {"ideesports": ["291"], "skyline": ["603"]},
      "firstmall": {"baseballm": ["0002"]}},
-    {"key": "helmet", "label": "헬멧", "limit": 15,
+    {"key": "helmet", "label": "헬멧", "limit": 70,
      "searches": [{"keyword": "헬멧"}],
      "makeshop": {"yaguno1": ["039"], "baseballds": ["008"]},
      "cafe24_cate": {"ideesports": ["599"], "skyline": ["612"]},
      "firstmall": {"baseballm": ["0008"]}},
-    {"key": "protector", "label": "보호대", "limit": 15,
+    {"key": "protector", "label": "보호대", "limit": 70,
      "searches": [{"keyword": "보호대"}],
      "makeshop": {"yaguno1": ["025"], "baseballds": ["008"]},
      "cafe24_cate": {"ideesports": ["599"], "skyline": ["612"]},
      "firstmall": {"baseballm": ["0008", "0020"]}},
-    {"key": "etc", "label": "기타용품", "limit": 18,
-     "searches": [{"keyword": "야구가방", "limit": 8}, {"keyword": "야구유니폼", "limit": 6}, {"keyword": "야구양말", "limit": 4}],
+    {"key": "etc", "label": "기타용품", "limit": 100,
+     "searches": [{"keyword": "야구가방", "limit": 40}, {"keyword": "야구유니폼", "limit": 35}, {"keyword": "야구양말", "limit": 25}],
      "makeshop": {"yaguno1": ["026", "028", "030"], "baseballds": ["007", "011"]},
      "cafe24_cate": {"ideesports": ["172", "598"], "skyline": ["636", "649", "640"]},
      "firstmall": {"baseballm": ["0006", "0014"]}},
@@ -682,37 +721,64 @@ def assign_product_groups(items: list[dict]) -> dict:
         contain_cache[key] = cmap
         return cmap
 
-    for i in range(n):
-        for j in range(i + 1, n):
-            fi, fj = feats[i], feats[j]
-            if fi["cat"] != fj["cat"]:
-                continue
-            same_brand = fi["brand"] == fj["brand"]
-            ca, cb = fi["codes"], fj["codes"]
-            matched = False
-            if ca and cb:
-                shared = ca & cb
-                # 정확히 같은 코드면 브랜드 표기 차이(예: BMC 강스스튜디오 ↔ 강스스튜디오)도 같은 상품으로 본다.
-                # 단, 숫자만 있는 코드는 브랜드가 같을 때만 맞춘다.
-                if shared and (same_brand or any(any(ch.isalpha() for ch in code) for code in shared)):
-                    matched = True
-                elif same_brand:
-                    cmap = contain_map((fi["cat"], fi["brand"]))
-                    for x in ca:
-                        for y in cb:
-                            if cmap.get(x) == y or cmap.get(y) == x:
-                                matched = True
-                                break
-                        if matched:
-                            break
-            elif not ca and not cb and same_brand:
-                # 2순위: 코드가 없는 상품끼리만, 모델명 토큰과 색상이 모두 같을 때.
-                # 공식몰 상품은 토큰 매칭에서 제외한다(오매칭 시 할인율이 과장돼 보이므로 코드 매칭만 허용).
-                if (not fi.get("official") and not fj.get("official")
-                        and fi["tokens"] and fi["tokens"] == fj["tokens"] and fi["colors"] == fj["colors"]):
-                    matched = True
-            if matched:
-                union(i, j)
+    def _pair_match(i: int, j: int) -> bool:
+        fi, fj = feats[i], feats[j]
+        if fi["cat"] != fj["cat"]:
+            return False
+        same_brand = fi["brand"] == fj["brand"]
+        ca, cb = fi["codes"], fj["codes"]
+        if ca and cb:
+            shared = ca & cb
+            # 정확히 같은 코드면 브랜드 표기 차이(예: BMC 강스스튜디오 ↔ 강스스튜디오)도 같은 상품으로 본다.
+            # 단, 숫자만 있는 코드는 브랜드가 같을 때만 맞춘다.
+            if shared and (same_brand or any(any(ch.isalpha() for ch in code) for code in shared)):
+                return True
+            if same_brand:
+                cmap = contain_map((fi["cat"], fi["brand"]))
+                for x in ca:
+                    for y in cb:
+                        if cmap.get(x) == y or cmap.get(y) == x:
+                            return True
+            return False
+        if not ca and not cb and same_brand:
+            # 2순위: 코드가 없는 상품끼리만, 모델명 토큰과 색상이 모두 같을 때.
+            # 공식몰 상품은 토큰 매칭에서 제외한다(오매칭 시 할인율이 과장돼 보이므로 코드 매칭만 허용).
+            if (not fi.get("official") and not fj.get("official")
+                    and fi["tokens"] and fi["tokens"] == fj["tokens"] and fi["colors"] == fj["colors"]):
+                return True
+        return False
+
+    # 후보 쌍을 인덱스로 좁힌다(수천 개 상품에서도 O(n²) 전체 비교를 피하려고).
+    #  - code_buckets: 같은 카테고리·같은 코드(브랜드 무관)
+    #  - brand_code_buckets: 같은 카테고리·같은 브랜드에서 contain_map(짧은 코드 → 긴 코드)로 이어진 코드
+    #  - token_buckets: 코드가 없는 비공식몰 상품의 (카테고리, 브랜드, 모델명 토큰, 색상)
+    code_buckets: dict[tuple[str, str], list[int]] = defaultdict(list)
+    brand_code_buckets: dict[tuple[str, str, str], list[int]] = defaultdict(list)
+    token_buckets: dict[tuple, list[int]] = defaultdict(list)
+    for i, f in enumerate(feats):
+        cat, brand = f["cat"], f["brand"]
+        for c in f["codes"]:
+            code_buckets[(cat, c)].append(i)
+        if f["codes"]:
+            cmap = contain_map((cat, brand))
+            for c in f["codes"]:
+                brand_code_buckets[(cat, brand, cmap.get(c, c))].append(i)
+        elif not f.get("official") and f["tokens"]:
+            token_buckets[(cat, brand, frozenset(f["tokens"]), frozenset(f["colors"]))].append(i)
+
+    pairs: set[tuple[int, int]] = set()
+    for bucket in list(code_buckets.values()) + list(brand_code_buckets.values()) + list(token_buckets.values()):
+        if len(bucket) < 2:
+            continue
+        for a in range(len(bucket)):
+            for b in range(a + 1, len(bucket)):
+                x, y = bucket[a], bucket[b]
+                if x != y:
+                    pairs.add((x, y) if x < y else (y, x))
+
+    for i, j in sorted(pairs):
+        if _pair_match(i, j):
+            union(i, j)
 
     groups: dict[int, list[int]] = defaultdict(list)
     for i in range(n):
@@ -1064,6 +1130,13 @@ def is_relevant(name: str, cat_key: str) -> bool:
 
 
 def parse_search_page(html: str, mall_id: str, mall: dict) -> list[dict]:
+    """고도몰 검색 결과 목록(div.item_cont).
+
+    - 판매가: strong.item_price 안의 '35%' 할인율 같은 퍼센트 표기를 빼고 금액을 읽는다.
+      (짱베이스볼 스킨은 <span class="jj_pct">35%</span> <span>3,900원</span> 구조)
+    - 정가: item_money_box 안의 del/jj_old(취소선) 금액. 없으면 None.
+    - 품절 배지: .item_icon_box img[alt*=품절] · li.item_soldout · .item_soldout_bg
+    """
     soup = BeautifulSoup(html, "html.parser")
     out = []
     for cont in soup.select("div.item_cont"):
@@ -1086,21 +1159,35 @@ def parse_search_page(html: str, mall_id: str, mall: dict) -> list[dict]:
         if not goods_no:
             continue
         pe = cont.select_one("strong.item_price")
-        price = to_int(pe.get_text(" ", strip=True)) if pe else None
+        price = None
+        if pe:
+            txt = re.sub(r"\d+\s*%", " ", squash(pe.get_text(" ", strip=True)))
+            price = to_int(txt)
+        orig = None
+        oe = cont.select_one(".item_money_box del, .jj_old del, .jj_old")
+        if oe:
+            orig = to_int(oe.get_text(" ", strip=True))
         img = cont.select_one("div.item_photo_box img")
         image = (img.get("src") or img.get("data-src") or "").strip() if img else ""
         if image.startswith("//"):
             image = "https:" + image
         br = cont.select_one(".item_brand")
         brand = squash(br.get_text(" ", strip=True)).strip("[] ") if br else ""
+        li = cont.find_parent("li")
+        sold_out = bool(cont.select_one('.item_icon_box img[alt*="품절"]') or
+                        cont.select_one(".item_soldout_bg") or
+                        (li is not None and "item_soldout" in (li.get("class") or [])))
         out.append({
             "mall": mall_id,
             "goods_no": goods_no,
             "name": name,
             "url": f"{mall['base']}/goods/goods_view.php?goodsNo={goods_no}",
             "list_price": price,
+            "list_price_orig": orig,
             "image": image,
             "list_brand": brand,
+            "sold_out": sold_out,
+            "popular_rank": None,
         })
     return out
 
@@ -1688,8 +1775,80 @@ def _blank_detail() -> dict:
         "price": None, "list_price": None, "brand": "", "options": [], "soldout_options": [], "option_groups": [],
         "sold_out": False, "has_option_surcharge": False, "option_surcharge_min": 0, "extra_options": [],
         "shipping_base_fee": None, "free_threshold": None, "shipping_fee": None, "shipping_note": "",
-        "shipping_unknown": False, "desc_text": "", "detail_ok": True,
+        "shipping_unknown": False, "shipping_estimated": False, "desc_text": "", "detail_ok": True,
+        "spec_source": "detail",
     }
+
+
+def _resolve_list_shipping(mall: dict, cand: dict, price: int | None) -> dict:
+    """목록 페이지 데이터만으로 배송비를 정한다(상세페이지 미접속).
+
+    1) 목록에 배송비 안내가 있으면 그것을 쓴다(베이스볼엠 .besong '무료배송' 등).
+    2) 없으면 몰 기본 배송비 정책(SHIPPING_DEFAULTS)으로 계산하고 shipping_estimated=True,
+       shipping_note 끝에 '(몰 기본)'을 붙여 상세 기준이 아님을 정직하게 드러낸다.
+    3) 정책이 없거나 목록 전용 몰(baseballm 유료 상품)이면 shipping_unknown=True.
+    """
+    out = {"shipping_fee": 0, "shipping_base_fee": 0, "free_threshold": None,
+           "shipping_note": "", "shipping_unknown": False, "shipping_estimated": False}
+    txt = squash(cand.get("list_shipping") or cand.get("besong") or "")
+    if txt:
+        if "무료" in txt and not re.search(r"[\d,]+\s*원", txt):
+            out["shipping_note"] = "무료배송"
+            return out
+        fm = re.search(r"([\d,]+)\s*원", txt)
+        if fm and "무료" not in txt:
+            fee = to_int(fm.group(1))
+            if fee is not None:
+                out["shipping_fee"] = fee
+                out["shipping_base_fee"] = fee
+                out["shipping_note"] = f"배송비 {fee:,}원"
+                return out
+    pol = mall.get("shipping") or {}
+    if pol.get("free"):
+        out["shipping_note"] = "무료배송(몰 기본)"
+        out["shipping_estimated"] = True
+        return out
+    if pol.get("unknown"):
+        out["shipping_unknown"] = True
+        out["shipping_note"] = pol.get("note") or "배송비 미표시"
+        return out
+    base = pol.get("base")
+    if base is not None:
+        thr = pol.get("free_over")
+        fee = 0 if (thr and price and price >= thr) else base
+        out["shipping_base_fee"] = base
+        out["free_threshold"] = thr
+        out["shipping_fee"] = fee
+        mixed = ", 상품별 상이" if pol.get("mixed") else ""
+        if thr and fee == 0:
+            out["shipping_note"] = f"{thr:,}원 이상 무료(몰 기본{mixed})"
+        elif thr:
+            out["shipping_note"] = f"기본 {base:,}원 · {thr:,}원 이상 무료(몰 기본{mixed})"
+        else:
+            out["shipping_note"] = f"배송비 {base:,}원(몰 기본{mixed})"
+        out["shipping_estimated"] = True
+        return out
+    out["shipping_unknown"] = True
+    out["shipping_note"] = "배송비 미표시(상품 페이지 확인)"
+    return out
+
+
+def _list_detail(mall_id: str, mall: dict, cand: dict) -> dict:
+    """목록 페이지만으로 만든 '상세 자리표시'. 상세페이지는 열지 않는다.
+
+    - 판매가·정가: 목록에서 읽은 list_price / list_price_orig
+    - 옵션·추가옵션·소재 설명: 목록에 없으므로 비워 둠(attrs 는 상품명 기반 파싱만 사용)
+    - 배송비: _resolve_list_shipping
+    """
+    d = _blank_detail()
+    d["spec_source"] = "list"
+    price = cand.get("list_price")
+    d["price"] = price
+    orig = cand.get("list_price_orig")
+    if orig and price and orig > price:
+        d["list_price"] = orig
+    d.update(_resolve_list_shipping(mall, cand, price))
+    return d
 
 
 def parse_yaguland_search(html: str, mall_id: str, mall: dict) -> list[dict]:
@@ -2137,10 +2296,11 @@ def parse_cafe24_prdlist_search(html: str, mall_id: str, mall: dict) -> list[dic
         img = li.select_one(".thumbnail img, .prdImg img")
         image = _abs_img((img.get("src") or img.get("data-src") or "") if img else "", base)
         url = urljoin(base + "/", href) if href else f"{base}/product/detail.html?product_no={goods_no}"
+        sold_out = bool(li.select_one('img[alt*="품절"]') or li.select_one('.icon_img[alt*="품절"]'))
         out.append({
             "mall": mall_id, "goods_no": goods_no, "name": name, "url": url,
             "list_price": price, "list_price_orig": orig, "image": image,
-            "list_brand": brand, "sold_out": False, "popular_rank": None,
+            "list_brand": brand, "sold_out": sold_out, "popular_rank": None,
         })
     return out
 
@@ -2267,6 +2427,8 @@ def parse_firstmall_list(html: str, mall_id: str, mall: dict) -> list[dict]:
         cp = li.select_one(".consumer_price .num")
         img = li.select_one(".item_img_area img")
         bs = li.select_one(".besong")
+        listing_text = squash(li.get_text(" ", strip=True))
+        sold_out = bool(li.select_one(".status_style")) or "SOLD OUT" in listing_text.upper()
         out.append({
             "mall": mall_id, "goods_no": goods_no, "name": name,
             "url": urljoin(base + "/", a.get("href") or ""),
@@ -2275,7 +2437,7 @@ def parse_firstmall_list(html: str, mall_id: str, mall: dict) -> list[dict]:
             "image": _abs_img((img.get("src") or "") if img else "", base),
             "list_brand": squash(br.get_text(" ", strip=True)) if br else "",
             "besong": squash(bs.get_text(" ", strip=True)) if bs else "",
-            "sold_out": False, "popular_rank": None,
+            "sold_out": sold_out, "popular_rank": None,
         })
     return out
 
@@ -2475,6 +2637,8 @@ def _make_item(mall_id: str, mall: dict, cat: dict, cand: dict, detail: dict, co
         "free_threshold": detail.get("free_threshold"),
         "shipping_note": detail.get("shipping_note") or "",
         "shipping_unknown": bool(detail.get("shipping_unknown", False)),
+        "shipping_estimated": bool(detail.get("shipping_estimated", False)),
+        "spec_source": detail.get("spec_source") or "detail",
         "total": int(total) if total is not None else None,
         "options": options,
         "option_groups": detail.get("option_groups") or [],
@@ -2491,9 +2655,30 @@ def _make_item(mall_id: str, mall: dict, cat: dict, cand: dict, detail: dict, co
     }
 
 
+def _items_from_candidates(mall_id: str, mall: dict, cat: dict, candidates: list[dict],
+                           limit: int, collected_at: str) -> tuple[list[dict], int]:
+    """목록 후보를 상세페이지 없이 바로 상품 항목으로 만든다(목록 페이지 중심 수집).
+
+    - 가격·정가·이미지·링크·품절 배지는 목록에서 읽은 값을 쓰고, 옵션·소재 설명은 비운다.
+    - 가격을 읽지 못한 후보(0원/None)는 세어서 버린다.
+    """
+    items: list[dict] = []
+    price_missing = 0
+    for cand in candidates:
+        if len(items) >= limit:
+            break
+        detail = _list_detail(mall_id, mall, cand)
+        item = _make_item(mall_id, mall, cat, cand, detail, collected_at)
+        if item:
+            items.append(item)
+        else:
+            price_missing += 1
+    return items, price_missing
+
+
 def _collect_godomall(fetcher: Fetcher, mall_id: str, mall: dict, cat: dict,
                       limit: int, max_pages: int = 4) -> tuple[list[dict], dict]:
-    """고도몰 3사: 검색(goods_search.php?keyword=...&sort=sellcnt) → 상세(goods_view.php)."""
+    """고도몰 3사: 검색(goods_search.php?keyword=...&sort=sellcnt) 목록만 수집(상세 미접속)."""
     searches = cat.get("searches") or [{"keyword": cat["keyword"]}]
     search_limits = [min(limit, int(s.get("limit", limit) or limit)) for s in searches]
     total_limit = limit
@@ -2574,34 +2759,21 @@ def _collect_godomall(fetcher: Fetcher, mall_id: str, mall: dict, cat: dict,
                 break
 
     collected_at = now_kst().isoformat(timespec="seconds")
-    items: list[dict] = []
-    detail_failed = 0
-    for cand in candidates:
-        if len(items) >= total_limit:
-            break
-        try:
-            detail = parse_detail_page(fetcher.get(cand["url"]))
-        except MallStop:
-            raise
-        except Exception as e:  # noqa: BLE001
-            detail_failed += 1
-            print(f"  [warn] detail fail {mall_id} {cand['goods_no']}: {e}", file=sys.stderr)
-            continue
-        item = _make_item(mall_id, mall, cat, cand, detail, collected_at)
-        if item:
-            items.append(item)
-
+    items, price_missing = _items_from_candidates(mall_id, mall, cat, candidates, total_limit, collected_at)
     if not items:
-        raise RuntimeError("유효 상품 0건 (가격 0원 또는 상세 수집 실패)")
+        raise RuntimeError("유효 상품 0건 (목록에서 가격을 읽지 못함)")
 
     meta = {
         "type": "godomall",
+        "collect_mode": "list",
         "popular_supported": True,
         "pages_fetched": pages_fetched,
         "raw_found": raw_found,
         "irrelevant_filtered": irrelevant,
         "fallback_unfiltered": fallback_used,
-        "detail_failed": detail_failed,
+        "detail_failed": 0,
+        "detail_fetched": 0,
+        "price_missing": price_missing,
         "search_keywords": [s["keyword"] for s in searches],
         "search_limits": search_limits,
     }
@@ -2682,35 +2854,22 @@ def _collect_cafe24_mobile(fetcher: Fetcher, mall_id: str, mall: dict, cat: dict
         raise RuntimeError("관련 상품 0건 (검색어/필터 확인 필요)")
 
     collected_at = now_kst().isoformat(timespec="seconds")
-    items: list[dict] = []
-    detail_failed = 0
-    for cand in candidates:
-        if len(items) >= total_limit:
-            break
-        try:
-            detail = parse_yaguland_detail(fetcher.get(cand["url"], headers=hdrs))
-        except MallStop:
-            raise
-        except Exception as e:  # noqa: BLE001
-            detail_failed += 1
-            print(f"  [warn] detail fail {mall_id} {cand['goods_no']}: {e}", file=sys.stderr)
-            continue
-        item = _make_item(mall_id, mall, cat, cand, detail, collected_at)
-        if item:
-            items.append(item)
-
+    items, price_missing = _items_from_candidates(mall_id, mall, cat, candidates, total_limit, collected_at)
     if not items:
-        raise RuntimeError("유효 상품 0건 (가격 0원 또는 상세 수집 실패)")
+        raise RuntimeError("유효 상품 0건 (목록에서 가격을 읽지 못함)")
 
     meta = {
         "type": "cafe24_mobile",
+        "collect_mode": "list",
         "skin": skin,
         "popular_supported": False,
         "pages_fetched": pages_fetched,
         "raw_found": raw_found,
         "irrelevant_filtered": irrelevant,
         "fallback_unfiltered": False,
-        "detail_failed": detail_failed,
+        "detail_failed": 0,
+        "detail_fetched": 0,
+        "price_missing": price_missing,
         "search_keywords": [s["keyword"] for s in searches],
         "search_limits": search_limits,
     }
@@ -2768,35 +2927,21 @@ def _collect_makeshop(fetcher: Fetcher, mall_id: str, mall: dict, cat: dict,
         raise RuntimeError("관련 상품 0건 (카테고리 코드/필터 확인 필요)")
 
     collected_at = now_kst().isoformat(timespec="seconds")
-    items: list[dict] = []
-    detail_failed = 0
-    parse_detail = parse_yaguno1_detail if mall_id == "yaguno1" else parse_baseballds_detail
-    for cand in candidates:
-        if len(items) >= limit:
-            break
-        try:
-            detail = parse_detail(fetcher.get(cand["url"], encoding=enc))
-        except MallStop:
-            raise
-        except Exception as e:  # noqa: BLE001
-            detail_failed += 1
-            print(f"  [warn] detail fail {mall_id} {cand['goods_no']}: {e}", file=sys.stderr)
-            continue
-        item = _make_item(mall_id, mall, cat, cand, detail, collected_at)
-        if item:
-            items.append(item)
-
+    items, price_missing = _items_from_candidates(mall_id, mall, cat, candidates, limit, collected_at)
     if not items:
-        raise RuntimeError("유효 상품 0건 (가격 0원 또는 상세 수집 실패)")
+        raise RuntimeError("유효 상품 0건 (목록에서 가격을 읽지 못함)")
 
     meta = {
         "type": "makeshop",
+        "collect_mode": "list",
         "popular_supported": False,
         "pages_fetched": pages_fetched,
         "raw_found": raw_found,
         "irrelevant_filtered": irrelevant,
         "fallback_unfiltered": False,
-        "detail_failed": detail_failed,
+        "detail_failed": 0,
+        "detail_fetched": 0,
+        "price_missing": price_missing,
         "search_keywords": [],
         "category_codes": codes,
     }
@@ -2862,38 +3007,26 @@ def _collect_cafe24_category(fetcher: Fetcher, mall_id: str, mall: dict, cat: di
             break
 
     collected_at = now_kst().isoformat(timespec="seconds")
-    items: list[dict] = []
-    detail_failed = 0
-    for cand in candidates:
-        if len(items) >= limit:
-            break
-        try:
-            detail = parse_yaguland_detail(fetcher.get(cand["url"], headers=hdrs))
-        except MallStop:
-            raise
-        except Exception as e:  # noqa: BLE001
-            detail_failed += 1
-            print(f"  [warn] detail fail {mall_id} {cand['goods_no']}: {e}", file=sys.stderr)
-            continue
-        item = _make_item(mall_id, mall, cat, cand, detail, collected_at)
-        if item:
-            items.append(item)
+    items, price_missing = _items_from_candidates(mall_id, mall, cat, candidates, limit, collected_at)
 
     if not items:
         if rows_any == 0 and not container_seen:
             raise RuntimeError("카테고리 목록 파싱 0건 (차단 또는 페이지 구조 변경 의심)")
-        if candidates and detail_failed >= len(candidates):
-            raise RuntimeError("유효 상품 0건 (상세 수집 실패)")
+        if candidates and price_missing >= len(candidates):
+            raise RuntimeError("유효 상품 0건 (목록에서 가격을 읽지 못함)")
 
     meta = {
         "type": "cafe24_category",
+        "collect_mode": "list",
         "skin": skin,
         "popular_supported": False,
         "pages_fetched": pages_fetched,
         "raw_found": raw_found,
         "irrelevant_filtered": irrelevant,
         "fallback_unfiltered": False,
-        "detail_failed": detail_failed,
+        "detail_failed": 0,
+        "detail_fetched": 0,
+        "price_missing": price_missing,
         "search_keywords": [],
         "category_codes": codes,
         "empty_category": len(items) == 0,
@@ -2966,34 +3099,21 @@ def _collect_firstmall(fetcher: Fetcher, mall_id: str, mall: dict, cat: dict,
         raise RuntimeError("관련 상품 0건 (카테고리 코드/필터 확인 필요)")
 
     collected_at = now_kst().isoformat(timespec="seconds")
-    items: list[dict] = []
-    detail_failed = 0
-    for cand in candidates:
-        if len(items) >= limit:
-            break
-        try:
-            detail = parse_firstmall_detail(fetcher.get(cand["url"]))
-        except MallStop:
-            raise
-        except Exception as e:  # noqa: BLE001
-            detail_failed += 1
-            print(f"  [warn] detail fail {mall_id} {cand['goods_no']}: {e}", file=sys.stderr)
-            continue
-        item = _make_item(mall_id, mall, cat, cand, detail, collected_at)
-        if item:
-            items.append(item)
-
+    items, price_missing = _items_from_candidates(mall_id, mall, cat, candidates, limit, collected_at)
     if not items:
-        raise RuntimeError("유효 상품 0건 (가격 0원 또는 상세 수집 실패)")
+        raise RuntimeError("유효 상품 0건 (목록에서 가격을 읽지 못함)")
 
     meta = {
         "type": "firstmall",
+        "collect_mode": "list",
         "popular_supported": True,
         "pages_fetched": pages_fetched,
         "raw_found": raw_found,
         "irrelevant_filtered": irrelevant,
         "fallback_unfiltered": False,
-        "detail_failed": detail_failed,
+        "detail_failed": 0,
+        "detail_fetched": 0,
+        "price_missing": price_missing,
         "search_keywords": [],
         "category_codes": codes,
     }
@@ -3070,34 +3190,21 @@ def _collect_wilson(fetcher: Fetcher, mall_id: str, mall: dict, cat: dict,
             candidates.append(r)
 
     collected_at = now_kst().isoformat(timespec="seconds")
-    items: list[dict] = []
-    detail_failed = 0
-    for cand in candidates:
-        if len(items) >= limit:
-            break
-        try:
-            detail = parse_wilson_detail(fetcher.get(cand["url"]))
-        except MallStop:
-            raise
-        except Exception as e:  # noqa: BLE001
-            detail_failed += 1
-            print(f"  [warn] detail fail {mall_id} {cand['goods_no']}: {e}", file=sys.stderr)
-            continue
-        item = _make_item(mall_id, mall, cat, cand, detail, collected_at)
-        if item:
-            items.append(item)
-
+    items, price_missing = _items_from_candidates(mall_id, mall, cat, candidates, limit, collected_at)
     if not items and candidates:
-        raise RuntimeError("유효 상품 0건 (가격 0원 또는 상세 수집 실패)")
+        raise RuntimeError("유효 상품 0건 (목록에서 가격을 읽지 못함)")
 
     meta = {
         "type": "wilson",
+        "collect_mode": "list",
         "popular_supported": False,
         "pages_fetched": pages_fetched,
         "raw_found": raw_found,
         "irrelevant_filtered": skipped_other,
         "fallback_unfiltered": False,
-        "detail_failed": detail_failed,
+        "detail_failed": 0,
+        "detail_fetched": 0,
+        "price_missing": price_missing,
         "search_keywords": [],
         "category_codes": ["1072"],
         "empty_category": len(items) == 0,
@@ -3183,7 +3290,7 @@ def update_history(history: dict, fresh_items: list[dict], today: str, now_iso: 
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--data-dir", default=str(Path(__file__).resolve().parent.parent / "data"))
-    ap.add_argument("--limit", type=int, default=20, help="품목당 몰별 최대 상품 수(1~60). 품목별 상한(CATEGORIES[].limit)과 작은 값을 쓴다")
+    ap.add_argument("--limit", type=int, default=120, help="품목당 몰별 최대 상품 수(1~400). 품목별 상한(CATEGORIES[].limit)과 작은 값을 쓴다")
     ap.add_argument("--delay", type=float, default=1.2, help="요청 간 최소 간격(초), 1.0~1.5")
     ap.add_argument("--only-mall", default="", help="디버그용: 특정 몰만 수집")
     ap.add_argument("--only-category", default="", help="디버그용: 특정 품목 key만 수집(예: glove)")
@@ -3206,7 +3313,7 @@ def main() -> int:
     today = now.date().isoformat()
 
     fetcher = Fetcher(delay=args.delay)
-    limit = max(1, min(60, args.limit))
+    limit = max(1, min(400, args.limit))
     cats = [c for c in CATEGORIES if not args.only_category or c["key"] == args.only_category]
     if not cats:
         print(f"unknown category: {args.only_category}", file=sys.stderr)
@@ -3275,8 +3382,10 @@ def main() -> int:
             print(f"[skip] {mall_id}: {reason}", flush=True)
             return mall_id, {}, st, 0
 
-        scale = float(mall.get("limit_scale", 1.0) or 1.0)
-        page_cap = int(mall.get("max_pages", 4) or 4)
+        scale = 1.0
+        page_cap = int(mall.get("max_pages", 12) or 12)
+        max_items = int(mall.get("max_items", 600) or 600)
+        items_so_far = 0
         prev_mall = old_status.get("malls", {}).get(mall_id, {})
         cat_status: dict[str, dict] = {}
         mall_ok = True
@@ -3290,13 +3399,15 @@ def main() -> int:
             local_fetcher.robots, robots_st = load_robots_policy(local_fetcher, mall, prev_mall.get("robots"))
             for cat in cats:
                 key = (mall_id, cat["label"])
-                cat_cap = max(1, int(round(min(limit, int(cat.get("limit", limit) or limit)) * scale)))
+                remaining = max(1, max_items - items_so_far)
+                cat_cap = max(1, int(round(min(limit, int(cat.get("limit", limit) or limit), remaining) * scale)))
                 try:
                     items, meta = collect_category(local_fetcher, mall_id, mall, cat, cat_cap, max_pages=page_cap)
+                    items_so_far += len(items)
                     local_fresh[key] = items
                     cat_status[cat["label"]] = {"ok": True, "count": len(items), "error": None, "meta": meta}
                     print(f"[ok] {mall_id} {cat['label']}: {len(items)} items "
-                          f"(pages={meta['pages_fetched']}, detail_fail={meta['detail_failed']})", flush=True)
+                          f"(pages={meta['pages_fetched']}, price_missing={meta.get('price_missing', 0)})", flush=True)
                 except SkipMall:
                     raise
                 except MallAbort as e:
@@ -3481,6 +3592,7 @@ def main() -> int:
 
     gear = {
         "version": 2,
+        "collect_mode": "list",
         "updated_at": now_iso,
         "collected_date": today if collected_this_run else (old_gear.get("collected_date") or today),
         "categories": [{"key": c["key"], "label": c["label"]} for c in CATEGORIES],
