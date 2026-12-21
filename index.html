@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0f3d2e">
-<meta name="description" content="야구용품 최저가 비교 - 짱베이스볼·야구메타·스타디움샵 3곳의 야구화·배팅장갑 가격을 배송비까지 포함해 비교">
+<meta name="description" content="야구용품 최저가 비교 - 짱베이스볼·야구메타·스타디움샵 3곳의 야구화·배팅장갑을 같은 상품끼리 묶어 몰별 가격을 비교">
 <title>⚾ 야구용품 최저가 비교</title>
 <style>
 :root{
@@ -13,6 +13,7 @@
   --ok:#16803c; --ok-bg:#e9f8ee; --warn:#b45309; --warn-bg:#fff6e5; --muted:#8a9690;
   --chip:#eef3f1; --shadow:0 1px 2px rgba(16,32,26,.06),0 4px 14px rgba(16,32,26,.06);
   --radius:14px;
+  --best-bg:#eefaf2; --best-line:#2f9e5b; --best-ink:#0f6b33; --best-badge-bg:#16803c; --best-badge-ink:#ffffff;
 }
 @media (prefers-color-scheme: dark){
   :root{
@@ -20,6 +21,7 @@
     --brand:#1c6e52; --brand2:#228363; --accent:#ff8a52; --deal:#ff7a7a; --deal-bg:#3a1d1d;
     --ok:#5fd68b; --ok-bg:#173122; --warn:#ffb45e; --warn-bg:#3a2c14; --muted:#7b8b83;
     --chip:#22302a; --shadow:0 1px 2px rgba(0,0,0,.35),0 4px 16px rgba(0,0,0,.3);
+    --best-bg:#14291e; --best-line:#3ca36b; --best-ink:#8fe6b8; --best-badge-bg:#228363; --best-badge-ink:#ffffff;
   }
 }
 *{box-sizing:border-box}
@@ -66,12 +68,17 @@ select.ctl{appearance:none;-webkit-appearance:none;border:1px solid var(--line);
 
 /* cards */
 .list{display:flex;flex-direction:column;gap:10px;margin-top:8px}
-.card{display:flex;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:10px;box-shadow:var(--shadow);position:relative}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);position:relative}
 .card.soldout{opacity:.55}
 .card .thumb{width:92px;min-width:92px;height:92px;border-radius:10px;background:var(--chip);overflow:hidden;display:flex;align-items:center;justify-content:center}
 .card .thumb img{width:100%;height:100%;object-fit:cover;display:block}
 .card .thumb .noimg{font-size:22px;opacity:.5}
-.card .body{flex:1;min-width:0;display:flex;flex-direction:column;gap:5px}
+
+/* group card */
+.gcard{overflow:hidden}
+.gcard.multi{border-color:var(--line)}
+.g-top{display:flex;gap:10px;padding:10px}
+.g-main{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}
 .row{display:flex;flex-wrap:wrap;gap:4px;align-items:center}
 .badge{font-size:11px;font-weight:700;padding:2px 7px;border-radius:6px;white-space:nowrap}
 .badge.mall{background:var(--chip);color:var(--ink2)}
@@ -83,6 +90,9 @@ select.ctl{appearance:none;-webkit-appearance:none;border:1px solid var(--line);
   .badge.mall-baseballmeta{background:#14352a;color:#7fe0b2}
   .badge.mall-yagooshop{background:#3d2b14;color:#ffc37a}
 }
+.badge.cmpc.multi{background:var(--brand);color:#fff}
+.badge.cmpc.single{background:var(--chip);color:var(--muted)}
+.badge.best{background:var(--best-badge-bg);color:var(--best-badge-ink)}
 .badge.deal{background:var(--deal-bg);color:var(--deal)}
 .badge.soldout{background:#444;color:#fff}
 .badge.stale{background:var(--warn-bg);color:var(--warn)}
@@ -91,10 +101,28 @@ select.ctl{appearance:none;-webkit-appearance:none;border:1px solid var(--line);
 .name{font-size:14px;font-weight:700;line-height:1.35;text-decoration:none;color:var(--ink);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .name:hover{text-decoration:underline}
 .meta{font-size:12px;color:var(--ink2)}
-.price-line{font-size:13px;color:var(--ink2);display:flex;flex-wrap:wrap;gap:4px;align-items:baseline}
-.price-line .final{font-size:16px;font-weight:800;color:var(--ink)}
-.price-line .final.deal{color:var(--deal)}
-.price-line .was{text-decoration:line-through;opacity:.7;font-size:12px}
+.best-line{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:2px}
+.best-line .best-label{font-size:11.5px;font-weight:800;padding:3px 7px;border-radius:6px;background:var(--best-badge-bg);color:var(--best-badge-ink)}
+.best-line .best-price{font-size:19px;font-weight:800;letter-spacing:-.02em;color:var(--best-ink)}
+.best-line .best-mall{font-size:12px;font-weight:700;color:var(--best-ink)}
+.wish-meta{font-size:12px;color:var(--ink2);background:var(--chip);border-radius:8px;padding:4px 8px;margin-top:2px}
+
+.mall-list{display:flex;flex-direction:column;border-top:1px solid var(--line)}
+.mline{padding:8px 10px 9px;display:flex;flex-direction:column;gap:3px;border-top:1px solid var(--line);background:var(--card)}
+.mall-list .mline:first-child{border-top:0}
+.mline.best{background:var(--best-bg);box-shadow:inset 3px 0 0 var(--best-line)}
+.mline.so{opacity:.6}
+.mline-head{display:flex;flex-wrap:wrap;align-items:center;gap:5px}
+.mline-price{margin-left:auto;font-size:15.5px;font-weight:800;white-space:nowrap;display:inline-flex;align-items:baseline;gap:4px}
+.mline-price .deal{color:var(--deal)}
+.mline-price .was{text-decoration:line-through;opacity:.65;font-size:11.5px;font-weight:600}
+.mline-go{background:var(--brand);color:#fff;text-decoration:none;border-radius:8px;padding:4px 9px;font-size:12px;font-weight:700;white-space:nowrap}
+.mline-sub{font-size:12px;color:var(--ink2)}
+.mline-name{font-size:11.5px;color:var(--ink2);line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+@media (max-width:420px){
+  .mline-price{margin-left:0}
+  .mline-go{margin-left:auto}
+}
 .chips{display:flex;flex-wrap:wrap;gap:4px}
 .chip{font-size:11.5px;padding:2px 7px;border-radius:6px;background:var(--chip);color:var(--ink2);font-weight:600}
 .chip.ship{color:#0f7a4a;background:var(--ok-bg)}
@@ -102,11 +130,12 @@ select.ctl{appearance:none;-webkit-appearance:none;border:1px solid var(--line);
 .chip.opt{color:#8a4b0f;background:var(--warn-bg)}
 .chip.disc{color:var(--deal);background:var(--deal-bg)}
 .chip.nosize{color:var(--warn);background:var(--warn-bg)}
-.sizes{font-size:12px;color:var(--ink2);line-height:1.5}
+.sizes{font-size:11.5px;color:var(--ink2);line-height:1.5;word-break:break-word}
 .sizes s{color:var(--muted);opacity:.8}
 .sizes .hit{background:var(--brand);color:#fff;border-radius:4px;padding:0 3px;font-weight:700}
-.card .actions{display:flex;gap:6px;margin-top:2px}
-.btn-wish{border:1px solid var(--line);background:var(--card);color:var(--ink2);border-radius:9px;padding:7px 11px;font-size:12.5px;font-weight:700}
+.g-foot{display:flex;align-items:center;gap:8px;padding:7px 10px;border-top:1px solid var(--line);background:var(--card)}
+.g-foot-note{font-size:11px;color:var(--muted);margin-left:auto;text-align:right}
+.btn-wish{border:1px solid var(--line);background:var(--card);color:var(--ink2);border-radius:9px;padding:6px 10px;font-size:12.5px;font-weight:700}
 .btn-wish.on{background:var(--deal-bg);border-color:var(--deal);color:var(--deal)}
 .btn-go{margin-left:auto;background:var(--brand);color:#fff;text-decoration:none;border-radius:9px;padding:7px 12px;font-size:12.5px;font-weight:700}
 .wish-delta{font-size:12px;font-weight:700}
@@ -146,7 +175,7 @@ footer{margin-top:26px;font-size:11.5px;color:var(--muted);line-height:1.6;text-
 <header class="top">
   <div class="wrap">
     <h1>⚾ 야구용품 최저가 비교</h1>
-    <div class="sub">짱베이스볼 · 야구메타 · 스타디움샵 3곳의 야구화·배팅장갑 가격을 배송비까지 포함해 비교해요</div>
+    <div class="sub">짱베이스볼 · 야구메타 · 스타디움샵 3곳의 야구화·배팅장갑을 같은 상품(모델)끼리 묶어 몰별 가격을 비교해요</div>
     <div class="updated" id="updated"><span>불러오는 중…</span></div>
     <div class="mall-badges" id="mallBadges"></div>
     <div class="actions-top">
@@ -166,7 +195,8 @@ footer{margin-top:26px;font-size:11.5px;color:var(--muted);line-height:1.6;text-
     <div class="toolbar" id="toolbar">
       <div class="tool-row">
         <select class="ctl" id="selSort" aria-label="정렬">
-          <option value="total">배송비 포함 최저가순</option>
+          <option value="compare">비교 많은 순 (2개 이상 몰 우선)</option>
+          <option value="total">최저가순 (배송비 포함)</option>
           <option value="price">상품가 낮은순</option>
         </select>
         <select class="ctl" id="selBrand" aria-label="브랜드 필터">
@@ -187,7 +217,7 @@ footer{margin-top:26px;font-size:11.5px;color:var(--muted);line-height:1.6;text-
 </div>
 
 <footer>
-  가격은 각 쇼핑몰 상품 페이지 기준이며 실제 결제 금액은 옵션·배송지에 따라 달라질 수 있어요.<br>
+  카드 1개 = 같은 상품(모델) 1개예요. 몰별 가격은 각 쇼핑몰 상품 페이지 기준이며 실제 결제 금액은 옵션·배송지에 따라 달라질 수 있어요.<br>
   자동 수집: 매일 07:37 KST (예비 08:17) · 데이터는 GitHub 저장소 <span id="repoName">iambeck12-dot/baseball_gear_compare</span>에 저장 · 개인용
 </footer>
 
@@ -243,6 +273,7 @@ footer{margin-top:26px;font-size:11.5px;color:var(--muted);line-height:1.6;text-
     wishlist: 'gear:wishlist',
     prefs: 'gear:prefs',
   };
+  const SORTS = ['compare', 'total', 'price'];
   const $ = (id) => document.getElementById(id);
   const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const fmt = (n) => (n == null || isNaN(n)) ? '-' : Number(n).toLocaleString('ko-KR') + '원';
@@ -278,8 +309,10 @@ footer{margin-top:26px;font-size:11.5px;color:var(--muted);line-height:1.6;text-
   const state = {
     gear: null,
     status: null,
+    groups: [],
+    groupById: new Map(),
     tab: '야구화',
-    sort: 'total',
+    sort: 'compare',
     brand: '',
     onlyDeal: false,
     hideSoldout: true,
@@ -296,7 +329,7 @@ footer{margin-top:26px;font-size:11.5px;color:var(--muted);line-height:1.6;text-
     try { state.wishlist = JSON.parse(localStorage.getItem(KEYS.wishlist) || '{}') || {}; } catch (e) { state.wishlist = {}; }
     try { state.prefs = JSON.parse(localStorage.getItem(KEYS.prefs) || '{}') || {}; } catch (e) { state.prefs = {}; }
     if (state.prefs.tab) state.tab = state.prefs.tab;
-    if (state.prefs.sort) state.sort = state.prefs.sort;
+    if (SORTS.includes(state.prefs.sort)) state.sort = state.prefs.sort;
     if (typeof state.prefs.brand === 'string') state.brand = state.prefs.brand;
     if (typeof state.prefs.onlyDeal === 'boolean') state.onlyDeal = state.prefs.onlyDeal;
     if (typeof state.prefs.hideSoldout === 'boolean') state.hideSoldout = state.prefs.hideSoldout;
@@ -331,6 +364,8 @@ footer{margin-top:26px;font-size:11.5px;color:var(--muted);line-height:1.6;text-
       try { status = sRes.ok ? await sRes.json() : null; } catch (e) {}
       state.gear = gear;
       state.status = status;
+      prepareGroups();
+      migrateWishlist();
       if (manual) toast('최신 데이터를 다시 불러왔어요');
     } catch (e) {
       state.loadError = e.message || String(e);
@@ -402,9 +437,83 @@ footer{margin-top:26px;font-size:11.5px;color:var(--muted);line-height:1.6;text-
     return opts.some(o => optionMatches(it.category, o, state.profile));
   }
 
-  function priceText(it) {
-    // 상품가 + 배송비 = 최종 예상가
-    return `${fmt(it.price)} + 배송비 ${it.shipping_fee === 0 ? '무료' : fmt(it.shipping_fee)} = ${fmt(it.total)}`;
+  // ---------------- groups (상품 1개 = 카드 1개) ----------------
+  function compareMember(a, b) {
+    const at = a.total == null ? 1e15 : a.total;
+    const bt = b.total == null ? 1e15 : b.total;
+    if (at !== bt) return at - bt;
+    const ap = a.price == null ? 1e15 : a.price;
+    const bp = b.price == null ? 1e15 : b.price;
+    if (ap !== bp) return ap - bp;
+    return String(a.mall_name).localeCompare(String(b.mall_name), 'ko');
+  }
+
+  function prepareGroups() {
+    const map = new Map();
+    allItems().forEach(it => {
+      const gid = it.group_id || it.id;
+      if (!map.has(gid)) map.set(gid, []);
+      map.get(gid).push(it);
+    });
+    const groups = [];
+    map.forEach((items, gid) => {
+      const members = items.slice().sort(compareMember);
+      const inStock = members.filter(m => !m.sold_out);
+      const pool = inStock.length ? inStock : members;
+      const best = pool[0];
+      const rep = pool.find(m => m.image) || members.find(m => m.image) || members[0];
+      const nameItem = members.reduce((acc, m) => (String(m.name || '').length > String(acc.name || '').length ? m : acc), members[0]);
+      const brands = [...new Set(members.map(m => m.brand_norm || m.brand || '기타'))];
+      const mallIds = [...new Set(members.map(m => m.mall))];
+      const mallNames = [...new Set(members.map(m => m.mall_name))];
+      groups.push({
+        id: gid,
+        items: members,
+        category: members[0].category,
+        category_key: members[0].category_key || catKeyOf(members[0].category),
+        brands,
+        brandLabel: brands.join(' / '),
+        brand: brands[0],
+        name: nameItem.name,
+        nameItem,
+        image: rep.image,
+        mallCount: mallIds.length,
+        malls: mallIds,
+        mallNames,
+        best,
+        bestTotal: best.total,
+        bestPrice: best.price,
+        bestMallName: best.mall_name,
+        allSoldOut: !inStock.length,
+      });
+    });
+    state.groups = groups;
+    state.groupById = new Map(groups.map(g => [g.id, g]));
+  }
+
+  // 예전 버전의 찜(상품 id 기준)을 새 그룹 id 기준으로 옮긴다.
+  function migrateWishlist() {
+    if (!state.groups.length) return;
+    const itemToGroup = new Map(allItems().map(it => [it.id, it.group_id || it.id]));
+    let changed = false;
+    Object.keys(state.wishlist).forEach(k => {
+      if (state.groupById.has(k)) return;
+      const gid = itemToGroup.get(k);
+      if (gid && gid !== k) {
+        if (!state.wishlist[gid]) state.wishlist[gid] = state.wishlist[k];
+        delete state.wishlist[k];
+        changed = true;
+      }
+    });
+    if (changed) saveWishlist();
+  }
+
+  function brandList(catLabel) {
+    const set = new Map();
+    state.groups.filter(g => g.category === catLabel).forEach(g => {
+      g.brands.forEach(b => set.set(b, (set.get(b) || 0) + 1));
+    });
+    return [...set.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], 'ko'));
   }
 
   // ---------------- render: header ----------------
@@ -452,9 +561,8 @@ footer{margin-top:26px;font-size:11.5px;color:var(--muted);line-height:1.6;text-
 
   // ---------------- render: tabs & toolbar ----------------
   function renderTabs() {
-    const items = allItems();
     const counts = { '야구화': 0, '배팅장갑': 0, 'wish': Object.keys(state.wishlist).length };
-    items.forEach(it => { if (counts[it.category] != null) counts[it.category]++; });
+    state.groups.forEach(g => { if (counts[g.category] != null) counts[g.category]++; });
     document.querySelectorAll('#tabs .tab').forEach(btn => {
       const t = btn.dataset.tab;
       btn.classList.toggle('on', state.tab === t);
@@ -464,22 +572,14 @@ footer{margin-top:26px;font-size:11.5px;color:var(--muted);line-height:1.6;text-
     $('toolbar').style.display = state.tab === 'wish' ? 'none' : '';
   }
 
-  function brandList(catLabel) {
-    const set = new Map();
-    allItems().filter(it => it.category === catLabel).forEach(it => {
-      const b = it.brand || '기타';
-      set.set(b, (set.get(b) || 0) + 1);
-    });
-    return [...set.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], 'ko'));
-  }
-
   function renderToolbar() {
     if (state.tab === 'wish') return;
     $('selSort').value = state.sort;
     const brands = brandList(state.tab);
     const sel = $('selBrand');
     const cur = state.brand;
-    sel.innerHTML = `<option value="">전체 브랜드 (${allItems().filter(it => it.category === state.tab).length})</option>` +
+    const tabGroups = state.groups.filter(g => g.category === state.tab).length;
+    sel.innerHTML = `<option value="">전체 브랜드 (${tabGroups})</option>` +
       brands.map(([b, n]) => `<option value="${esc(b)}">${esc(b)} (${n})</option>`).join('');
     sel.value = brands.some(([b]) => b === cur) ? cur : '';
     if (sel.value !== cur) state.brand = '';
@@ -502,23 +602,53 @@ footer{margin-top:26px;font-size:11.5px;color:var(--muted);line-height:1.6;text-
     }
   }
 
-  // ---------------- render: items ----------------
-  function filteredItems() {
-    let items = allItems().filter(it => it.category === state.tab);
-    if (state.hideSoldout) items = items.filter(it => !it.sold_out);
-    if (state.onlyDeal) items = items.filter(it => it.is_deal);
-    if (state.brand) items = items.filter(it => (it.brand || '기타') === state.brand);
-    if (state.sizeOnly) items = items.filter(sizeMatchItem);
+  // ---------------- render: groups ----------------
+  function visibleMembersOf(g) {
+    let arr = g.items;
+    if (state.hideSoldout) arr = arr.filter(m => !m.sold_out);
+    return arr;
+  }
 
-    const key = state.sort === 'price' ? 'price' : 'total';
-    items.sort((a, b) => {
-      if (!!a.sold_out !== !!b.sold_out) return a.sold_out ? 1 : -1;
-      const av = a[key] == null ? 1e15 : a[key];
-      const bv = b[key] == null ? 1e15 : b[key];
-      if (av !== bv) return av - bv;
-      return String(a.name).localeCompare(String(b.name), 'ko');
+  function filteredGroups() {
+    const active = sizeFilterActive(state.tab);
+    let rows = [];
+    state.groups.forEach(g => {
+      if (g.category !== state.tab) return;
+      let members = visibleMembersOf(g);
+      if (!members.length) return;
+      if (state.onlyDeal && !members.some(m => m.is_deal)) return;
+      if (state.brand && !g.brands.includes(state.brand)) return;
+      if (active && !members.some(m => sizeMatchItem(m))) return;
+      rows.push({ g, members });
     });
-    return items;
+
+    const byName = (a, b) => String(a.g.name).localeCompare(String(b.g.name), 'ko');
+    const totalCmp = (a, b) => {
+      if (a.g.allSoldOut !== b.g.allSoldOut) return a.g.allSoldOut ? 1 : -1;
+      const av = a.g.bestTotal == null ? 1e15 : a.g.bestTotal;
+      const bv = b.g.bestTotal == null ? 1e15 : b.g.bestTotal;
+      return av - bv;
+    };
+    const priceCmp = (a, b) => {
+      if (a.g.allSoldOut !== b.g.allSoldOut) return a.g.allSoldOut ? 1 : -1;
+      const av = a.g.bestPrice == null ? 1e15 : a.g.bestPrice;
+      const bv = b.g.bestPrice == null ? 1e15 : b.g.bestPrice;
+      return av - bv;
+    };
+    if (state.sort === 'compare') {
+      rows.sort((a, b) => {
+        const am = a.g.mallCount >= 2 ? 1 : 0;
+        const bm = b.g.mallCount >= 2 ? 1 : 0;
+        if (am !== bm) return bm - am;
+        if (a.g.mallCount !== b.g.mallCount) return b.g.mallCount - a.g.mallCount;
+        return totalCmp(a, b) || byName(a, b);
+      });
+    } else if (state.sort === 'price') {
+      rows.sort((a, b) => priceCmp(a, b) || byName(a, b));
+    } else {
+      rows.sort((a, b) => totalCmp(a, b) || byName(a, b));
+    }
+    return rows;
   }
 
   function dealBadge(it) {
@@ -527,17 +657,19 @@ footer{margin-top:26px;font-size:11.5px;color:var(--muted);line-height:1.6;text-
     return `<span class="badge deal">특가 ↓${fmt(d)} (${it.drop_pct}%)</span>`;
   }
 
-  function optionChips(it) {
+  function rowChips(it) {
     const chips = [];
-    if (it.shipping_note) chips.push(`<span class="chip ship">🚚 ${esc(it.shipping_note)}</span>`);
     if (it.has_option_surcharge) {
-      const groups = (it.extra_options || []).map(g => `${g.group} +${Number(g.min_price || 0).toLocaleString('ko-KR')}원`).join(', ');
+      const groups = (it.extra_options || []).map(x => `${x.group} +${Number(x.min_price || 0).toLocaleString('ko-KR')}원`).join(', ');
       chips.push(`<span class="chip opt" title="${esc(groups || '옵션 선택 시 추가금')}">옵션 추가금 +${Number(it.option_surcharge_min || 0).toLocaleString('ko-KR')}원~</span>`);
     }
     if (it.discount_pct > 0 && it.list_price > it.price) {
       chips.push(`<span class="chip disc">정가 ${fmt(it.list_price)} · ${it.discount_pct}% 할인</span>`);
     }
-    if (it.is_lowest) chips.push('<span class="badge low">역대 최저</span>');
+    if (it.shipping_note) chips.push(`<span class="chip ship">🚚 ${esc(it.shipping_note)}</span>`);
+    if (sizeFilterActive(it.category) && (it.options || []).length && !sizeMatchItem(it)) {
+      chips.push('<span class="chip nosize">📏 내 사이즈 없음</span>');
+    }
     return chips.join('');
   }
 
@@ -560,36 +692,66 @@ footer{margin-top:26px;font-size:11.5px;color:var(--muted);line-height:1.6;text-
     return `<div class="sizes">${html}</div>`;
   }
 
-  function cardHtml(it) {
-    const wished = !!state.wishlist[it.id];
-    const img = it.image
-      ? `<img loading="lazy" src="${esc(it.image)}" alt="" onerror="this.style.display='none';this.nextElementSibling&&(this.nextElementSibling.style.display='block')"><span class="noimg" style="display:none">⚾</span>`
+  function mallRowHtml(it, best) {
+    const isBest = !!best && it.id === best.id && !it.sold_out;
+    const chips = rowChips(it);
+    return `<div class="mline${isBest ? ' best' : ''}${it.sold_out ? ' so' : ''}" data-id="${esc(it.id)}">
+      <div class="mline-head">
+        <span class="badge mall mall-${esc(it.mall)}">${esc(it.mall_name)}</span>
+        ${isBest ? '<span class="badge best">최저가</span>' : ''}
+        ${dealBadge(it)}
+        ${it.is_lowest ? '<span class="badge low">역대 최저</span>' : ''}
+        ${it.sold_out ? '<span class="badge soldout">품절</span>' : ''}
+        ${it.stale ? '<span class="badge stale">이전 수집</span>' : ''}
+        <span class="mline-price">${it.list_price > it.price ? `<span class="was">${fmt(it.list_price)}</span>` : ''}<strong class="${it.is_deal ? 'deal' : ''}">${fmt(it.total)}</strong></span>
+        <a class="mline-go" href="${esc(it.url)}" target="_blank" rel="noopener">보러가기 ↗</a>
+      </div>
+      <div class="mline-sub">상품가 ${fmt(it.price)} + 배송비 ${it.shipping_fee === 0 ? '무료' : fmt(it.shipping_fee)}</div>
+      <div class="mline-name">${esc(it.name)}</div>
+      ${chips ? `<div class="chips">${chips}</div>` : ''}
+      ${sizesHtml(it)}
+    </div>`;
+  }
+
+  function groupCardHtml(g, members, extraMeta) {
+    const wished = !!state.wishlist[g.id];
+    const img = g.image
+      ? `<img loading="lazy" src="${esc(g.image)}" alt="" onerror="this.style.display='none';this.nextElementSibling&&(this.nextElementSibling.style.display='block')"><span class="noimg" style="display:none">⚾</span>`
       : `<span class="noimg">⚾</span>`;
-    const soldCls = it.sold_out ? ' soldout' : '';
-    const sizeText = (it.options || []).length ? '' : (state.sizeOnly ? ' <span class="chip nosize">사이즈 확인 필요</span>' : '');
-    return `<article class="card${soldCls}" data-id="${esc(it.id)}">
-      <div class="thumb">${img}</div>
-      <div class="body">
-        <div class="row">
-          <span class="badge mall mall-${esc(it.mall)}">${esc(it.mall_name)}</span>
-          ${dealBadge(it)}
-          ${it.is_lowest ? '<span class="badge low">역대 최저</span>' : ''}
-          ${it.sold_out ? '<span class="badge soldout">품절</span>' : ''}
-          ${it.stale ? '<span class="badge stale">이전 수집 데이터</span>' : ''}
+    const inStock = members.filter(m => !m.sold_out);
+    const best = inStock.length ? inStock.slice().sort(compareMember)[0] : null;
+    const soldAll = !inStock.length;
+    const multi = g.mallCount >= 2;
+    const cmpBadge = multi
+      ? `<span class="badge cmpc multi">${g.mallCount}개 몰 비교</span>`
+      : '<span class="badge cmpc single">1개 몰</span>';
+    const dealCount = members.filter(m => m.is_deal).length;
+    const staleAll = members.every(m => m.stale);
+    const headBest = soldAll
+      ? '<div class="best-line"><span class="badge soldout">품절</span></div>'
+      : `<div class="best-line"><span class="best-label">최저가</span><strong class="best-price">${fmt(best.total)}</strong><span class="badge mall mall-${esc(best.mall)}">${esc(best.mall_name)}</span></div>`;
+    const link = (best || g.best).url;
+    return `<article class="card gcard${soldAll ? ' soldout' : ''}${multi ? ' multi' : ''}" data-gid="${esc(g.id)}">
+      <div class="g-top">
+        <div class="thumb">${img}</div>
+        <div class="g-main">
+          <div class="row">
+            ${cmpBadge}
+            ${dealCount ? `<span class="badge deal">🔥 특가 ${dealCount}</span>` : ''}
+            ${staleAll ? '<span class="badge stale">이전 수집 데이터</span>' : ''}
+          </div>
+          <a class="name" href="${esc(link)}" target="_blank" rel="noopener">${esc(g.name)}</a>
+          <div class="meta">${esc(g.brandLabel)} · ${esc(g.category)}</div>
+          ${headBest}
+          ${extraMeta || ''}
         </div>
-        <a class="name" href="${esc(it.url)}" target="_blank" rel="noopener">${esc(it.name)}</a>
-        <div class="meta">${esc(it.brand || '기타')} · ${esc(it.category)}${it.stale && it.collected_at ? ' · 수집 ' + esc(fmtKst(it.collected_at)) : ''}</div>
-        <div class="price-line">
-          ${it.list_price > it.price ? `<span class="was">${fmt(it.list_price)}</span>` : ''}
-          <span>상품가 ${fmt(it.price)}</span><span>+ 배송비 ${it.shipping_fee === 0 ? '무료' : fmt(it.shipping_fee)}</span>
-          <span>=</span><strong class="final${it.is_deal ? ' deal' : ''}">${fmt(it.total)}</strong>
-        </div>
-        <div class="chips">${optionChips(it)}</div>
-        ${sizesHtml(it)}
-        <div class="actions">
-          <button class="btn-wish${wished ? ' on' : ''}" type="button" data-wish="${esc(it.id)}">${wished ? '❤️ 찜함' : '🤍 찜'}</button>
-          <a class="btn-go" href="${esc(it.url)}" target="_blank" rel="noopener">상품 보러가기 ↗</a>
-        </div>
+      </div>
+      <div class="mall-list">
+        ${members.map(m => mallRowHtml(m, best)).join('')}
+      </div>
+      <div class="g-foot">
+        <button class="btn-wish${wished ? ' on' : ''}" type="button" data-wish="${esc(g.id)}">${wished ? '❤️ 찜함' : '🤍 찜'}</button>
+        <span class="g-foot-note">상품가 + 배송비(1개 기준) = 최종 예상가</span>
       </div>
     </article>`;
   }
@@ -607,58 +769,63 @@ footer{margin-top:26px;font-size:11.5px;color:var(--muted);line-height:1.6;text-
       renderWishlist(list);
       return;
     }
-    const items = filteredItems();
-    const totalInCat = allItems().filter(it => it.category === state.tab).length;
-    const deals = items.filter(it => it.is_deal).length;
-    countLine.textContent = `${state.tab} ${items.length}개 표시 / 전체 ${totalInCat}개` + (deals ? ` · 특가 ${deals}개` : '') +
-      (sizeFilterActive(state.tab) ? ' · 내 사이즈 맞춤' : '');
-    if (!items.length) {
+    const rows = filteredGroups();
+    const tabGroups = state.groups.filter(g => g.category === state.tab);
+    const multiInTab = tabGroups.filter(g => g.mallCount >= 2).length;
+    const deals = rows.filter(r => r.members.some(m => m.is_deal)).length;
+    countLine.textContent = `${state.tab} ${rows.length}개 상품 표시 / 전체 ${tabGroups.length}개 · 2개 이상 몰 비교 ${multiInTab}개` +
+      (deals ? ` · 특가 ${deals}개` : '') + (sizeFilterActive(state.tab) ? ' · 내 사이즈 맞춤' : '');
+    if (!rows.length) {
       const msg = state.onlyDeal ? '직전 수집 대비 가격이 내려간 특가 상품이 없어요. (첫 수집 다음 날부터 표시돼요)' :
         state.sizeOnly ? '설정한 사이즈의 옵션이 있는 상품이 없어요. ⚙ 사이즈 설정에서 사이즈를 확인해 주세요.' :
         '조건에 맞는 상품이 없어요. 필터를 풀어 보세요.';
       list.innerHTML = `<div class="empty"><strong>표시할 상품이 없어요</strong>${esc(msg)}</div>`;
       return;
     }
-    list.innerHTML = items.map(cardHtml).join('');
+    list.innerHTML = rows.map(r => groupCardHtml(r.g, r.members, '')).join('');
   }
 
   function renderWishlist(list) {
-    const ids = Object.keys(state.wishlist).sort((a, b) =>
-      String(state.wishlist[b].added_at || '').localeCompare(String(state.wishlist[a].added_at || '')));
-    if (!ids.length) {
-      list.innerHTML = `<div class="empty"><strong>찜한 상품이 없어요</strong>상품 카드의 🤍 찜 버튼을 누르면 여기에 모여요. 찜한 뒤 가격이 내려가면 변화도 보여줘요.</div>`;
+    const entries = Object.entries(state.wishlist).sort((a, b) =>
+      String(b[1].added_at || '').localeCompare(String(a[1].added_at || '')));
+    if (!entries.length) {
+      list.innerHTML = `<div class="empty"><strong>찜한 상품이 없어요</strong>상품 카드의 🤍 찜 버튼을 누르면 여기에 모여요. 찜한 뒤 최저가가 내려가면 변화도 보여줘요.</div>`;
       return;
     }
-    list.innerHTML = ids.map(id => {
-      const w = state.wishlist[id];
-      const it = itemById(id);
-      if (!it) {
-        return `<article class="card soldout">
-          <div class="thumb"><span class="noimg">⚾</span></div>
-          <div class="body">
-            <div class="row"><span class="badge mall">${esc(w.mall_name || '')}</span><span class="badge stale">목록에 없음</span></div>
-            <a class="name" href="${esc(w.url || '#')}" target="_blank" rel="noopener">${esc(w.name || id)}</a>
-            <div class="meta">${esc(w.category || '')} · 이번 수집 목록에 없어요 (품절·판매 종료 가능)</div>
-            <div class="actions"><button class="btn-wish on" type="button" data-wish="${esc(id)}">❤️ 찜함</button>${w.url ? `<a class="btn-go" href="${esc(w.url)}" target="_blank" rel="noopener">상품 보러가기 ↗</a>` : ''}</div>
+    list.innerHTML = entries.map(([gid, w]) => {
+      let g = state.groupById.get(gid);
+      if (!g) {
+        const it = itemById(gid);
+        if (it) g = state.groupById.get(it.group_id || it.id);
+      }
+      if (!g) {
+        return `<article class="card gcard">
+          <div class="g-top">
+            <div class="thumb"><span class="noimg">⚾</span></div>
+            <div class="g-main">
+              <div class="row"><span class="badge stale">목록에 없음</span></div>
+              <a class="name" href="${esc(w.url || '#')}" target="_blank" rel="noopener">${esc(w.name || gid)}</a>
+              <div class="meta">${esc(w.category || '')} · 이번 수집 목록에 없어요 (품절·판매 종료 가능)</div>
+            </div>
+          </div>
+          <div class="g-foot">
+            <button class="btn-wish on" type="button" data-wish="${esc(gid)}">❤️ 찜함</button>
+            ${w.url ? `<a class="btn-go" href="${esc(w.url)}" target="_blank" rel="noopener">상품 보러가기 ↗</a>` : ''}
           </div>
         </article>`;
       }
       let delta = '';
-      if (w.added_total && it.total != null) {
-        const diff = it.total - w.added_total;
-        if (diff < 0) delta = `<span class="wish-delta down">찜한 뒤 ↓${fmt(-diff)} (${(Math.abs(diff) / w.added_total * 100).toFixed(1)}%)</span>`;
-        else if (diff > 0) delta = `<span class="wish-delta up">찜한 뒤 ↑${fmt(diff)}</span>`;
+      const addedTotal = w.added_total;
+      if (addedTotal && g.bestTotal != null) {
+        const diff = g.bestTotal - addedTotal;
+        if (diff < 0) delta = `<span class="wish-delta down">최저가 ↓${fmt(-diff)} (${(Math.abs(diff) / addedTotal * 100).toFixed(1)}%)</span>`;
+        else if (diff > 0) delta = `<span class="wish-delta up">최저가 ↑${fmt(diff)}</span>`;
         else delta = `<span class="wish-delta up">찜한 뒤 변동 없음</span>`;
       }
       const wishedAt = w.added_at ? ` · ${fmtKst(w.added_at)} 찜` : '';
-      return cardHtmlWithExtra(it, `<div class="meta">찜한 가격 ${fmt(w.added_total)}${wishedAt} ${delta}</div>`);
+      const extra = `<div class="wish-meta">찜한 가격 ${fmt(addedTotal)}${wishedAt} ${delta}</div>`;
+      return groupCardHtml(g, g.items, extra);
     }).join('');
-  }
-
-  function cardHtmlWithExtra(it, extraMeta) {
-    let html = cardHtml(it);
-    // 메타 줄 바로 뒤에 찜 정보 삽입
-    return html.replace('</div>\n        <div class="price-line">', `</div>${extraMeta ? '\n        ' + extraMeta : ''}\n        <div class="price-line">`);
   }
 
   function renderAll() {
@@ -709,21 +876,21 @@ footer{margin-top:26px;font-size:11.5px;color:var(--muted);line-height:1.6;text-
   });
   $('btnSettings').addEventListener('click', openModal);
 
-  // wish toggle (이벤트 위임)
+  // wish toggle (이벤트 위임) - 찜 단위는 상품(그룹) 카드
   $('list').addEventListener('click', (e) => {
     const btn = e.target.closest('[data-wish]');
     if (!btn) return;
-    const id = btn.getAttribute('data-wish');
-    if (state.wishlist[id]) {
-      delete state.wishlist[id];
+    const gid = btn.getAttribute('data-wish');
+    if (state.wishlist[gid]) {
+      delete state.wishlist[gid];
       toast('찜 목록에서 뺐어요');
     } else {
-      const it = itemById(id);
-      state.wishlist[id] = {
-        added_total: it ? it.total : null,
+      const g = state.groupById.get(gid);
+      state.wishlist[gid] = {
+        added_total: g ? g.bestTotal : null,
         added_at: new Date().toISOString(),
-        name: it ? it.name : '', category: it ? it.category : '',
-        mall_name: it ? it.mall_name : '', url: it ? it.url : '',
+        name: g ? g.name : '', category: g ? g.category : '', category_key: g ? g.category_key : '',
+        brands: g ? g.brands : [], mall_name: g ? g.bestMallName : '', url: g ? g.best.url : '',
       };
       toast('찜 목록에 담았어요');
     }
@@ -802,11 +969,12 @@ footer{margin-top:26px;font-size:11.5px;color:var(--muted);line-height:1.6;text-
         }
         if (data.wishlist && typeof data.wishlist === 'object') {
           state.wishlist = data.wishlist; saveWishlist();
+          migrateWishlist();
         }
         if (data.prefs && typeof data.prefs === 'object') {
           const p = data.prefs;
           if (p.tab) state.tab = p.tab;
-          if (p.sort) state.sort = p.sort;
+          if (SORTS.includes(p.sort)) state.sort = p.sort;
           if (typeof p.brand === 'string') state.brand = p.brand;
           if (typeof p.onlyDeal === 'boolean') state.onlyDeal = p.onlyDeal;
           if (typeof p.hideSoldout === 'boolean') state.hideSoldout = p.hideSoldout;
@@ -826,6 +994,7 @@ footer{margin-top:26px;font-size:11.5px;color:var(--muted);line-height:1.6;text-
 
   // ---------------- start ----------------
   loadStore();
+  prepareGroups();
   renderAll();
   loadData(false);
 })();
