@@ -1,213 +1,74 @@
 {
   "version": 1,
   "date": "2026-12-21",
-  "updated_at": "2026-12-21T18:05:46+09:00",
-  "attempted_at": "2026-12-21T18:05:46+09:00",
-  "all_ok": true,
+  "updated_at": "2026-12-21T19:07:25+09:00",
+  "attempted_at": "2026-12-21T19:07:25+09:00",
+  "all_ok": false,
   "any_success": true,
-  "any_failure": false,
+  "any_failure": true,
   "preserved_items": 0,
-  "total_items": 450,
-  "request_count": 474,
+  "total_items": 491,
+  "request_count": 612,
   "malls": {
     "jjangbaseball": {
       "name": "짱베이스볼",
       "url": "https://www.jjangbaseball.com",
+      "type": "godomall",
       "ok": true,
       "partial": false,
-      "count": 150,
+      "count": 123,
       "categories": {
         "야구화": {
           "ok": true,
-          "count": 40,
+          "count": 20,
           "error": null,
           "meta": {
-            "pages_fetched": 2,
-            "raw_found": 80,
-            "irrelevant_filtered": 11,
-            "fallback_unfiltered": false,
-            "detail_failed": 0,
-            "search_keywords": [
-              "야구화"
-            ],
-            "search_limits": [
-              40
-            ]
-          },
-          "collected_at": "2026-12-21T18:05:46+09:00"
-        },
-        "배팅장갑": {
-          "ok": true,
-          "count": 40,
-          "error": null,
-          "meta": {
+            "type": "godomall",
+            "popular_supported": true,
             "pages_fetched": 1,
             "raw_found": 40,
-            "irrelevant_filtered": 0,
-            "fallback_unfiltered": false,
-            "detail_failed": 0,
-            "search_keywords": [
-              "배팅장갑"
-            ],
-            "search_limits": [
-              40
-            ]
-          },
-          "collected_at": "2026-12-21T18:05:46+09:00"
-        },
-        "글러브": {
-          "ok": true,
-          "count": 70,
-          "error": null,
-          "meta": {
-            "pages_fetched": 2,
-            "raw_found": 80,
-            "irrelevant_filtered": 5,
-            "fallback_unfiltered": false,
-            "detail_failed": 0,
-            "search_keywords": [
-              "유소년 글러브",
-              "글러브"
-            ],
-            "search_limits": [
-              40,
-              30
-            ]
-          },
-          "collected_at": "2026-12-21T18:05:46+09:00"
-        }
-      },
-      "collected_at": "2026-12-21T18:05:46+09:00",
-      "last_success_at": "2026-12-21T18:05:46+09:00",
-      "last_attempt_at": "2026-12-21T18:05:46+09:00",
-      "error": null,
-      "duration_sec": 259.3
-    },
-    "baseballmeta": {
-      "name": "야구메타",
-      "url": "https://baseballmeta.com",
-      "ok": true,
-      "partial": false,
-      "count": 150,
-      "categories": {
-        "야구화": {
-          "ok": true,
-          "count": 40,
-          "error": null,
-          "meta": {
-            "pages_fetched": 3,
-            "raw_found": 60,
-            "irrelevant_filtered": 7,
+            "irrelevant_filtered": 4,
             "fallback_unfiltered": false,
             "detail_failed": 0,
             "search_keywords": [
               "야구화"
             ],
             "search_limits": [
-              40
+              20
             ]
           },
-          "collected_at": "2026-12-21T18:05:46+09:00"
+          "collected_at": "2026-12-21T19:07:25+09:00"
         },
         "배팅장갑": {
           "ok": true,
-          "count": 40,
+          "count": 20,
           "error": null,
           "meta": {
-            "pages_fetched": 2,
+            "type": "godomall",
+            "popular_supported": true,
+            "pages_fetched": 1,
             "raw_found": 40,
-            "irrelevant_filtered": 0,
+            "irrelevant_filtered": 6,
             "fallback_unfiltered": false,
             "detail_failed": 0,
             "search_keywords": [
               "배팅장갑"
             ],
             "search_limits": [
-              40
+              20
             ]
           },
-          "collected_at": "2026-12-21T18:05:46+09:00"
+          "collected_at": "2026-12-21T19:07:25+09:00"
         },
         "글러브": {
           "ok": true,
-          "count": 70,
+          "count": 20,
           "error": null,
           "meta": {
-            "pages_fetched": 5,
-            "raw_found": 76,
-            "irrelevant_filtered": 0,
-            "fallback_unfiltered": false,
-            "detail_failed": 0,
-            "search_keywords": [
-              "유소년 글러브",
-              "글러브"
-            ],
-            "search_limits": [
-              40,
-              30
-            ]
-          },
-          "collected_at": "2026-12-21T18:05:46+09:00"
-        }
-      },
-      "collected_at": "2026-12-21T18:05:46+09:00",
-      "last_success_at": "2026-12-21T18:05:46+09:00",
-      "last_attempt_at": "2026-12-21T18:05:46+09:00",
-      "error": null,
-      "duration_sec": 292.4
-    },
-    "yagooshop": {
-      "name": "스타디움샵",
-      "url": "https://www.yagooshop.com",
-      "ok": true,
-      "partial": false,
-      "count": 150,
-      "categories": {
-        "야구화": {
-          "ok": true,
-          "count": 40,
-          "error": null,
-          "meta": {
-            "pages_fetched": 3,
-            "raw_found": 60,
-            "irrelevant_filtered": 1,
-            "fallback_unfiltered": false,
-            "detail_failed": 0,
-            "search_keywords": [
-              "야구화"
-            ],
-            "search_limits": [
-              40
-            ]
-          },
-          "collected_at": "2026-12-21T18:05:46+09:00"
-        },
-        "배팅장갑": {
-          "ok": true,
-          "count": 40,
-          "error": null,
-          "meta": {
-            "pages_fetched": 2,
+            "type": "godomall",
+            "popular_supported": true,
+            "pages_fetched": 1,
             "raw_found": 40,
-            "irrelevant_filtered": 0,
-            "fallback_unfiltered": false,
-            "detail_failed": 0,
-            "search_keywords": [
-              "배팅장갑"
-            ],
-            "search_limits": [
-              40
-            ]
-          },
-          "collected_at": "2026-12-21T18:05:46+09:00"
-        },
-        "글러브": {
-          "ok": true,
-          "count": 70,
-          "error": null,
-          "meta": {
-            "pages_fetched": 4,
-            "raw_found": 80,
             "irrelevant_filtered": 2,
             "fallback_unfiltered": false,
             "detail_failed": 0,
@@ -216,18 +77,757 @@
               "글러브"
             ],
             "search_limits": [
-              40,
-              30
+              10,
+              10
             ]
           },
-          "collected_at": "2026-12-21T18:05:46+09:00"
+          "collected_at": "2026-12-21T19:07:25+09:00"
+        },
+        "배트": {
+          "ok": true,
+          "count": 15,
+          "error": null,
+          "meta": {
+            "type": "godomall",
+            "popular_supported": true,
+            "pages_fetched": 2,
+            "raw_found": 80,
+            "irrelevant_filtered": 49,
+            "fallback_unfiltered": false,
+            "detail_failed": 0,
+            "search_keywords": [
+              "야구배트"
+            ],
+            "search_limits": [
+              15
+            ]
+          },
+          "collected_at": "2026-12-21T19:07:25+09:00"
+        },
+        "헬멧": {
+          "ok": true,
+          "count": 15,
+          "error": null,
+          "meta": {
+            "type": "godomall",
+            "popular_supported": true,
+            "pages_fetched": 1,
+            "raw_found": 40,
+            "irrelevant_filtered": 8,
+            "fallback_unfiltered": false,
+            "detail_failed": 0,
+            "search_keywords": [
+              "헬멧"
+            ],
+            "search_limits": [
+              15
+            ]
+          },
+          "collected_at": "2026-12-21T19:07:25+09:00"
+        },
+        "보호대": {
+          "ok": true,
+          "count": 15,
+          "error": null,
+          "meta": {
+            "type": "godomall",
+            "popular_supported": true,
+            "pages_fetched": 1,
+            "raw_found": 40,
+            "irrelevant_filtered": 11,
+            "fallback_unfiltered": false,
+            "detail_failed": 0,
+            "search_keywords": [
+              "보호대"
+            ],
+            "search_limits": [
+              15
+            ]
+          },
+          "collected_at": "2026-12-21T19:07:25+09:00"
+        },
+        "기타용품": {
+          "ok": true,
+          "count": 18,
+          "error": null,
+          "meta": {
+            "type": "godomall",
+            "popular_supported": true,
+            "pages_fetched": 1,
+            "raw_found": 40,
+            "irrelevant_filtered": 2,
+            "fallback_unfiltered": false,
+            "detail_failed": 0,
+            "search_keywords": [
+              "야구가방",
+              "야구유니폼",
+              "야구양말"
+            ],
+            "search_limits": [
+              8,
+              6,
+              4
+            ]
+          },
+          "collected_at": "2026-12-21T19:07:25+09:00"
         }
       },
-      "collected_at": "2026-12-21T18:05:46+09:00",
-      "last_success_at": "2026-12-21T18:05:46+09:00",
-      "last_attempt_at": "2026-12-21T18:05:46+09:00",
+      "collected_at": "2026-12-21T19:07:25+09:00",
+      "last_success_at": "2026-12-21T19:07:25+09:00",
+      "last_attempt_at": "2026-12-21T19:07:25+09:00",
       "error": null,
-      "duration_sec": 267.2
+      "duration_sec": 246.1
+    },
+    "baseballmeta": {
+      "name": "야구메타",
+      "url": "https://baseballmeta.com",
+      "type": "godomall",
+      "ok": true,
+      "partial": false,
+      "count": 121,
+      "categories": {
+        "야구화": {
+          "ok": true,
+          "count": 20,
+          "error": null,
+          "meta": {
+            "type": "godomall",
+            "popular_supported": true,
+            "pages_fetched": 2,
+            "raw_found": 40,
+            "irrelevant_filtered": 7,
+            "fallback_unfiltered": false,
+            "detail_failed": 0,
+            "search_keywords": [
+              "야구화"
+            ],
+            "search_limits": [
+              20
+            ]
+          },
+          "collected_at": "2026-12-21T19:07:25+09:00"
+        },
+        "배팅장갑": {
+          "ok": true,
+          "count": 20,
+          "error": null,
+          "meta": {
+            "type": "godomall",
+            "popular_supported": true,
+            "pages_fetched": 1,
+            "raw_found": 20,
+            "irrelevant_filtered": 0,
+            "fallback_unfiltered": false,
+            "detail_failed": 0,
+            "search_keywords": [
+              "배팅장갑"
+            ],
+            "search_limits": [
+              20
+            ]
+          },
+          "collected_at": "2026-12-21T19:07:25+09:00"
+        },
+        "글러브": {
+          "ok": true,
+          "count": 20,
+          "error": null,
+          "meta": {
+            "type": "godomall",
+            "popular_supported": true,
+            "pages_fetched": 1,
+            "raw_found": 20,
+            "irrelevant_filtered": 0,
+            "fallback_unfiltered": false,
+            "detail_failed": 0,
+            "search_keywords": [
+              "유소년 글러브",
+              "글러브"
+            ],
+            "search_limits": [
+              10,
+              10
+            ]
+          },
+          "collected_at": "2026-12-21T19:07:25+09:00"
+        },
+        "배트": {
+          "ok": true,
+          "count": 13,
+          "error": null,
+          "meta": {
+            "type": "godomall",
+            "popular_supported": true,
+            "pages_fetched": 2,
+            "raw_found": 13,
+            "irrelevant_filtered": 0,
+            "fallback_unfiltered": false,
+            "detail_failed": 0,
+            "search_keywords": [
+              "야구배트"
+            ],
+            "search_limits": [
+              15
+            ]
+          },
+          "collected_at": "2026-12-21T19:07:25+09:00"
+        },
+        "헬멧": {
+          "ok": true,
+          "count": 15,
+          "error": null,
+          "meta": {
+            "type": "godomall",
+            "popular_supported": true,
+            "pages_fetched": 1,
+            "raw_found": 20,
+            "irrelevant_filtered": 3,
+            "fallback_unfiltered": false,
+            "detail_failed": 0,
+            "search_keywords": [
+              "헬멧"
+            ],
+            "search_limits": [
+              15
+            ]
+          },
+          "collected_at": "2026-12-21T19:07:25+09:00"
+        },
+        "보호대": {
+          "ok": true,
+          "count": 15,
+          "error": null,
+          "meta": {
+            "type": "godomall",
+            "popular_supported": true,
+            "pages_fetched": 1,
+            "raw_found": 20,
+            "irrelevant_filtered": 2,
+            "fallback_unfiltered": false,
+            "detail_failed": 0,
+            "search_keywords": [
+              "보호대"
+            ],
+            "search_limits": [
+              15
+            ]
+          },
+          "collected_at": "2026-12-21T19:07:25+09:00"
+        },
+        "기타용품": {
+          "ok": true,
+          "count": 18,
+          "error": null,
+          "meta": {
+            "type": "godomall",
+            "popular_supported": true,
+            "pages_fetched": 3,
+            "raw_found": 20,
+            "irrelevant_filtered": 0,
+            "fallback_unfiltered": false,
+            "detail_failed": 0,
+            "search_keywords": [
+              "야구가방",
+              "야구유니폼",
+              "야구양말"
+            ],
+            "search_limits": [
+              8,
+              6,
+              4
+            ]
+          },
+          "collected_at": "2026-12-21T19:07:25+09:00"
+        }
+      },
+      "collected_at": "2026-12-21T19:07:25+09:00",
+      "last_success_at": "2026-12-21T19:07:25+09:00",
+      "last_attempt_at": "2026-12-21T19:07:25+09:00",
+      "error": null,
+      "duration_sec": 251.4
+    },
+    "yagooshop": {
+      "name": "스타디움샵",
+      "url": "https://www.yagooshop.com",
+      "type": "godomall",
+      "ok": true,
+      "partial": false,
+      "count": 123,
+      "categories": {
+        "야구화": {
+          "ok": true,
+          "count": 20,
+          "error": null,
+          "meta": {
+            "type": "godomall",
+            "popular_supported": true,
+            "pages_fetched": 2,
+            "raw_found": 40,
+            "irrelevant_filtered": 1,
+            "fallback_unfiltered": false,
+            "detail_failed": 0,
+            "search_keywords": [
+              "야구화"
+            ],
+            "search_limits": [
+              20
+            ]
+          },
+          "collected_at": "2026-12-21T19:07:25+09:00"
+        },
+        "배팅장갑": {
+          "ok": true,
+          "count": 20,
+          "error": null,
+          "meta": {
+            "type": "godomall",
+            "popular_supported": true,
+            "pages_fetched": 2,
+            "raw_found": 40,
+            "irrelevant_filtered": 1,
+            "fallback_unfiltered": false,
+            "detail_failed": 0,
+            "search_keywords": [
+              "배팅장갑"
+            ],
+            "search_limits": [
+              20
+            ]
+          },
+          "collected_at": "2026-12-21T19:07:25+09:00"
+        },
+        "글러브": {
+          "ok": true,
+          "count": 20,
+          "error": null,
+          "meta": {
+            "type": "godomall",
+            "popular_supported": true,
+            "pages_fetched": 1,
+            "raw_found": 20,
+            "irrelevant_filtered": 0,
+            "fallback_unfiltered": false,
+            "detail_failed": 0,
+            "search_keywords": [
+              "유소년 글러브",
+              "글러브"
+            ],
+            "search_limits": [
+              10,
+              10
+            ]
+          },
+          "collected_at": "2026-12-21T19:07:25+09:00"
+        },
+        "배트": {
+          "ok": true,
+          "count": 15,
+          "error": null,
+          "meta": {
+            "type": "godomall",
+            "popular_supported": true,
+            "pages_fetched": 2,
+            "raw_found": 40,
+            "irrelevant_filtered": 20,
+            "fallback_unfiltered": false,
+            "detail_failed": 0,
+            "search_keywords": [
+              "야구배트"
+            ],
+            "search_limits": [
+              15
+            ]
+          },
+          "collected_at": "2026-12-21T19:07:25+09:00"
+        },
+        "헬멧": {
+          "ok": true,
+          "count": 15,
+          "error": null,
+          "meta": {
+            "type": "godomall",
+            "popular_supported": true,
+            "pages_fetched": 1,
+            "raw_found": 20,
+            "irrelevant_filtered": 1,
+            "fallback_unfiltered": false,
+            "detail_failed": 0,
+            "search_keywords": [
+              "헬멧"
+            ],
+            "search_limits": [
+              15
+            ]
+          },
+          "collected_at": "2026-12-21T19:07:25+09:00"
+        },
+        "보호대": {
+          "ok": true,
+          "count": 15,
+          "error": null,
+          "meta": {
+            "type": "godomall",
+            "popular_supported": true,
+            "pages_fetched": 1,
+            "raw_found": 20,
+            "irrelevant_filtered": 0,
+            "fallback_unfiltered": false,
+            "detail_failed": 0,
+            "search_keywords": [
+              "보호대"
+            ],
+            "search_limits": [
+              15
+            ]
+          },
+          "collected_at": "2026-12-21T19:07:25+09:00"
+        },
+        "기타용품": {
+          "ok": true,
+          "count": 18,
+          "error": null,
+          "meta": {
+            "type": "godomall",
+            "popular_supported": true,
+            "pages_fetched": 1,
+            "raw_found": 20,
+            "irrelevant_filtered": 0,
+            "fallback_unfiltered": false,
+            "detail_failed": 0,
+            "search_keywords": [
+              "야구가방",
+              "야구유니폼",
+              "야구양말"
+            ],
+            "search_limits": [
+              8,
+              6,
+              4
+            ]
+          },
+          "collected_at": "2026-12-21T19:07:25+09:00"
+        }
+      },
+      "collected_at": "2026-12-21T19:07:25+09:00",
+      "last_success_at": "2026-12-21T19:07:25+09:00",
+      "last_attempt_at": "2026-12-21T19:07:25+09:00",
+      "error": null,
+      "duration_sec": 221.9
+    },
+    "yaguland": {
+      "name": "야구랜드",
+      "url": "https://m.yaguland.com",
+      "type": "cafe24_mobile",
+      "ok": true,
+      "partial": false,
+      "count": 123,
+      "categories": {
+        "야구화": {
+          "ok": true,
+          "count": 20,
+          "error": null,
+          "meta": {
+            "type": "cafe24_mobile",
+            "popular_supported": false,
+            "pages_fetched": 2,
+            "raw_found": 48,
+            "irrelevant_filtered": 17,
+            "fallback_unfiltered": false,
+            "detail_failed": 0,
+            "search_keywords": [
+              "야구화"
+            ],
+            "search_limits": [
+              20
+            ]
+          },
+          "collected_at": "2026-12-21T19:07:25+09:00"
+        },
+        "배팅장갑": {
+          "ok": true,
+          "count": 20,
+          "error": null,
+          "meta": {
+            "type": "cafe24_mobile",
+            "popular_supported": false,
+            "pages_fetched": 2,
+            "raw_found": 48,
+            "irrelevant_filtered": 19,
+            "fallback_unfiltered": false,
+            "detail_failed": 0,
+            "search_keywords": [
+              "배팅장갑"
+            ],
+            "search_limits": [
+              20
+            ]
+          },
+          "collected_at": "2026-12-21T19:07:25+09:00"
+        },
+        "글러브": {
+          "ok": true,
+          "count": 20,
+          "error": null,
+          "meta": {
+            "type": "cafe24_mobile",
+            "popular_supported": false,
+            "pages_fetched": 1,
+            "raw_found": 24,
+            "irrelevant_filtered": 3,
+            "fallback_unfiltered": false,
+            "detail_failed": 0,
+            "search_keywords": [
+              "유소년 글러브",
+              "글러브"
+            ],
+            "search_limits": [
+              10,
+              10
+            ]
+          },
+          "collected_at": "2026-12-21T19:07:25+09:00"
+        },
+        "배트": {
+          "ok": true,
+          "count": 15,
+          "error": null,
+          "meta": {
+            "type": "cafe24_mobile",
+            "popular_supported": false,
+            "pages_fetched": 2,
+            "raw_found": 48,
+            "irrelevant_filtered": 16,
+            "fallback_unfiltered": false,
+            "detail_failed": 0,
+            "search_keywords": [
+              "야구배트"
+            ],
+            "search_limits": [
+              15
+            ]
+          },
+          "collected_at": "2026-12-21T19:07:25+09:00"
+        },
+        "헬멧": {
+          "ok": true,
+          "count": 15,
+          "error": null,
+          "meta": {
+            "type": "cafe24_mobile",
+            "popular_supported": false,
+            "pages_fetched": 1,
+            "raw_found": 24,
+            "irrelevant_filtered": 7,
+            "fallback_unfiltered": false,
+            "detail_failed": 0,
+            "search_keywords": [
+              "헬멧"
+            ],
+            "search_limits": [
+              15
+            ]
+          },
+          "collected_at": "2026-12-21T19:07:25+09:00"
+        },
+        "보호대": {
+          "ok": true,
+          "count": 15,
+          "error": null,
+          "meta": {
+            "type": "cafe24_mobile",
+            "popular_supported": false,
+            "pages_fetched": 1,
+            "raw_found": 24,
+            "irrelevant_filtered": 7,
+            "fallback_unfiltered": false,
+            "detail_failed": 0,
+            "search_keywords": [
+              "보호대"
+            ],
+            "search_limits": [
+              15
+            ]
+          },
+          "collected_at": "2026-12-21T19:07:25+09:00"
+        },
+        "기타용품": {
+          "ok": true,
+          "count": 18,
+          "error": null,
+          "meta": {
+            "type": "cafe24_mobile",
+            "popular_supported": false,
+            "pages_fetched": 1,
+            "raw_found": 24,
+            "irrelevant_filtered": 3,
+            "fallback_unfiltered": false,
+            "detail_failed": 0,
+            "search_keywords": [
+              "야구가방",
+              "야구유니폼",
+              "야구양말"
+            ],
+            "search_limits": [
+              8,
+              6,
+              4
+            ]
+          },
+          "collected_at": "2026-12-21T19:07:25+09:00"
+        }
+      },
+      "collected_at": "2026-12-21T19:07:25+09:00",
+      "last_success_at": "2026-12-21T19:07:25+09:00",
+      "last_attempt_at": "2026-12-21T19:07:25+09:00",
+      "error": null,
+      "duration_sec": 178.9
+    },
+    "yaguno1": {
+      "name": "야구일번지",
+      "url": "https://www.yaguno1.com",
+      "type": "makeshop",
+      "ok": false,
+      "partial": false,
+      "count": 0,
+      "categories": {
+        "야구화": {
+          "ok": false,
+          "count": 0,
+          "error": "RuntimeError: 요청 실패 https://www.yaguno1.com/shop/shopbrand.html?type=X&xcode=023&page=1: ConnectTimeout: HTTPSConnectionPool(host='www.yaguno1.com', port=443): Max retries exceeded with url: /shop/shopbrand.html?type=X&xcode=023&page=1 (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.yaguno",
+          "meta": null,
+          "collected_at": null
+        },
+        "배팅장갑": {
+          "ok": false,
+          "count": 0,
+          "error": "RuntimeError: 요청 실패 https://www.yaguno1.com/shop/shopbrand.html?type=X&xcode=021&page=1: ConnectTimeout: HTTPSConnectionPool(host='www.yaguno1.com', port=443): Max retries exceeded with url: /shop/shopbrand.html?type=X&xcode=021&page=1 (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.yaguno",
+          "meta": null,
+          "collected_at": null
+        },
+        "글러브": {
+          "ok": false,
+          "count": 0,
+          "error": "RuntimeError: 요청 실패 https://www.yaguno1.com/shop/shopbrand.html?type=X&xcode=022&page=1: ConnectTimeout: HTTPSConnectionPool(host='www.yaguno1.com', port=443): Max retries exceeded with url: /shop/shopbrand.html?type=X&xcode=022&page=1 (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.yaguno",
+          "meta": null,
+          "collected_at": null
+        },
+        "배트": {
+          "ok": false,
+          "count": 0,
+          "error": "RuntimeError: 요청 실패 https://www.yaguno1.com/shop/shopbrand.html?type=X&xcode=024&page=1: ConnectTimeout: HTTPSConnectionPool(host='www.yaguno1.com', port=443): Max retries exceeded with url: /shop/shopbrand.html?type=X&xcode=024&page=1 (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.yaguno",
+          "meta": null,
+          "collected_at": null
+        },
+        "헬멧": {
+          "ok": false,
+          "count": 0,
+          "error": "RuntimeError: 요청 실패 https://www.yaguno1.com/shop/shopbrand.html?type=X&xcode=039&page=1: ConnectTimeout: HTTPSConnectionPool(host='www.yaguno1.com', port=443): Max retries exceeded with url: /shop/shopbrand.html?type=X&xcode=039&page=1 (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.yaguno",
+          "meta": null,
+          "collected_at": null
+        },
+        "보호대": {
+          "ok": false,
+          "count": 0,
+          "error": "RuntimeError: 요청 실패 https://www.yaguno1.com/shop/shopbrand.html?type=X&xcode=025&page=1: ConnectTimeout: HTTPSConnectionPool(host='www.yaguno1.com', port=443): Max retries exceeded with url: /shop/shopbrand.html?type=X&xcode=025&page=1 (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.yaguno",
+          "meta": null,
+          "collected_at": null
+        },
+        "기타용품": {
+          "ok": false,
+          "count": 0,
+          "error": "RuntimeError: 요청 실패 https://www.yaguno1.com/shop/shopbrand.html?type=X&xcode=026&page=1: ConnectTimeout: HTTPSConnectionPool(host='www.yaguno1.com', port=443): Max retries exceeded with url: /shop/shopbrand.html?type=X&xcode=026&page=1 (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.yaguno",
+          "meta": null,
+          "collected_at": null
+        }
+      },
+      "collected_at": null,
+      "last_success_at": null,
+      "last_attempt_at": "2026-12-21T19:07:25+09:00",
+      "error": "야구화: RuntimeError: 요청 실패 https://www.yaguno1.com/shop/shopbrand.html?type=X&xcode=023&page=1: ConnectTimeout: HTTPSConnectionPool(host='www.yaguno1.com', port=443): Max retries exceeded with url: /shop/shopbrand.html?type=X&xcode=023&page=1 (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.yaguno; 배팅장갑: RuntimeError: 요청 실패 https://www.yaguno1.com/shop/shopbrand.html?type=X&xcode=021&page=1: ConnectTimeout: HTTPSConnectionPool(host='www.yaguno1.com', port=443): Max retries exceeded with u",
+      "duration_sec": 554.7
+    },
+    "baseballds": {
+      "name": "야구백화점",
+      "url": "https://www.baseballds.com",
+      "type": "makeshop",
+      "ok": false,
+      "partial": true,
+      "count": 1,
+      "categories": {
+        "야구화": {
+          "ok": false,
+          "count": 0,
+          "error": "RuntimeError: 요청 실패 https://www.baseballds.com/shop/shopbrand.html?type=X&xcode=003&page=1: ConnectTimeout: HTTPSConnectionPool(host='www.baseballds.com', port=443): Max retries exceeded with url: /shop/shopbrand.html?type=X&xcode=003&page=1 (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.",
+          "meta": null,
+          "collected_at": null
+        },
+        "배팅장갑": {
+          "ok": false,
+          "count": 0,
+          "error": "RuntimeError: 요청 실패 https://www.baseballds.com/shop/shopbrand.html?type=X&xcode=005&page=1: ConnectTimeout: HTTPSConnectionPool(host='www.baseballds.com', port=443): Max retries exceeded with url: /shop/shopbrand.html?type=X&xcode=005&page=1 (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.",
+          "meta": null,
+          "collected_at": null
+        },
+        "글러브": {
+          "ok": false,
+          "count": 0,
+          "error": "RuntimeError: 요청 실패 https://www.baseballds.com/shop/shopbrand.html?type=X&xcode=001&page=1: ConnectTimeout: HTTPSConnectionPool(host='www.baseballds.com', port=443): Max retries exceeded with url: /shop/shopbrand.html?type=X&xcode=001&page=1 (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.",
+          "meta": null,
+          "collected_at": null
+        },
+        "배트": {
+          "ok": false,
+          "count": 0,
+          "error": "RuntimeError: 요청 실패 https://www.baseballds.com/shop/shopbrand.html?type=X&xcode=002&page=1: ConnectTimeout: HTTPSConnectionPool(host='www.baseballds.com', port=443): Max retries exceeded with url: /shop/shopbrand.html?type=X&xcode=002&page=1 (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.",
+          "meta": null,
+          "collected_at": null
+        },
+        "헬멧": {
+          "ok": false,
+          "count": 0,
+          "error": "RuntimeError: 요청 실패 https://www.baseballds.com/shop/shopbrand.html?type=X&xcode=008&page=1: ConnectTimeout: HTTPSConnectionPool(host='www.baseballds.com', port=443): Max retries exceeded with url: /shop/shopbrand.html?type=X&xcode=008&page=1 (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.",
+          "meta": null,
+          "collected_at": null
+        },
+        "보호대": {
+          "ok": true,
+          "count": 1,
+          "error": null,
+          "meta": {
+            "type": "makeshop",
+            "popular_supported": false,
+            "pages_fetched": 1,
+            "raw_found": 41,
+            "irrelevant_filtered": 9,
+            "fallback_unfiltered": false,
+            "detail_failed": 14,
+            "search_keywords": [],
+            "category_codes": [
+              "008"
+            ]
+          },
+          "collected_at": "2026-12-21T19:07:25+09:00"
+        },
+        "기타용품": {
+          "ok": false,
+          "count": 0,
+          "error": "RuntimeError: 요청 실패 https://www.baseballds.com/shop/shopbrand.html?type=X&xcode=007&page=1: ConnectTimeout: HTTPSConnectionPool(host='www.baseballds.com', port=443): Max retries exceeded with url: /shop/shopbrand.html?type=X&xcode=007&page=1 (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.",
+          "meta": null,
+          "collected_at": null
+        }
+      },
+      "collected_at": null,
+      "last_success_at": null,
+      "last_attempt_at": "2026-12-21T19:07:25+09:00",
+      "error": "야구화: RuntimeError: 요청 실패 https://www.baseballds.com/shop/shopbrand.html?type=X&xcode=003&page=1: ConnectTimeout: HTTPSConnectionPool(host='www.baseballds.com', port=443): Max retries exceeded with url: /shop/shopbrand.html?type=X&xcode=003&page=1 (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.; 배팅장갑: RuntimeError: 요청 실패 https://www.baseballds.com/shop/shopbrand.html?type=X&xcode=005&page=1: ConnectTimeout: HTTPSConnectionPool(host='www.baseballds.com', port=443): Max retries exceeded ",
+      "duration_sec": 1571.5
     }
-  }
+  },
+  "excluded_malls": [
+    {
+      "id": "yasubaseball",
+      "name": "야수베이스볼",
+      "reason": "네이버 스마트스토어만 확인(자사몰 도메인 미확인) · 스마트스토어 robots.txt Disallow: / 및 429 차단"
+    }
+  ]
 }
