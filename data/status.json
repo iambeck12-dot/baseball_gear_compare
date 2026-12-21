@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "date": "2026-12-21",
-  "updated_at": "2026-12-21T22:31:53+09:00",
-  "attempted_at": "2026-12-21T22:31:53+09:00",
+  "date": "2026-12-22",
+  "updated_at": "2026-12-22T04:46:46+09:00",
+  "attempted_at": "2026-12-22T04:46:46+09:00",
   "all_ok": true,
   "all_collected": false,
   "any_success": true,
@@ -12,7 +12,7 @@
   ],
   "preserved_items": 0,
   "total_items": 5875,
-  "request_count": 402,
+  "request_count": 406,
   "malls": {
     "jjangbaseball": {
       "name": "짱베이스볼",
@@ -50,7 +50,7 @@
               100
             ]
           },
-          "collected_at": "2026-12-21T22:31:53+09:00"
+          "collected_at": "2026-12-22T04:46:46+09:00"
         },
         "배팅장갑": {
           "ok": true,
@@ -75,7 +75,7 @@
               100
             ]
           },
-          "collected_at": "2026-12-21T22:31:53+09:00"
+          "collected_at": "2026-12-22T04:46:46+09:00"
         },
         "글러브": {
           "ok": true,
@@ -102,7 +102,7 @@
               77
             ]
           },
-          "collected_at": "2026-12-21T22:31:53+09:00"
+          "collected_at": "2026-12-22T04:46:46+09:00"
         },
         "배트": {
           "ok": true,
@@ -127,7 +127,7 @@
               90
             ]
           },
-          "collected_at": "2026-12-21T22:31:53+09:00"
+          "collected_at": "2026-12-22T04:46:46+09:00"
         },
         "헬멧": {
           "ok": true,
@@ -152,7 +152,7 @@
               70
             ]
           },
-          "collected_at": "2026-12-21T22:31:53+09:00"
+          "collected_at": "2026-12-22T04:46:46+09:00"
         },
         "보호대": {
           "ok": true,
@@ -177,7 +177,7 @@
               70
             ]
           },
-          "collected_at": "2026-12-21T22:31:53+09:00"
+          "collected_at": "2026-12-22T04:46:46+09:00"
         },
         "기타용품": {
           "ok": true,
@@ -206,19 +206,19 @@
               25
             ]
           },
-          "collected_at": "2026-12-21T22:31:53+09:00"
+          "collected_at": "2026-12-22T04:46:46+09:00"
         }
       },
-      "collected_at": "2026-12-21T22:31:53+09:00",
-      "last_success_at": "2026-12-21T22:31:53+09:00",
-      "last_attempt_at": "2026-12-21T22:31:53+09:00",
+      "collected_at": "2026-12-22T04:46:46+09:00",
+      "last_success_at": "2026-12-22T04:46:46+09:00",
+      "last_attempt_at": "2026-12-22T04:46:46+09:00",
       "error": null,
-      "duration_sec": 49.6,
+      "duration_sec": 58.2,
       "requests": 26,
       "robots": {
         "status": "rules",
         "source": "live",
-        "checked_at": "2026-12-21T22:31:54+09:00",
+        "checked_at": "2026-12-22T04:46:47+09:00",
         "raw": "User-agent: *\nAllow: /\nAllow: /data/skin/\nAllow: /data/common/\nAllow: /data/icon/\nDisallow: /admin/\nDisallow: /config/\nDisallow: /data/\nDisallow: /module/\nDisallow: /tmp/\nDisallow: /order/\nDisallow: /payment/\nDisallow: /member/\nDisallow: /mypage/\n\nUser-agent: DirBuster-1.0-RC1\nUser-agent: Nikto\nUser-agent: sqlmap\nUser-agent: Acunetix\nUser-agent: Nessus\nUser-agent: masscan\nUser-agent: ZmEu\nDisallow: /\n\nSitemap: https://www.jjangbaseball.com/sitemap.xml\n\n# GEO Bot Policy provided by GODOMALL\nUser-agent: GPTBot\nUser-agent: ClaudeBot\nUser-agent: Bingbot\nUser-agent: OAI-SearchBot\nUser-agent: Claude-SearchBot\nUser-agent: PerplexityBot\nUser-agent: ChatGPT-User\nUser-agent: Claude-User\nUser-agent: Perplexity-User\nAllow: /\nAllow: /data/common/favicon.ico\nAllow: /data/goods/\nDisallow: /admin/\nDisallow: /config/\nDisallow: /data/\nDisallow: /module/\nDisallow: /tmp/\nDisallow: /order/\nDisallow: /payment/\nDisallow: /member/\nDisallow: /mypage/\nDisallow: /us/order/\nDisallow: /us/payment/\nDisallow: /us/member/\nDisallow: /us/mypage/\nDisallow: /jp/order/\nDisallow: /jp/payment/\nDisallow: /jp/member/\nDisallow: /jp/mypage/\nDisallow: /cn/order/\nDisallow: /cn/payment/\nDisallow: /cn/member/\nDisallow: /cn/mypage/\nCrawl-delay: 10\n"
       }
     },
@@ -258,7 +258,7 @@
               100
             ]
           },
-          "collected_at": "2026-12-21T22:31:53+09:00"
+          "collected_at": "2026-12-22T04:46:46+09:00"
         },
         "배팅장갑": {
           "ok": true,
@@ -283,7 +283,7 @@
               100
             ]
           },
-          "collected_at": "2026-12-21T22:31:53+09:00"
+          "collected_at": "2026-12-22T04:46:46+09:00"
         },
         "글러브": {
           "ok": true,
@@ -310,7 +310,7 @@
               77
             ]
           },
-          "collected_at": "2026-12-21T22:31:53+09:00"
+          "collected_at": "2026-12-22T04:46:46+09:00"
         },
         "배트": {
           "ok": true,
@@ -335,7 +335,7 @@
               90
             ]
           },
-          "collected_at": "2026-12-21T22:31:53+09:00"
+          "collected_at": "2026-12-22T04:46:46+09:00"
         },
         "헬멧": {
           "ok": true,
@@ -360,7 +360,7 @@
               147
             ]
           },
-          "collected_at": "2026-12-21T22:31:53+09:00"
+          "collected_at": "2026-12-22T04:46:46+09:00"
         },
         "보호대": {
           "ok": true,
@@ -385,7 +385,7 @@
               186
             ]
           },
-          "collected_at": "2026-12-21T22:31:53+09:00"
+          "collected_at": "2026-12-22T04:46:46+09:00"
         },
         "기타용품": {
           "ok": true,
@@ -414,19 +414,19 @@
               25
             ]
           },
-          "collected_at": "2026-12-21T22:31:53+09:00"
+          "collected_at": "2026-12-22T04:46:46+09:00"
         }
       },
-      "collected_at": "2026-12-21T22:31:53+09:00",
-      "last_success_at": "2026-12-21T22:31:53+09:00",
-      "last_attempt_at": "2026-12-21T22:31:53+09:00",
+      "collected_at": "2026-12-22T04:46:46+09:00",
+      "last_success_at": "2026-12-22T04:46:46+09:00",
+      "last_attempt_at": "2026-12-22T04:46:46+09:00",
       "error": null,
-      "duration_sec": 56.6,
+      "duration_sec": 64.3,
       "requests": 35,
       "robots": {
         "status": "rules",
         "source": "live",
-        "checked_at": "2026-12-21T22:31:54+09:00",
+        "checked_at": "2026-12-22T04:46:48+09:00",
         "raw": "User-agent: *\nallow: /\n\nUser-agent: Googlebot\nUser-agent: Cowbot\nUser-agent: NaverBot\nUser-agent: Yeti\nUser-agent: Daumoa\nDisallow: /admin/\nDisallow: /config/\nDisallow: /data/\nDisallow: /module/\nDisallow: /tmp/\n# Default Bot Policy List provided by GODOMALL\nUser-agent: mj12bot\nUser-agent: SemrushBot\nDisallow: /\n\nUser-agent: facebookexternalhit\nUser-agent: DotBot\nUser-agent: Screaming Frog SEO Spide\nUser-agent: heritrix\nUser-agent: owasp\nUser-agent: Geofeed\nUser-agent: DirBuster-1.0-RC1\nUser-agent: PFINAPP\nUser-agent: Droid Build\nUser-agent: Googlebot\nUser-agent: Cowbot\nUser-agent: Yeti\nUser-agent: Ads-Naver\nUser-agent: Blueno\nUser-agent: Daumoa\nDisallow: /admin/\nDisallow: /config/\nDisallow: /data/\nDisallow: /module/\nDisallow: /tmp/\nCrawl-delay: 10\n\n# GEO Bot Policy provided by GODOMALL\nUser-agent: GPTBot\nUser-agent: ClaudeBot\nUser-agent: Bingbot\nUser-agent: OAI-SearchBot\nUser-agent: Claude-SearchBot\nUser-agent: PerplexityBot\nUser-agent: ChatGPT-User\nUser-agent: Claude-User\nUser-agent: Perplexity-User\nAllow: /\nAllow: /data/common/favicon.ico\nAllow: /data/goods/\nDisallow: /admin/\nDisallow: /config/\nDisallow: /data/\nDisallow: /module/\nDisallow: /tmp/\nDisallow: /order/\nDisallow: /payment/\nDisallow: /member/\nDisallow: /mypage/\nDisallow: /us/order/\nDisallow: /us/payment/\nDisallow: /us/member/\nDisallow: /us/mypage/\nDisallow: /jp/order/\nDisallow: /jp/payment/\nDisallow: /jp/member/\nDisallow: /jp/mypage/\nDisallow: /cn/order/\nDisallow: /cn/payment/\nDisallow: /cn/member/\nDisallow: /cn/mypage/\nCrawl-delay: 10\n"
       }
     },
@@ -466,7 +466,7 @@
               100
             ]
           },
-          "collected_at": "2026-12-21T22:31:53+09:00"
+          "collected_at": "2026-12-22T04:46:46+09:00"
         },
         "배팅장갑": {
           "ok": true,
@@ -491,7 +491,7 @@
               100
             ]
           },
-          "collected_at": "2026-12-21T22:31:53+09:00"
+          "collected_at": "2026-12-22T04:46:46+09:00"
         },
         "글러브": {
           "ok": true,
@@ -518,7 +518,7 @@
               77
             ]
           },
-          "collected_at": "2026-12-21T22:31:53+09:00"
+          "collected_at": "2026-12-22T04:46:46+09:00"
         },
         "배트": {
           "ok": true,
@@ -543,7 +543,7 @@
               90
             ]
           },
-          "collected_at": "2026-12-21T22:31:53+09:00"
+          "collected_at": "2026-12-22T04:46:46+09:00"
         },
         "헬멧": {
           "ok": true,
@@ -568,7 +568,7 @@
               70
             ]
           },
-          "collected_at": "2026-12-21T22:31:53+09:00"
+          "collected_at": "2026-12-22T04:46:46+09:00"
         },
         "보호대": {
           "ok": true,
@@ -593,7 +593,7 @@
               70
             ]
           },
-          "collected_at": "2026-12-21T22:31:53+09:00"
+          "collected_at": "2026-12-22T04:46:46+09:00"
         },
         "기타용품": {
           "ok": true,
@@ -622,19 +622,19 @@
               25
             ]
           },
-          "collected_at": "2026-12-21T22:31:53+09:00"
+          "collected_at": "2026-12-22T04:46:46+09:00"
         }
       },
-      "collected_at": "2026-12-21T22:31:53+09:00",
-      "last_success_at": "2026-12-21T22:31:53+09:00",
-      "last_attempt_at": "2026-12-21T22:31:53+09:00",
+      "collected_at": "2026-12-22T04:46:46+09:00",
+      "last_success_at": "2026-12-22T04:46:46+09:00",
+      "last_attempt_at": "2026-12-22T04:46:46+09:00",
       "error": null,
-      "duration_sec": 79.8,
+      "duration_sec": 90.1,
       "requests": 44,
       "robots": {
         "status": "rules",
         "source": "live",
-        "checked_at": "2026-12-21T22:31:53+09:00",
+        "checked_at": "2026-12-22T04:46:47+09:00",
         "raw": "User-agent: *\r\nallow:\r\n\r\nUser-agent: Googlebot\r\nUser-agent: Cowbot\r\nUser-agent: NaverBot\r\nUser-agent: Yeti\r\nUser-agent: Daumoa\r\nDisallow: /admin/\r\nDisallow: /config/\r\nDisallow: /data/\r\nDisallow: /module/\r\nDisallow: /tmp/\r\n# Default Bot Policy List provided by GODOMALL\r\nUser-agent: mj12bot\r\nUser-agent: SemrushBot\r\nUser-agent: ClaudeBot\r\nUser-agent: GPTBot\r\nDisallow: /\r\n\r\nUser-agent: facebookexternalhit\r\nAllow: /\r\n\r\nUser-agent: DotBot\r\nUser-agent: Screaming Frog SEO Spide\r\nUser-agent: heritrix\r\nUser-agent: bingbot\r\nUser-agent: owasp\r\nUser-agent: Geofeed\r\nUser-agent: DirBuster-1.0-RC1\r\nUser-agent: PFINAPP\r\nUser-agent: Droid Build\r\nUser-agent: Googlebot\r\nUser-agent: Cowbot\r\nUser-agent: Yeti\r\nUser-agent: Ads-Naver\r\nUser-agent: Blueno\r\nUser-agent: Daumoa\r\nDisallow: /admin/\r\nDisallow: /config/\r\nDisallow: /data/\r\nDisallow: /module/\r\nDisallow: /tmp/\r\nCrawl-delay: 10\r\n"
       }
     },
@@ -675,7 +675,7 @@
               92
             ]
           },
-          "collected_at": "2026-12-21T22:31:53+09:00"
+          "collected_at": "2026-12-22T04:46:46+09:00"
         },
         "배팅장갑": {
           "ok": true,
@@ -701,7 +701,7 @@
               92
             ]
           },
-          "collected_at": "2026-12-21T22:31:53+09:00"
+          "collected_at": "2026-12-22T04:46:46+09:00"
         },
         "글러브": {
           "ok": true,
@@ -729,7 +729,7 @@
               70
             ]
           },
-          "collected_at": "2026-12-21T22:31:53+09:00"
+          "collected_at": "2026-12-22T04:46:46+09:00"
         },
         "배트": {
           "ok": true,
@@ -755,7 +755,7 @@
               83
             ]
           },
-          "collected_at": "2026-12-21T22:31:53+09:00"
+          "collected_at": "2026-12-22T04:46:46+09:00"
         },
         "헬멧": {
           "ok": true,
@@ -781,7 +781,7 @@
               64
             ]
           },
-          "collected_at": "2026-12-21T22:31:53+09:00"
+          "collected_at": "2026-12-22T04:46:46+09:00"
         },
         "보호대": {
           "ok": true,
@@ -807,7 +807,7 @@
               64
             ]
           },
-          "collected_at": "2026-12-21T22:31:53+09:00"
+          "collected_at": "2026-12-22T04:46:46+09:00"
         },
         "기타용품": {
           "ok": true,
@@ -837,19 +837,19 @@
               23
             ]
           },
-          "collected_at": "2026-12-21T22:31:53+09:00"
+          "collected_at": "2026-12-22T04:46:46+09:00"
         }
       },
-      "collected_at": "2026-12-21T22:31:53+09:00",
-      "last_success_at": "2026-12-21T22:31:53+09:00",
-      "last_attempt_at": "2026-12-21T22:31:53+09:00",
+      "collected_at": "2026-12-22T04:46:46+09:00",
+      "last_success_at": "2026-12-22T04:46:46+09:00",
+      "last_attempt_at": "2026-12-22T04:46:46+09:00",
       "error": null,
-      "duration_sec": 53.5,
+      "duration_sec": 53.3,
       "requests": 40,
       "robots": {
         "status": "rules",
         "source": "live",
-        "checked_at": "2026-12-21T22:31:53+09:00",
+        "checked_at": "2026-12-22T04:46:47+09:00",
         "raw": "User-agent: Googlebot\r\nDisallow:\r\nDisallow: /admin\r\nDisallow: /exec/front/\r\nDisallow: /api\r\nDisallow: /member/\r\nDisallow: /myshop/\r\nDisallow: /protected/\r\nDisallow: /skin-*/\r\nDisallow: /board/*/modify.html\r\nDisallow: /board/*/reply.html\r\nDisallow: /board/*/write.html\r\nDisallow: /amp/board/\r\nDisallow: /*board*page=\r\nDisallow: /*article*page=\r\nDisallow: /*board*category_no=\r\nDisallow: /*article*category_no=\r\nDisallow: /*page_4=\r\nDisallow: /*page_6=\r\n\r\nUser-agent: Googlebot-image\r\nDisallow:\r\n\r\nUser-agent: bingbot\r\nDisallow: /admin\r\nDisallow: /exec/front/\r\nDisallow: /api\r\nDisallow: /member/\r\nDisallow: /myshop/\r\nDisallow: /protected/\r\nDisallow: /skin-*/\r\nDisallow: /board/*/modify.html\r\nDisallow: /board/*/reply.html\r\nDisallow: /board/*/write.html\r\nDisallow: /amp/board/\r\nDisallow: /*board*page=\r\nDisallow: /*article*page=\r\nDisallow: /*board*category_no=\r\nDisallow: /*article*category_no=\r\nDisallow: /*page_4=\r\nDisallow: /*page_6=\r\nCrawl-delay: 10\r\n\r\nUser-agent: *\r\nDisallow: /admin\r\nDisallow: /exec/front/\r\nDisallow: /api\r\nDisallow: /member/\r\nDisallow: /myshop/\r\nDisallow: /protected/\r\nDisallow: /skin-*/\r\nDisallow: /board/*/modify.html\r\nDisallow: /board/*/reply.html\r\nDisallow: /board/*/write.html\r\nDisallow: /amp/board/\r\nDisallow: /*board*page=\r\nDisallow: /*article*page=\r\nDisallow: /*board*category_no=\r\nDisallow: /*article*category_no=\r\nDisallow: /*page_4=\r\nDisallow: /*page_6=\r\n\r\nSitemap: https://yaguland.com/sitemap.xml"
       }
     },
@@ -887,7 +887,7 @@
               "023"
             ]
           },
-          "collected_at": "2026-12-21T22:31:53+09:00"
+          "collected_at": "2026-12-22T04:46:46+09:00"
         },
         "배팅장갑": {
           "ok": true,
@@ -910,7 +910,7 @@
               "021"
             ]
           },
-          "collected_at": "2026-12-21T22:31:53+09:00"
+          "collected_at": "2026-12-22T04:46:46+09:00"
         },
         "글러브": {
           "ok": true,
@@ -933,7 +933,7 @@
               "022"
             ]
           },
-          "collected_at": "2026-12-21T22:31:53+09:00"
+          "collected_at": "2026-12-22T04:46:46+09:00"
         },
         "배트": {
           "ok": true,
@@ -956,7 +956,7 @@
               "024"
             ]
           },
-          "collected_at": "2026-12-21T22:31:53+09:00"
+          "collected_at": "2026-12-22T04:46:46+09:00"
         },
         "헬멧": {
           "ok": true,
@@ -979,7 +979,7 @@
               "039"
             ]
           },
-          "collected_at": "2026-12-21T22:31:53+09:00"
+          "collected_at": "2026-12-22T04:46:46+09:00"
         },
         "보호대": {
           "ok": true,
@@ -1002,7 +1002,7 @@
               "025"
             ]
           },
-          "collected_at": "2026-12-21T22:31:53+09:00"
+          "collected_at": "2026-12-22T04:46:46+09:00"
         },
         "기타용품": {
           "ok": true,
@@ -1027,19 +1027,19 @@
               "030"
             ]
           },
-          "collected_at": "2026-12-21T22:31:53+09:00"
+          "collected_at": "2026-12-22T04:46:46+09:00"
         }
       },
-      "collected_at": "2026-12-21T22:31:53+09:00",
-      "last_success_at": "2026-12-21T22:31:53+09:00",
-      "last_attempt_at": "2026-12-21T22:31:53+09:00",
+      "collected_at": "2026-12-22T04:46:46+09:00",
+      "last_success_at": "2026-12-22T04:46:46+09:00",
+      "last_attempt_at": "2026-12-22T04:46:46+09:00",
       "error": null,
-      "duration_sec": 26.0,
-      "requests": 19,
+      "duration_sec": 35.1,
+      "requests": 23,
       "robots": {
         "status": "rules",
         "source": "live",
-        "checked_at": "2026-12-21T22:31:53+09:00",
+        "checked_at": "2026-12-22T04:46:47+09:00",
         "raw": "User-agent: *\nAllow: /\nDisallow: /makeshop/\n"
       }
     },
@@ -1077,7 +1077,7 @@
               "003"
             ]
           },
-          "collected_at": "2026-12-21T22:31:53+09:00"
+          "collected_at": "2026-12-22T04:46:46+09:00"
         },
         "배팅장갑": {
           "ok": true,
@@ -1100,7 +1100,7 @@
               "005"
             ]
           },
-          "collected_at": "2026-12-21T22:31:53+09:00"
+          "collected_at": "2026-12-22T04:46:46+09:00"
         },
         "글러브": {
           "ok": true,
@@ -1123,7 +1123,7 @@
               "001"
             ]
           },
-          "collected_at": "2026-12-21T22:31:53+09:00"
+          "collected_at": "2026-12-22T04:46:46+09:00"
         },
         "배트": {
           "ok": true,
@@ -1146,7 +1146,7 @@
               "002"
             ]
           },
-          "collected_at": "2026-12-21T22:31:53+09:00"
+          "collected_at": "2026-12-22T04:46:46+09:00"
         },
         "헬멧": {
           "ok": true,
@@ -1169,7 +1169,7 @@
               "008"
             ]
           },
-          "collected_at": "2026-12-21T22:31:53+09:00"
+          "collected_at": "2026-12-22T04:46:46+09:00"
         },
         "보호대": {
           "ok": true,
@@ -1192,7 +1192,7 @@
               "008"
             ]
           },
-          "collected_at": "2026-12-21T22:31:53+09:00"
+          "collected_at": "2026-12-22T04:46:46+09:00"
         },
         "기타용품": {
           "ok": true,
@@ -1216,19 +1216,19 @@
               "011"
             ]
           },
-          "collected_at": "2026-12-21T22:31:53+09:00"
+          "collected_at": "2026-12-22T04:46:46+09:00"
         }
       },
-      "collected_at": "2026-12-21T22:31:53+09:00",
-      "last_success_at": "2026-12-21T22:31:53+09:00",
-      "last_attempt_at": "2026-12-21T22:31:53+09:00",
+      "collected_at": "2026-12-22T04:46:46+09:00",
+      "last_success_at": "2026-12-22T04:46:46+09:00",
+      "last_attempt_at": "2026-12-22T04:46:46+09:00",
       "error": null,
-      "duration_sec": 45.2,
+      "duration_sec": 45.1,
       "requests": 34,
       "robots": {
         "status": "rules",
         "source": "live",
-        "checked_at": "2026-12-21T22:31:54+09:00",
+        "checked_at": "2026-12-22T04:46:48+09:00",
         "raw": "User-agent: *\nAllow: /\nDisallow: /makeshop/\n"
       }
     },
@@ -1269,7 +1269,7 @@
               76
             ]
           },
-          "collected_at": "2026-12-21T22:31:53+09:00"
+          "collected_at": "2026-12-22T04:46:46+09:00"
         },
         "배팅장갑": {
           "ok": true,
@@ -1295,7 +1295,7 @@
               76
             ]
           },
-          "collected_at": "2026-12-21T22:31:53+09:00"
+          "collected_at": "2026-12-22T04:46:46+09:00"
         },
         "글러브": {
           "ok": true,
@@ -1323,7 +1323,7 @@
               59
             ]
           },
-          "collected_at": "2026-12-21T22:31:53+09:00"
+          "collected_at": "2026-12-22T04:46:46+09:00"
         },
         "배트": {
           "ok": true,
@@ -1349,7 +1349,7 @@
               69
             ]
           },
-          "collected_at": "2026-12-21T22:31:53+09:00"
+          "collected_at": "2026-12-22T04:46:46+09:00"
         },
         "헬멧": {
           "ok": true,
@@ -1375,7 +1375,7 @@
               53
             ]
           },
-          "collected_at": "2026-12-21T22:31:53+09:00"
+          "collected_at": "2026-12-22T04:46:46+09:00"
         },
         "보호대": {
           "ok": true,
@@ -1401,7 +1401,7 @@
               53
             ]
           },
-          "collected_at": "2026-12-21T22:31:53+09:00"
+          "collected_at": "2026-12-22T04:46:46+09:00"
         },
         "기타용품": {
           "ok": true,
@@ -1431,19 +1431,19 @@
               19
             ]
           },
-          "collected_at": "2026-12-21T22:31:53+09:00"
+          "collected_at": "2026-12-22T04:46:46+09:00"
         }
       },
-      "collected_at": "2026-12-21T22:31:53+09:00",
-      "last_success_at": "2026-12-21T22:31:53+09:00",
-      "last_attempt_at": "2026-12-21T22:31:53+09:00",
+      "collected_at": "2026-12-22T04:46:46+09:00",
+      "last_success_at": "2026-12-22T04:46:46+09:00",
+      "last_attempt_at": "2026-12-22T04:46:46+09:00",
       "error": null,
-      "duration_sec": 42.7,
+      "duration_sec": 42.9,
       "requests": 32,
       "robots": {
         "status": "rules",
         "source": "live",
-        "checked_at": "2026-12-21T22:31:54+09:00",
+        "checked_at": "2026-12-22T04:46:48+09:00",
         "raw": "User-agent: *\nDisallow: /admin\nDisallow: /exec/front/\nDisallow: /api\nDisallow: /member/\nDisallow: /myshop/\nDisallow: /protected/\nDisallow: /skin-*/\nDisallow: /board/*/modify.html\nDisallow: /board/*/reply.html\nDisallow: /board/*/write.html\nDisallow: /amp/board/\nDisallow: /*board*page=\nDisallow: /*article*page=\nDisallow: /*board*category_no=\nDisallow: /*article*category_no=\nDisallow: /*page_4=\nDisallow: /*page_6=\n\nUser-agent: Googlebot\nDisallow: /admin\nDisallow: /exec/front/\nDisallow: /api\nDisallow: /member/\nDisallow: /myshop/\nDisallow: /protected/\nDisallow: /skin-*/\nDisallow: /board/*/modify.html\nDisallow: /board/*/reply.html\nDisallow: /board/*/write.html\nDisallow: /amp/board/\nDisallow: /*board*page=\nDisallow: /*article*page=\nDisallow: /*board*category_no=\nDisallow: /*article*category_no=\nDisallow: /*page_4=\nDisallow: /*page_6=\n\nUser-agent: bingbot\nDisallow: /admin\nDisallow: /exec/front/\nDisallow: /api\nDisallow: /member/\nDisallow: /myshop/\nDisallow: /protected/\nDisallow: /skin-*/\nDisallow: /board/*/modify.html\nDisallow: /board/*/reply.html\nDisallow: /board/*/write.html\nDisallow: /amp/board/\nDisallow: /*board*page=\nDisallow: /*article*page=\nDisallow: /*board*category_no=\nDisallow: /*article*category_no=\nDisallow: /*page_4=\nDisallow: /*page_6=\nCrawl-delay: 10"
       }
     },
@@ -1484,7 +1484,7 @@
               76
             ]
           },
-          "collected_at": "2026-12-21T22:31:53+09:00"
+          "collected_at": "2026-12-22T04:46:46+09:00"
         },
         "배팅장갑": {
           "ok": true,
@@ -1510,7 +1510,7 @@
               76
             ]
           },
-          "collected_at": "2026-12-21T22:31:53+09:00"
+          "collected_at": "2026-12-22T04:46:46+09:00"
         },
         "글러브": {
           "ok": true,
@@ -1538,7 +1538,7 @@
               59
             ]
           },
-          "collected_at": "2026-12-21T22:31:53+09:00"
+          "collected_at": "2026-12-22T04:46:46+09:00"
         },
         "배트": {
           "ok": true,
@@ -1564,7 +1564,7 @@
               69
             ]
           },
-          "collected_at": "2026-12-21T22:31:53+09:00"
+          "collected_at": "2026-12-22T04:46:46+09:00"
         },
         "헬멧": {
           "ok": true,
@@ -1590,7 +1590,7 @@
               93
             ]
           },
-          "collected_at": "2026-12-21T22:31:53+09:00"
+          "collected_at": "2026-12-22T04:46:46+09:00"
         },
         "보호대": {
           "ok": true,
@@ -1616,7 +1616,7 @@
               53
             ]
           },
-          "collected_at": "2026-12-21T22:31:53+09:00"
+          "collected_at": "2026-12-22T04:46:46+09:00"
         },
         "기타용품": {
           "ok": true,
@@ -1646,19 +1646,19 @@
               19
             ]
           },
-          "collected_at": "2026-12-21T22:31:53+09:00"
+          "collected_at": "2026-12-22T04:46:46+09:00"
         }
       },
-      "collected_at": "2026-12-21T22:31:53+09:00",
-      "last_success_at": "2026-12-21T22:31:53+09:00",
-      "last_attempt_at": "2026-12-21T22:31:53+09:00",
+      "collected_at": "2026-12-22T04:46:46+09:00",
+      "last_success_at": "2026-12-22T04:46:46+09:00",
+      "last_attempt_at": "2026-12-22T04:46:46+09:00",
       "error": null,
-      "duration_sec": 41.8,
+      "duration_sec": 41.7,
       "requests": 31,
       "robots": {
         "status": "rules",
         "source": "live",
-        "checked_at": "2026-12-21T22:31:53+09:00",
+        "checked_at": "2026-12-22T04:46:48+09:00",
         "raw": "User-agent: *\nDisallow: /admin\nDisallow: /api\nDisallow: /exec/front/\nDisallow: /member/\nDisallow: /myshop/\nDisallow: /protected/\nDisallow: /skin-*/\nDisallow: /board/*/modify.html\nDisallow: /board/*/reply.html\nDisallow: /board/*/write.html\nDisallow: /amp/board/\nDisallow: /*board*page=\nDisallow: /*article*page=\nDisallow: /*board*category_no=\nDisallow: /*article*category_no=\nDisallow: /*page_4=\nDisallow: /*page_6=\n\nUser-agent: bingbot\nCrawl-delay: 10\nDisallow: /admin\nDisallow: /exec/front/\nDisallow: /api\nDisallow: /member/\nDisallow: /myshop/\nDisallow: /protected/\nDisallow: /skin-*/\nDisallow: /board/*/modify.html\nDisallow: /board/*/reply.html\nDisallow: /board/*/write.html\nDisallow: /amp/board/\nDisallow: /*board*page=\nDisallow: /*article*page=\nDisallow: /*board*category_no=\nDisallow: /*article*category_no=\nDisallow: /*page_4=\nDisallow: /*page_6=\n\nUser-agent: Yeti\nCrawl-delay: 10\nAllow: /\n\nUser-agent: Googlebot\nDisallow:\nDisallow: /admin\nDisallow: /exec/front/\nDisallow: /api\nDisallow: /member/\nDisallow: /myshop/\nDisallow: /protected/\nDisallow: /skin-*/\nDisallow: /board/*/modify.html\nDisallow: /board/*/reply.html\nDisallow: /board/*/write.html\nDisallow: /amp/board/\nDisallow: /*board*page=\nDisallow: /*article*page=\nDisallow: /*board*category_no=\nDisallow: /*article*category_no=\nDisallow: /*page_4=\nDisallow: /*page_6=\n\nUser-agent: Googlebot-image\nDisallow:"
       }
     },
@@ -1699,7 +1699,7 @@
               76
             ]
           },
-          "collected_at": "2026-12-21T22:31:53+09:00"
+          "collected_at": "2026-12-22T04:46:46+09:00"
         },
         "배팅장갑": {
           "ok": true,
@@ -1725,7 +1725,7 @@
               76
             ]
           },
-          "collected_at": "2026-12-21T22:31:53+09:00"
+          "collected_at": "2026-12-22T04:46:46+09:00"
         },
         "글러브": {
           "ok": true,
@@ -1753,7 +1753,7 @@
               59
             ]
           },
-          "collected_at": "2026-12-21T22:31:53+09:00"
+          "collected_at": "2026-12-22T04:46:46+09:00"
         },
         "배트": {
           "ok": true,
@@ -1779,7 +1779,7 @@
               69
             ]
           },
-          "collected_at": "2026-12-21T22:31:53+09:00"
+          "collected_at": "2026-12-22T04:46:46+09:00"
         },
         "헬멧": {
           "ok": true,
@@ -1805,7 +1805,7 @@
               53
             ]
           },
-          "collected_at": "2026-12-21T22:31:53+09:00"
+          "collected_at": "2026-12-22T04:46:46+09:00"
         },
         "보호대": {
           "ok": true,
@@ -1831,7 +1831,7 @@
               53
             ]
           },
-          "collected_at": "2026-12-21T22:31:53+09:00"
+          "collected_at": "2026-12-22T04:46:46+09:00"
         },
         "기타용품": {
           "ok": true,
@@ -1861,19 +1861,19 @@
               19
             ]
           },
-          "collected_at": "2026-12-21T22:31:53+09:00"
+          "collected_at": "2026-12-22T04:46:46+09:00"
         }
       },
-      "collected_at": "2026-12-21T22:31:53+09:00",
-      "last_success_at": "2026-12-21T22:31:53+09:00",
-      "last_attempt_at": "2026-12-21T22:31:53+09:00",
+      "collected_at": "2026-12-22T04:46:46+09:00",
+      "last_success_at": "2026-12-22T04:46:46+09:00",
+      "last_attempt_at": "2026-12-22T04:46:46+09:00",
       "error": null,
-      "duration_sec": 36.6,
+      "duration_sec": 37.2,
       "requests": 28,
       "robots": {
         "status": "rules",
         "source": "live",
-        "checked_at": "2026-12-21T22:31:54+09:00",
+        "checked_at": "2026-12-22T04:46:48+09:00",
         "raw": "User-agent: *\nDisallow: /admin\nDisallow: /api\nDisallow: /exec/front/\nDisallow: /member/\nDisallow: /myshop/\nDisallow: /protected/\nDisallow: /skin-*/\nDisallow: /board/*/modify.html\nDisallow: /board/*/reply.html\nDisallow: /board/*/write.html\nDisallow: /amp/board/\nDisallow: /*board*page=\nDisallow: /*article*page=\nDisallow: /*board*category_no=\nDisallow: /*article*category_no=\nDisallow: /*page_4=\nDisallow: /*page_6=\n\nUser-agent: Googlebot\nDisallow: /admin\nDisallow: /exec/front/\nDisallow: /api\nDisallow: /member/\nDisallow: /myshop/\nDisallow: /protected/\nDisallow: /skin-*/\nDisallow: /board/*/modify.html\nDisallow: /board/*/reply.html\nDisallow: /board/*/write.html\nDisallow: /amp/board/\nDisallow: /*board*page=\nDisallow: /*article*page=\nDisallow: /*board*category_no=\nDisallow: /*article*category_no=\nDisallow: /*page_4=\nDisallow: /*page_6=\n\nUser-agent: bingbot\nDisallow: /admin\nDisallow: /exec/front/\nDisallow: /api\nDisallow: /member/\nDisallow: /myshop/\nDisallow: /protected/\nDisallow: /skin-*/\nDisallow: /board/*/modify.html\nDisallow: /board/*/reply.html\nDisallow: /board/*/write.html\nDisallow: /amp/board/\nDisallow: /*board*page=\nDisallow: /*article*page=\nDisallow: /*board*category_no=\nDisallow: /*article*category_no=\nDisallow: /*page_4=\nDisallow: /*page_6=\nCrawl-delay: 10"
       }
     },
@@ -1913,7 +1913,7 @@
             ],
             "empty_category": false
           },
-          "collected_at": "2026-12-21T22:31:53+09:00"
+          "collected_at": "2026-12-22T04:46:46+09:00"
         },
         "배팅장갑": {
           "ok": true,
@@ -1938,7 +1938,7 @@
             ],
             "empty_category": true
           },
-          "collected_at": "2026-12-21T22:31:53+09:00"
+          "collected_at": "2026-12-22T04:46:46+09:00"
         },
         "글러브": {
           "ok": true,
@@ -1963,7 +1963,7 @@
             ],
             "empty_category": false
           },
-          "collected_at": "2026-12-21T22:31:53+09:00"
+          "collected_at": "2026-12-22T04:46:46+09:00"
         },
         "배트": {
           "ok": true,
@@ -1988,7 +1988,7 @@
             ],
             "empty_category": false
           },
-          "collected_at": "2026-12-21T22:31:53+09:00"
+          "collected_at": "2026-12-22T04:46:46+09:00"
         },
         "헬멧": {
           "ok": true,
@@ -2013,7 +2013,7 @@
             ],
             "empty_category": true
           },
-          "collected_at": "2026-12-21T22:31:53+09:00"
+          "collected_at": "2026-12-22T04:46:46+09:00"
         },
         "보호대": {
           "ok": true,
@@ -2038,7 +2038,7 @@
             ],
             "empty_category": false
           },
-          "collected_at": "2026-12-21T22:31:53+09:00"
+          "collected_at": "2026-12-22T04:46:46+09:00"
         },
         "기타용품": {
           "ok": true,
@@ -2064,19 +2064,19 @@
             ],
             "empty_category": false
           },
-          "collected_at": "2026-12-21T22:31:53+09:00"
+          "collected_at": "2026-12-22T04:46:46+09:00"
         }
       },
-      "collected_at": "2026-12-21T22:31:53+09:00",
-      "last_success_at": "2026-12-21T22:31:53+09:00",
-      "last_attempt_at": "2026-12-21T22:31:53+09:00",
+      "collected_at": "2026-12-22T04:46:46+09:00",
+      "last_success_at": "2026-12-22T04:46:46+09:00",
+      "last_attempt_at": "2026-12-22T04:46:46+09:00",
       "error": null,
       "duration_sec": 15.4,
       "requests": 12,
       "robots": {
         "status": "rules",
         "source": "live",
-        "checked_at": "2026-12-21T22:31:54+09:00",
+        "checked_at": "2026-12-22T04:46:47+09:00",
         "raw": "User-agent: *\nDisallow: /admin\nDisallow: /api\nDisallow: /exec/front/\nDisallow: /member/\nDisallow: /myshop/\nDisallow: /protected/\nDisallow: /skin-*/\nDisallow: /board/*/modify.html\nDisallow: /board/*/reply.html\nDisallow: /board/*/write.html\nDisallow: /amp/board/\nDisallow: /*board*page=\nDisallow: /*article*page=\nDisallow: /*board*category_no=\nDisallow: /*article*category_no=\nDisallow: /*page_4=\nDisallow: /*page_6=\n\nUser-agent: Googlebot\nDisallow: /admin\nDisallow: /exec/front/\nDisallow: /api\nDisallow: /member/\nDisallow: /myshop/\nDisallow: /protected/\nDisallow: /skin-*/\nDisallow: /board/*/modify.html\nDisallow: /board/*/reply.html\nDisallow: /board/*/write.html\nDisallow: /amp/board/\nDisallow: /*board*page=\nDisallow: /*article*page=\nDisallow: /*board*category_no=\nDisallow: /*article*category_no=\nDisallow: /*page_4=\nDisallow: /*page_6=\n\nUser-agent: bingbot\nDisallow: /admin\nDisallow: /exec/front/\nDisallow: /api\nDisallow: /member/\nDisallow: /myshop/\nDisallow: /protected/\nDisallow: /skin-*/\nDisallow: /board/*/modify.html\nDisallow: /board/*/reply.html\nDisallow: /board/*/write.html\nDisallow: /amp/board/\nDisallow: /*board*page=\nDisallow: /*article*page=\nDisallow: /*board*category_no=\nDisallow: /*article*category_no=\nDisallow: /*page_4=\nDisallow: /*page_6=\nCrawl-delay: 10"
       }
     },
@@ -2116,7 +2116,7 @@
             ],
             "empty_category": false
           },
-          "collected_at": "2026-12-21T22:31:53+09:00"
+          "collected_at": "2026-12-22T04:46:46+09:00"
         },
         "배팅장갑": {
           "ok": true,
@@ -2141,7 +2141,7 @@
             ],
             "empty_category": false
           },
-          "collected_at": "2026-12-21T22:31:53+09:00"
+          "collected_at": "2026-12-22T04:46:46+09:00"
         },
         "글러브": {
           "ok": true,
@@ -2166,7 +2166,7 @@
             ],
             "empty_category": false
           },
-          "collected_at": "2026-12-21T22:31:53+09:00"
+          "collected_at": "2026-12-22T04:46:46+09:00"
         },
         "배트": {
           "ok": true,
@@ -2191,7 +2191,7 @@
             ],
             "empty_category": false
           },
-          "collected_at": "2026-12-21T22:31:53+09:00"
+          "collected_at": "2026-12-22T04:46:46+09:00"
         },
         "헬멧": {
           "ok": true,
@@ -2216,7 +2216,7 @@
             ],
             "empty_category": false
           },
-          "collected_at": "2026-12-21T22:31:53+09:00"
+          "collected_at": "2026-12-22T04:46:46+09:00"
         },
         "보호대": {
           "ok": true,
@@ -2241,7 +2241,7 @@
             ],
             "empty_category": false
           },
-          "collected_at": "2026-12-21T22:31:53+09:00"
+          "collected_at": "2026-12-22T04:46:46+09:00"
         },
         "기타용품": {
           "ok": true,
@@ -2268,19 +2268,19 @@
             ],
             "empty_category": false
           },
-          "collected_at": "2026-12-21T22:31:53+09:00"
+          "collected_at": "2026-12-22T04:46:46+09:00"
         }
       },
-      "collected_at": "2026-12-21T22:31:53+09:00",
-      "last_success_at": "2026-12-21T22:31:53+09:00",
-      "last_attempt_at": "2026-12-21T22:31:53+09:00",
+      "collected_at": "2026-12-22T04:46:46+09:00",
+      "last_success_at": "2026-12-22T04:46:46+09:00",
+      "last_attempt_at": "2026-12-22T04:46:46+09:00",
       "error": null,
-      "duration_sec": 72.2,
+      "duration_sec": 71.2,
       "requests": 53,
       "robots": {
         "status": "rules",
         "source": "live",
-        "checked_at": "2026-12-21T22:31:53+09:00",
+        "checked_at": "2026-12-22T04:46:47+09:00",
         "raw": "User-agent: *\nDisallow: /admin\nDisallow: /api\nDisallow: /exec/front/\nDisallow: /member/\nDisallow: /myshop/\nDisallow: /protected/\nDisallow: /skin-*/\nDisallow: /board/*/modify.html\nDisallow: /board/*/reply.html\nDisallow: /board/*/write.html\nDisallow: /amp/board/\nDisallow: /*board*page=\nDisallow: /*article*page=\nDisallow: /*board*category_no=\nDisallow: /*article*category_no=\nDisallow: /*page_4=\nDisallow: /*page_6=\n\nUser-agent: bingbot\nCrawl-delay: 10\nDisallow: /admin\nDisallow: /exec/front/\nDisallow: /api\nDisallow: /member/\nDisallow: /myshop/\nDisallow: /protected/\nDisallow: /skin-*/\nDisallow: /board/*/modify.html\nDisallow: /board/*/reply.html\nDisallow: /board/*/write.html\nDisallow: /amp/board/\nDisallow: /*board*page=\nDisallow: /*article*page=\nDisallow: /*board*category_no=\nDisallow: /*article*category_no=\nDisallow: /*page_4=\nDisallow: /*page_6=\n\nUser-agent: Googlebot\nDisallow: /admin\nDisallow: /exec/front/\nDisallow: /api\nDisallow: /member/\nDisallow: /myshop/\nDisallow: /protected/\nDisallow: /skin-*/\nDisallow: /board/*/modify.html\nDisallow: /board/*/reply.html\nDisallow: /board/*/write.html\nDisallow: /amp/board/\nDisallow: /*board*page=\nDisallow: /*article*page=\nDisallow: /*board*category_no=\nDisallow: /*article*category_no=\nDisallow: /*page_4=\nDisallow: /*page_6="
       }
     },
@@ -2293,13 +2293,13 @@
       "skipped": true,
       "skip_kind": "blocked",
       "skip_reason": "공식몰 온라인 카탈로그에 야구 카테고리·상품이 없음(검색 결과 0건 · /category/야구/ 404)",
-      "skip_streak": 2,
+      "skip_streak": 3,
       "partial": false,
       "count": 0,
       "categories": {},
       "collected_at": null,
       "last_success_at": null,
-      "last_attempt_at": "2026-12-21T22:31:53+09:00",
+      "last_attempt_at": "2026-12-22T04:46:46+09:00",
       "error": null,
       "duration_sec": 0.0,
       "requests": 0
@@ -2340,7 +2340,7 @@
               76
             ]
           },
-          "collected_at": "2026-12-21T22:31:53+09:00"
+          "collected_at": "2026-12-22T04:46:46+09:00"
         },
         "배팅장갑": {
           "ok": true,
@@ -2365,7 +2365,7 @@
               143
             ]
           },
-          "collected_at": "2026-12-21T22:31:53+09:00"
+          "collected_at": "2026-12-22T04:46:46+09:00"
         },
         "글러브": {
           "ok": true,
@@ -2392,7 +2392,7 @@
               90
             ]
           },
-          "collected_at": "2026-12-21T22:31:53+09:00"
+          "collected_at": "2026-12-22T04:46:46+09:00"
         },
         "배트": {
           "ok": true,
@@ -2417,7 +2417,7 @@
               138
             ]
           },
-          "collected_at": "2026-12-21T22:31:53+09:00"
+          "collected_at": "2026-12-22T04:46:46+09:00"
         },
         "헬멧": {
           "ok": true,
@@ -2442,7 +2442,7 @@
               180
             ]
           },
-          "collected_at": "2026-12-21T22:31:53+09:00"
+          "collected_at": "2026-12-22T04:46:46+09:00"
         },
         "보호대": {
           "ok": true,
@@ -2467,7 +2467,7 @@
               189
             ]
           },
-          "collected_at": "2026-12-21T22:31:53+09:00"
+          "collected_at": "2026-12-22T04:46:46+09:00"
         },
         "기타용품": {
           "ok": true,
@@ -2496,19 +2496,19 @@
               25
             ]
           },
-          "collected_at": "2026-12-21T22:31:53+09:00"
+          "collected_at": "2026-12-22T04:46:46+09:00"
         }
       },
-      "collected_at": "2026-12-21T22:31:53+09:00",
-      "last_success_at": "2026-12-21T22:31:53+09:00",
-      "last_attempt_at": "2026-12-21T22:31:53+09:00",
+      "collected_at": "2026-12-22T04:46:46+09:00",
+      "last_success_at": "2026-12-22T04:46:46+09:00",
+      "last_attempt_at": "2026-12-22T04:46:46+09:00",
       "error": null,
-      "duration_sec": 41.3,
+      "duration_sec": 53.4,
       "requests": 24,
       "robots": {
         "status": "rules",
         "source": "live",
-        "checked_at": "2026-12-21T22:31:54+09:00",
+        "checked_at": "2026-12-22T04:46:48+09:00",
         "raw": "User-agent: *\r\nAllow: /\r\n\r\nUser-agent: Googlebot\r\nUser-agent: Cowbot\r\nUser-agent: NaverBot\r\nUser-agent: Yeti\r\nUser-agent: Daumoa\r\nDisallow: /admin/\r\nDisallow: /config/\r\nDisallow: /data/\r\nDisallow: /module/\r\nDisallow: /tmp/\r\nCrawl-delay: 10\r\n\r\nUser-agent: mj12bot\r\nUser-agent: SemrushBot\r\nUser-agent: ClaudeBot\r\nUser-agent: GPTBot\r\nDisallow: /\r\n\r\nUser-agent: facebookexternalhit\r\nUser-agent: DotBot\r\nUser-agent: ScreamingFrogSEOSpider\r\nUser-agent: Heritrix\r\nUser-agent: bingbot\r\nUser-agent: owasp\r\nUser-agent: Geofeed\r\nUser-agent: DirBuster-1.0-RC1\r\nUser-agent: PFINAPP\r\nUser-agent: Droid Build\r\nUser-agent: Ads-Naver\r\nUser-agent: Blueno\r\nDisallow: /admin/\r\nDisallow: /config/\r\nDisallow: /data/\r\nDisallow: /module/\r\nDisallow: /tmp/\r\n"
       }
     },
@@ -2546,7 +2546,7 @@
               "0004"
             ]
           },
-          "collected_at": "2026-12-21T22:31:53+09:00"
+          "collected_at": "2026-12-22T04:46:46+09:00"
         },
         "배팅장갑": {
           "ok": true,
@@ -2569,7 +2569,7 @@
               "0016"
             ]
           },
-          "collected_at": "2026-12-21T22:31:53+09:00"
+          "collected_at": "2026-12-22T04:46:46+09:00"
         },
         "글러브": {
           "ok": true,
@@ -2592,7 +2592,7 @@
               "0003"
             ]
           },
-          "collected_at": "2026-12-21T22:31:53+09:00"
+          "collected_at": "2026-12-22T04:46:46+09:00"
         },
         "배트": {
           "ok": true,
@@ -2615,7 +2615,7 @@
               "0002"
             ]
           },
-          "collected_at": "2026-12-21T22:31:53+09:00"
+          "collected_at": "2026-12-22T04:46:46+09:00"
         },
         "헬멧": {
           "ok": true,
@@ -2638,7 +2638,7 @@
               "0008"
             ]
           },
-          "collected_at": "2026-12-21T22:31:53+09:00"
+          "collected_at": "2026-12-22T04:46:46+09:00"
         },
         "보호대": {
           "ok": true,
@@ -2662,7 +2662,7 @@
               "0020"
             ]
           },
-          "collected_at": "2026-12-21T22:31:53+09:00"
+          "collected_at": "2026-12-22T04:46:46+09:00"
         },
         "기타용품": {
           "ok": true,
@@ -2686,19 +2686,19 @@
               "0014"
             ]
           },
-          "collected_at": "2026-12-21T22:31:53+09:00"
+          "collected_at": "2026-12-22T04:46:46+09:00"
         }
       },
-      "collected_at": "2026-12-21T22:31:53+09:00",
-      "last_success_at": "2026-12-21T22:31:53+09:00",
-      "last_attempt_at": "2026-12-21T22:31:53+09:00",
+      "collected_at": "2026-12-22T04:46:46+09:00",
+      "last_success_at": "2026-12-22T04:46:46+09:00",
+      "last_attempt_at": "2026-12-22T04:46:46+09:00",
       "error": null,
-      "duration_sec": 25.5,
+      "duration_sec": 25.6,
       "requests": 19,
       "robots": {
         "status": "rules",
         "source": "live",
-        "checked_at": "2026-12-21T22:31:53+09:00",
+        "checked_at": "2026-12-22T04:46:47+09:00",
         "raw": ""
       }
     },
@@ -2737,7 +2737,7 @@
             ],
             "empty_category": true
           },
-          "collected_at": "2026-12-21T22:31:53+09:00"
+          "collected_at": "2026-12-22T04:46:46+09:00"
         },
         "배팅장갑": {
           "ok": true,
@@ -2761,7 +2761,7 @@
             ],
             "empty_category": true
           },
-          "collected_at": "2026-12-21T22:31:53+09:00"
+          "collected_at": "2026-12-22T04:46:46+09:00"
         },
         "글러브": {
           "ok": true,
@@ -2785,7 +2785,7 @@
             ],
             "empty_category": false
           },
-          "collected_at": "2026-12-21T22:31:53+09:00"
+          "collected_at": "2026-12-22T04:46:46+09:00"
         },
         "배트": {
           "ok": true,
@@ -2809,7 +2809,7 @@
             ],
             "empty_category": true
           },
-          "collected_at": "2026-12-21T22:31:53+09:00"
+          "collected_at": "2026-12-22T04:46:46+09:00"
         },
         "헬멧": {
           "ok": true,
@@ -2833,7 +2833,7 @@
             ],
             "empty_category": true
           },
-          "collected_at": "2026-12-21T22:31:53+09:00"
+          "collected_at": "2026-12-22T04:46:46+09:00"
         },
         "보호대": {
           "ok": true,
@@ -2857,7 +2857,7 @@
             ],
             "empty_category": false
           },
-          "collected_at": "2026-12-21T22:31:53+09:00"
+          "collected_at": "2026-12-22T04:46:46+09:00"
         },
         "기타용품": {
           "ok": true,
@@ -2881,19 +2881,19 @@
             ],
             "empty_category": false
           },
-          "collected_at": "2026-12-21T22:31:53+09:00"
+          "collected_at": "2026-12-22T04:46:46+09:00"
         }
       },
-      "collected_at": "2026-12-21T22:31:53+09:00",
-      "last_success_at": "2026-12-21T22:31:53+09:00",
-      "last_attempt_at": "2026-12-21T22:31:53+09:00",
+      "collected_at": "2026-12-22T04:46:46+09:00",
+      "last_success_at": "2026-12-22T04:46:46+09:00",
+      "last_attempt_at": "2026-12-22T04:46:46+09:00",
       "error": null,
-      "duration_sec": 5.6,
+      "duration_sec": 5.4,
       "requests": 5,
       "robots": {
         "status": "rules",
         "source": "live",
-        "checked_at": "2026-12-21T22:31:53+09:00",
+        "checked_at": "2026-12-22T04:46:47+09:00",
         "raw": "User-agent: *\nSitemap: https://kr.wilson.com/sitemap.xml\n"
       }
     }
