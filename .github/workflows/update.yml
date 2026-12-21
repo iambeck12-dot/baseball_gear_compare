@@ -92,7 +92,7 @@ jobs:
 
       - name: Collect prices
         if: steps.gate.outputs.run == 'true'
-        run: python scraper/collector.py --delay 1.2 --limit 20
+        run: python scraper/collector.py --delay 1.2 --limit 120
 
       - name: Commit data changes
         if: steps.gate.outputs.run == 'true'
