@@ -1,0 +1,109 @@
+name: Update gear prices
+
+on:
+  workflow_dispatch:
+  schedule:
+    # 매일 07:37 KST (UTC 22:37)
+    - cron: '37 22 * * *'
+    # 예비 08:17 KST (UTC 23:17) - 오늘 수집이 성공했으면 건너뜀
+    - cron: '17 23 * * *'
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: gear-price-update
+  cancel-in-progress: false
+
+jobs:
+  collect-and-deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Decide whether to run
+        id: gate
+        env:
+          SCHEDULE: ${{ github.event.schedule }}
+        run: |
+          python3 - <<'PY'
+          import json, os
+          from datetime import datetime, timezone, timedelta
+          kst = timezone(timedelta(hours=9))
+          today = datetime.now(kst).date().isoformat()
+          schedule = os.environ.get('SCHEDULE', '') or ''
+          run = True
+          reason = 'manual run or first scheduled run'
+          try:
+              with open('data/status.json', encoding='utf-8') as f:
+                  st = json.load(f)
+              if schedule == '17 23 * * *' and st.get('date') == today and st.get('all_ok'):
+                  run = False
+                  reason = 'backup schedule skipped: today data already collected'
+          except FileNotFoundError:
+              pass
+          except Exception as exc:
+              reason = f'status read error: {exc}'
+          print(f'today={today} schedule={schedule!r} run={run} ({reason})')
+          with open(os.environ['GITHUB_OUTPUT'], 'a', encoding='utf-8') as out:
+              out.write(f"run={'true' if run else 'false'}\n")
+          PY
+
+      - name: Set up Python
+        if: steps.gate.outputs.run == 'true'
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: 'pip'
+
+      - name: Install dependencies
+        if: steps.gate.outputs.run == 'true'
+        run: pip install -r requirements.txt
+
+      - name: Collect prices
+        if: steps.gate.outputs.run == 'true'
+        run: python scraper/collector.py --delay 1.2 --limit 20
+
+      - name: Commit data changes
+        if: steps.gate.outputs.run == 'true'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/gear.json data/status.json data/history.json
+          if git diff --cached --quiet; then
+            echo "No data changes to commit."
+          else
+            git commit -m "data: update gear prices $(TZ=Asia/Seoul date '+%Y-%m-%d %H:%M KST')"
+            git push origin "HEAD:${GITHUB_REF_NAME}"
+          fi
+
+      - name: Configure Pages
+        if: steps.gate.outputs.run == 'true'
+        uses: actions/configure-pages@v5
+        with:
+          enablement: true
+
+      - name: Build Pages artifact
+        if: steps.gate.outputs.run == 'true'
+        run: |
+          mkdir -p _site/data
+          cp index.html _site/index.html
+          cp data/gear.json data/status.json data/history.json _site/data/
+
+      - name: Upload Pages artifact
+        if: steps.gate.outputs.run == 'true'
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        if: steps.gate.outputs.run == 'true'
+        uses: actions/deploy-pages@v4
