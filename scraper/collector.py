@@ -714,7 +714,8 @@ class Fetcher:
             self._last_request_at = time.time()
             self.request_count += 1
             try:
-                r = self.session.get(url, timeout=self.timeout, headers=headers)
+                # 연결 타임아웃은 짧게(8초), 응답 읽기는 25초: 해외 러너에서 특정 몰이 막힐 때 전체 수집이 오래 묶이지 않게
+                r = self.session.get(url, timeout=(min(8.0, float(self.timeout)), self.timeout), headers=headers)
                 if r.status_code == 200 and len(r.content) > 1500:
                     # 메이크샵 등 EUC-KR 페이지는 cp949로 직접 디코딩하고, 해독 못 하는 글자는 대체해 몰 전체가 실패하지 않게 한다.
                     if encoding:
