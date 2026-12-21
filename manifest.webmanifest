@@ -1,0 +1,32 @@
+{
+  "name": "야구용품 최저가 비교",
+  "short_name": "야구용품 비교",
+  "description": "짱베이스볼·야구메타·스타디움샵 3곳의 야구화·배팅장갑·글러브를 같은 상품끼리 묶어 몰별 가격을 비교",
+  "lang": "ko",
+  "id": "/baseball_gear_compare/",
+  "start_url": "/baseball_gear_compare/",
+  "scope": "/baseball_gear_compare/",
+  "display": "standalone",
+  "background_color": "#f3f5f4",
+  "theme_color": "#0f3d2e",
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

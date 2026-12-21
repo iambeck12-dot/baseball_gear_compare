@@ -13,6 +13,9 @@
 | 경로 | 설명 |
 |---|---|
 | `index.html` | 모바일 우선 웹앱 (정적 페이지, `data/*.json`을 읽어 표시) |
+| `manifest.webmanifest` | PWA 매니페스트 (앱 이름 `야구용품 비교`, `standalone` 표시, 아이콘 연결) |
+| `sw.js` | 서비스워커 (앱 껍데기만 네트워크 우선으로 캐시, `data/*.json`은 캐시하지 않음) |
+| `icons/` | 홈 화면 아이콘 (`icon-192.png`, `icon-512.png`, `maskable-512.png`, `apple-touch-icon.png`) |
 | `scraper/collector.py` | 고도몰 3사 수집기 (Python, requests + beautifulsoup4) |
 | `data/gear.json` | 최신 상품 목록 (가격·배송비·옵션·품절·특가 정보·`group_id`·`match_stats`) |
 | `data/status.json` | 몰별/품목별 수집 성공 여부·건수·수집 시각(KST)·오류 메시지 |
