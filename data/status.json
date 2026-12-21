@@ -1,14 +1,14 @@
 {
   "version": 1,
   "date": "2026-12-21",
-  "updated_at": "2026-12-21T19:07:25+09:00",
-  "attempted_at": "2026-12-21T19:07:25+09:00",
-  "all_ok": false,
+  "updated_at": "2026-12-21T19:41:43+09:00",
+  "attempted_at": "2026-12-21T19:41:43+09:00",
+  "all_ok": true,
   "any_success": true,
-  "any_failure": true,
+  "any_failure": false,
   "preserved_items": 0,
-  "total_items": 491,
-  "request_count": 612,
+  "total_items": 718,
+  "request_count": 807,
   "malls": {
     "jjangbaseball": {
       "name": "짱베이스볼",
@@ -37,7 +37,7 @@
               20
             ]
           },
-          "collected_at": "2026-12-21T19:07:25+09:00"
+          "collected_at": "2026-12-21T19:41:43+09:00"
         },
         "배팅장갑": {
           "ok": true,
@@ -58,7 +58,7 @@
               20
             ]
           },
-          "collected_at": "2026-12-21T19:07:25+09:00"
+          "collected_at": "2026-12-21T19:41:43+09:00"
         },
         "글러브": {
           "ok": true,
@@ -81,7 +81,7 @@
               10
             ]
           },
-          "collected_at": "2026-12-21T19:07:25+09:00"
+          "collected_at": "2026-12-21T19:41:43+09:00"
         },
         "배트": {
           "ok": true,
@@ -102,7 +102,7 @@
               15
             ]
           },
-          "collected_at": "2026-12-21T19:07:25+09:00"
+          "collected_at": "2026-12-21T19:41:43+09:00"
         },
         "헬멧": {
           "ok": true,
@@ -123,7 +123,7 @@
               15
             ]
           },
-          "collected_at": "2026-12-21T19:07:25+09:00"
+          "collected_at": "2026-12-21T19:41:43+09:00"
         },
         "보호대": {
           "ok": true,
@@ -144,7 +144,7 @@
               15
             ]
           },
-          "collected_at": "2026-12-21T19:07:25+09:00"
+          "collected_at": "2026-12-21T19:41:43+09:00"
         },
         "기타용품": {
           "ok": true,
@@ -169,14 +169,14 @@
               4
             ]
           },
-          "collected_at": "2026-12-21T19:07:25+09:00"
+          "collected_at": "2026-12-21T19:41:43+09:00"
         }
       },
-      "collected_at": "2026-12-21T19:07:25+09:00",
-      "last_success_at": "2026-12-21T19:07:25+09:00",
-      "last_attempt_at": "2026-12-21T19:07:25+09:00",
+      "collected_at": "2026-12-21T19:41:43+09:00",
+      "last_success_at": "2026-12-21T19:41:43+09:00",
+      "last_attempt_at": "2026-12-21T19:41:43+09:00",
       "error": null,
-      "duration_sec": 246.1
+      "duration_sec": 259.3
     },
     "baseballmeta": {
       "name": "야구메타",
@@ -205,7 +205,7 @@
               20
             ]
           },
-          "collected_at": "2026-12-21T19:07:25+09:00"
+          "collected_at": "2026-12-21T19:41:43+09:00"
         },
         "배팅장갑": {
           "ok": true,
@@ -226,7 +226,7 @@
               20
             ]
           },
-          "collected_at": "2026-12-21T19:07:25+09:00"
+          "collected_at": "2026-12-21T19:41:43+09:00"
         },
         "글러브": {
           "ok": true,
@@ -249,7 +249,7 @@
               10
             ]
           },
-          "collected_at": "2026-12-21T19:07:25+09:00"
+          "collected_at": "2026-12-21T19:41:43+09:00"
         },
         "배트": {
           "ok": true,
@@ -270,7 +270,7 @@
               15
             ]
           },
-          "collected_at": "2026-12-21T19:07:25+09:00"
+          "collected_at": "2026-12-21T19:41:43+09:00"
         },
         "헬멧": {
           "ok": true,
@@ -291,7 +291,7 @@
               15
             ]
           },
-          "collected_at": "2026-12-21T19:07:25+09:00"
+          "collected_at": "2026-12-21T19:41:43+09:00"
         },
         "보호대": {
           "ok": true,
@@ -312,7 +312,7 @@
               15
             ]
           },
-          "collected_at": "2026-12-21T19:07:25+09:00"
+          "collected_at": "2026-12-21T19:41:43+09:00"
         },
         "기타용품": {
           "ok": true,
@@ -337,14 +337,14 @@
               4
             ]
           },
-          "collected_at": "2026-12-21T19:07:25+09:00"
+          "collected_at": "2026-12-21T19:41:43+09:00"
         }
       },
-      "collected_at": "2026-12-21T19:07:25+09:00",
-      "last_success_at": "2026-12-21T19:07:25+09:00",
-      "last_attempt_at": "2026-12-21T19:07:25+09:00",
+      "collected_at": "2026-12-21T19:41:43+09:00",
+      "last_success_at": "2026-12-21T19:41:43+09:00",
+      "last_attempt_at": "2026-12-21T19:41:43+09:00",
       "error": null,
-      "duration_sec": 251.4
+      "duration_sec": 279.2
     },
     "yagooshop": {
       "name": "스타디움샵",
@@ -373,7 +373,7 @@
               20
             ]
           },
-          "collected_at": "2026-12-21T19:07:25+09:00"
+          "collected_at": "2026-12-21T19:41:43+09:00"
         },
         "배팅장갑": {
           "ok": true,
@@ -394,7 +394,7 @@
               20
             ]
           },
-          "collected_at": "2026-12-21T19:07:25+09:00"
+          "collected_at": "2026-12-21T19:41:43+09:00"
         },
         "글러브": {
           "ok": true,
@@ -417,7 +417,7 @@
               10
             ]
           },
-          "collected_at": "2026-12-21T19:07:25+09:00"
+          "collected_at": "2026-12-21T19:41:43+09:00"
         },
         "배트": {
           "ok": true,
@@ -438,7 +438,7 @@
               15
             ]
           },
-          "collected_at": "2026-12-21T19:07:25+09:00"
+          "collected_at": "2026-12-21T19:41:43+09:00"
         },
         "헬멧": {
           "ok": true,
@@ -459,7 +459,7 @@
               15
             ]
           },
-          "collected_at": "2026-12-21T19:07:25+09:00"
+          "collected_at": "2026-12-21T19:41:43+09:00"
         },
         "보호대": {
           "ok": true,
@@ -480,7 +480,7 @@
               15
             ]
           },
-          "collected_at": "2026-12-21T19:07:25+09:00"
+          "collected_at": "2026-12-21T19:41:43+09:00"
         },
         "기타용품": {
           "ok": true,
@@ -505,14 +505,14 @@
               4
             ]
           },
-          "collected_at": "2026-12-21T19:07:25+09:00"
+          "collected_at": "2026-12-21T19:41:43+09:00"
         }
       },
-      "collected_at": "2026-12-21T19:07:25+09:00",
-      "last_success_at": "2026-12-21T19:07:25+09:00",
-      "last_attempt_at": "2026-12-21T19:07:25+09:00",
+      "collected_at": "2026-12-21T19:41:43+09:00",
+      "last_success_at": "2026-12-21T19:41:43+09:00",
+      "last_attempt_at": "2026-12-21T19:41:43+09:00",
       "error": null,
-      "duration_sec": 221.9
+      "duration_sec": 249.5
     },
     "yaguland": {
       "name": "야구랜드",
@@ -541,7 +541,7 @@
               20
             ]
           },
-          "collected_at": "2026-12-21T19:07:25+09:00"
+          "collected_at": "2026-12-21T19:41:43+09:00"
         },
         "배팅장갑": {
           "ok": true,
@@ -562,7 +562,7 @@
               20
             ]
           },
-          "collected_at": "2026-12-21T19:07:25+09:00"
+          "collected_at": "2026-12-21T19:41:43+09:00"
         },
         "글러브": {
           "ok": true,
@@ -585,7 +585,7 @@
               10
             ]
           },
-          "collected_at": "2026-12-21T19:07:25+09:00"
+          "collected_at": "2026-12-21T19:41:43+09:00"
         },
         "배트": {
           "ok": true,
@@ -606,7 +606,7 @@
               15
             ]
           },
-          "collected_at": "2026-12-21T19:07:25+09:00"
+          "collected_at": "2026-12-21T19:41:43+09:00"
         },
         "헬멧": {
           "ok": true,
@@ -627,7 +627,7 @@
               15
             ]
           },
-          "collected_at": "2026-12-21T19:07:25+09:00"
+          "collected_at": "2026-12-21T19:41:43+09:00"
         },
         "보호대": {
           "ok": true,
@@ -638,7 +638,7 @@
             "popular_supported": false,
             "pages_fetched": 1,
             "raw_found": 24,
-            "irrelevant_filtered": 7,
+            "irrelevant_filtered": 8,
             "fallback_unfiltered": false,
             "detail_failed": 0,
             "search_keywords": [
@@ -648,7 +648,7 @@
               15
             ]
           },
-          "collected_at": "2026-12-21T19:07:25+09:00"
+          "collected_at": "2026-12-21T19:41:43+09:00"
         },
         "기타용품": {
           "ok": true,
@@ -673,125 +673,271 @@
               4
             ]
           },
-          "collected_at": "2026-12-21T19:07:25+09:00"
+          "collected_at": "2026-12-21T19:41:43+09:00"
         }
       },
-      "collected_at": "2026-12-21T19:07:25+09:00",
-      "last_success_at": "2026-12-21T19:07:25+09:00",
-      "last_attempt_at": "2026-12-21T19:07:25+09:00",
+      "collected_at": "2026-12-21T19:41:43+09:00",
+      "last_success_at": "2026-12-21T19:41:43+09:00",
+      "last_attempt_at": "2026-12-21T19:41:43+09:00",
       "error": null,
-      "duration_sec": 178.9
+      "duration_sec": 180.8
     },
     "yaguno1": {
       "name": "야구일번지",
       "url": "https://www.yaguno1.com",
       "type": "makeshop",
-      "ok": false,
+      "ok": true,
       "partial": false,
-      "count": 0,
+      "count": 119,
       "categories": {
         "야구화": {
-          "ok": false,
-          "count": 0,
-          "error": "RuntimeError: 요청 실패 https://www.yaguno1.com/shop/shopbrand.html?type=X&xcode=023&page=1: ConnectTimeout: HTTPSConnectionPool(host='www.yaguno1.com', port=443): Max retries exceeded with url: /shop/shopbrand.html?type=X&xcode=023&page=1 (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.yaguno",
-          "meta": null,
-          "collected_at": null
+          "ok": true,
+          "count": 20,
+          "error": null,
+          "meta": {
+            "type": "makeshop",
+            "popular_supported": false,
+            "pages_fetched": 1,
+            "raw_found": 100,
+            "irrelevant_filtered": 0,
+            "fallback_unfiltered": false,
+            "detail_failed": 0,
+            "search_keywords": [],
+            "category_codes": [
+              "023"
+            ]
+          },
+          "collected_at": "2026-12-21T19:41:43+09:00"
         },
         "배팅장갑": {
-          "ok": false,
-          "count": 0,
-          "error": "RuntimeError: 요청 실패 https://www.yaguno1.com/shop/shopbrand.html?type=X&xcode=021&page=1: ConnectTimeout: HTTPSConnectionPool(host='www.yaguno1.com', port=443): Max retries exceeded with url: /shop/shopbrand.html?type=X&xcode=021&page=1 (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.yaguno",
-          "meta": null,
-          "collected_at": null
+          "ok": true,
+          "count": 20,
+          "error": null,
+          "meta": {
+            "type": "makeshop",
+            "popular_supported": false,
+            "pages_fetched": 1,
+            "raw_found": 100,
+            "irrelevant_filtered": 34,
+            "fallback_unfiltered": false,
+            "detail_failed": 0,
+            "search_keywords": [],
+            "category_codes": [
+              "021"
+            ]
+          },
+          "collected_at": "2026-12-21T19:41:43+09:00"
         },
         "글러브": {
-          "ok": false,
-          "count": 0,
-          "error": "RuntimeError: 요청 실패 https://www.yaguno1.com/shop/shopbrand.html?type=X&xcode=022&page=1: ConnectTimeout: HTTPSConnectionPool(host='www.yaguno1.com', port=443): Max retries exceeded with url: /shop/shopbrand.html?type=X&xcode=022&page=1 (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.yaguno",
-          "meta": null,
-          "collected_at": null
+          "ok": true,
+          "count": 20,
+          "error": null,
+          "meta": {
+            "type": "makeshop",
+            "popular_supported": false,
+            "pages_fetched": 1,
+            "raw_found": 100,
+            "irrelevant_filtered": 0,
+            "fallback_unfiltered": false,
+            "detail_failed": 0,
+            "search_keywords": [],
+            "category_codes": [
+              "022"
+            ]
+          },
+          "collected_at": "2026-12-21T19:41:43+09:00"
         },
         "배트": {
-          "ok": false,
-          "count": 0,
-          "error": "RuntimeError: 요청 실패 https://www.yaguno1.com/shop/shopbrand.html?type=X&xcode=024&page=1: ConnectTimeout: HTTPSConnectionPool(host='www.yaguno1.com', port=443): Max retries exceeded with url: /shop/shopbrand.html?type=X&xcode=024&page=1 (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.yaguno",
-          "meta": null,
-          "collected_at": null
+          "ok": true,
+          "count": 15,
+          "error": null,
+          "meta": {
+            "type": "makeshop",
+            "popular_supported": false,
+            "pages_fetched": 1,
+            "raw_found": 100,
+            "irrelevant_filtered": 1,
+            "fallback_unfiltered": false,
+            "detail_failed": 0,
+            "search_keywords": [],
+            "category_codes": [
+              "024"
+            ]
+          },
+          "collected_at": "2026-12-21T19:41:43+09:00"
         },
         "헬멧": {
-          "ok": false,
-          "count": 0,
-          "error": "RuntimeError: 요청 실패 https://www.yaguno1.com/shop/shopbrand.html?type=X&xcode=039&page=1: ConnectTimeout: HTTPSConnectionPool(host='www.yaguno1.com', port=443): Max retries exceeded with url: /shop/shopbrand.html?type=X&xcode=039&page=1 (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.yaguno",
-          "meta": null,
-          "collected_at": null
+          "ok": true,
+          "count": 15,
+          "error": null,
+          "meta": {
+            "type": "makeshop",
+            "popular_supported": false,
+            "pages_fetched": 1,
+            "raw_found": 100,
+            "irrelevant_filtered": 0,
+            "fallback_unfiltered": false,
+            "detail_failed": 0,
+            "search_keywords": [],
+            "category_codes": [
+              "039"
+            ]
+          },
+          "collected_at": "2026-12-21T19:41:43+09:00"
         },
         "보호대": {
-          "ok": false,
-          "count": 0,
-          "error": "RuntimeError: 요청 실패 https://www.yaguno1.com/shop/shopbrand.html?type=X&xcode=025&page=1: ConnectTimeout: HTTPSConnectionPool(host='www.yaguno1.com', port=443): Max retries exceeded with url: /shop/shopbrand.html?type=X&xcode=025&page=1 (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.yaguno",
-          "meta": null,
-          "collected_at": null
+          "ok": true,
+          "count": 15,
+          "error": null,
+          "meta": {
+            "type": "makeshop",
+            "popular_supported": false,
+            "pages_fetched": 1,
+            "raw_found": 100,
+            "irrelevant_filtered": 0,
+            "fallback_unfiltered": false,
+            "detail_failed": 0,
+            "search_keywords": [],
+            "category_codes": [
+              "025"
+            ]
+          },
+          "collected_at": "2026-12-21T19:41:43+09:00"
         },
         "기타용품": {
-          "ok": false,
-          "count": 0,
-          "error": "RuntimeError: 요청 실패 https://www.yaguno1.com/shop/shopbrand.html?type=X&xcode=026&page=1: ConnectTimeout: HTTPSConnectionPool(host='www.yaguno1.com', port=443): Max retries exceeded with url: /shop/shopbrand.html?type=X&xcode=026&page=1 (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.yaguno",
-          "meta": null,
-          "collected_at": null
+          "ok": true,
+          "count": 14,
+          "error": null,
+          "meta": {
+            "type": "makeshop",
+            "popular_supported": false,
+            "pages_fetched": 6,
+            "raw_found": 486,
+            "irrelevant_filtered": 318,
+            "fallback_unfiltered": false,
+            "detail_failed": 0,
+            "search_keywords": [],
+            "category_codes": [
+              "026",
+              "028",
+              "030"
+            ]
+          },
+          "collected_at": "2026-12-21T19:41:43+09:00"
         }
       },
-      "collected_at": null,
-      "last_success_at": null,
-      "last_attempt_at": "2026-12-21T19:07:25+09:00",
-      "error": "야구화: RuntimeError: 요청 실패 https://www.yaguno1.com/shop/shopbrand.html?type=X&xcode=023&page=1: ConnectTimeout: HTTPSConnectionPool(host='www.yaguno1.com', port=443): Max retries exceeded with url: /shop/shopbrand.html?type=X&xcode=023&page=1 (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.yaguno; 배팅장갑: RuntimeError: 요청 실패 https://www.yaguno1.com/shop/shopbrand.html?type=X&xcode=021&page=1: ConnectTimeout: HTTPSConnectionPool(host='www.yaguno1.com', port=443): Max retries exceeded with u",
-      "duration_sec": 554.7
+      "collected_at": "2026-12-21T19:41:43+09:00",
+      "last_success_at": "2026-12-21T19:41:43+09:00",
+      "last_attempt_at": "2026-12-21T19:41:43+09:00",
+      "error": null,
+      "duration_sec": 226.6
     },
     "baseballds": {
       "name": "야구백화점",
       "url": "https://www.baseballds.com",
       "type": "makeshop",
-      "ok": false,
-      "partial": true,
-      "count": 1,
+      "ok": true,
+      "partial": false,
+      "count": 109,
       "categories": {
         "야구화": {
-          "ok": false,
-          "count": 0,
-          "error": "RuntimeError: 요청 실패 https://www.baseballds.com/shop/shopbrand.html?type=X&xcode=003&page=1: ConnectTimeout: HTTPSConnectionPool(host='www.baseballds.com', port=443): Max retries exceeded with url: /shop/shopbrand.html?type=X&xcode=003&page=1 (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.",
-          "meta": null,
-          "collected_at": null
+          "ok": true,
+          "count": 20,
+          "error": null,
+          "meta": {
+            "type": "makeshop",
+            "popular_supported": false,
+            "pages_fetched": 1,
+            "raw_found": 41,
+            "irrelevant_filtered": 0,
+            "fallback_unfiltered": false,
+            "detail_failed": 0,
+            "search_keywords": [],
+            "category_codes": [
+              "003"
+            ]
+          },
+          "collected_at": "2026-12-21T19:41:43+09:00"
         },
         "배팅장갑": {
-          "ok": false,
-          "count": 0,
-          "error": "RuntimeError: 요청 실패 https://www.baseballds.com/shop/shopbrand.html?type=X&xcode=005&page=1: ConnectTimeout: HTTPSConnectionPool(host='www.baseballds.com', port=443): Max retries exceeded with url: /shop/shopbrand.html?type=X&xcode=005&page=1 (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.",
-          "meta": null,
-          "collected_at": null
+          "ok": true,
+          "count": 13,
+          "error": null,
+          "meta": {
+            "type": "makeshop",
+            "popular_supported": false,
+            "pages_fetched": 3,
+            "raw_found": 61,
+            "irrelevant_filtered": 40,
+            "fallback_unfiltered": false,
+            "detail_failed": 0,
+            "search_keywords": [],
+            "category_codes": [
+              "005"
+            ]
+          },
+          "collected_at": "2026-12-21T19:41:43+09:00"
         },
         "글러브": {
-          "ok": false,
-          "count": 0,
-          "error": "RuntimeError: 요청 실패 https://www.baseballds.com/shop/shopbrand.html?type=X&xcode=001&page=1: ConnectTimeout: HTTPSConnectionPool(host='www.baseballds.com', port=443): Max retries exceeded with url: /shop/shopbrand.html?type=X&xcode=001&page=1 (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.",
-          "meta": null,
-          "collected_at": null
+          "ok": true,
+          "count": 20,
+          "error": null,
+          "meta": {
+            "type": "makeshop",
+            "popular_supported": false,
+            "pages_fetched": 1,
+            "raw_found": 44,
+            "irrelevant_filtered": 2,
+            "fallback_unfiltered": false,
+            "detail_failed": 0,
+            "search_keywords": [],
+            "category_codes": [
+              "001"
+            ]
+          },
+          "collected_at": "2026-12-21T19:41:43+09:00"
         },
         "배트": {
-          "ok": false,
-          "count": 0,
-          "error": "RuntimeError: 요청 실패 https://www.baseballds.com/shop/shopbrand.html?type=X&xcode=002&page=1: ConnectTimeout: HTTPSConnectionPool(host='www.baseballds.com', port=443): Max retries exceeded with url: /shop/shopbrand.html?type=X&xcode=002&page=1 (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.",
-          "meta": null,
-          "collected_at": null
+          "ok": true,
+          "count": 15,
+          "error": null,
+          "meta": {
+            "type": "makeshop",
+            "popular_supported": false,
+            "pages_fetched": 1,
+            "raw_found": 40,
+            "irrelevant_filtered": 0,
+            "fallback_unfiltered": false,
+            "detail_failed": 0,
+            "search_keywords": [],
+            "category_codes": [
+              "002"
+            ]
+          },
+          "collected_at": "2026-12-21T19:41:43+09:00"
         },
         "헬멧": {
-          "ok": false,
-          "count": 0,
-          "error": "RuntimeError: 요청 실패 https://www.baseballds.com/shop/shopbrand.html?type=X&xcode=008&page=1: ConnectTimeout: HTTPSConnectionPool(host='www.baseballds.com', port=443): Max retries exceeded with url: /shop/shopbrand.html?type=X&xcode=008&page=1 (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.",
-          "meta": null,
-          "collected_at": null
+          "ok": true,
+          "count": 15,
+          "error": null,
+          "meta": {
+            "type": "makeshop",
+            "popular_supported": false,
+            "pages_fetched": 3,
+            "raw_found": 122,
+            "irrelevant_filtered": 75,
+            "fallback_unfiltered": false,
+            "detail_failed": 0,
+            "search_keywords": [],
+            "category_codes": [
+              "008"
+            ]
+          },
+          "collected_at": "2026-12-21T19:41:43+09:00"
         },
         "보호대": {
           "ok": true,
-          "count": 1,
+          "count": 15,
           "error": null,
           "meta": {
             "type": "makeshop",
@@ -800,27 +946,40 @@
             "raw_found": 41,
             "irrelevant_filtered": 9,
             "fallback_unfiltered": false,
-            "detail_failed": 14,
+            "detail_failed": 0,
             "search_keywords": [],
             "category_codes": [
               "008"
             ]
           },
-          "collected_at": "2026-12-21T19:07:25+09:00"
+          "collected_at": "2026-12-21T19:41:43+09:00"
         },
         "기타용품": {
-          "ok": false,
-          "count": 0,
-          "error": "RuntimeError: 요청 실패 https://www.baseballds.com/shop/shopbrand.html?type=X&xcode=007&page=1: ConnectTimeout: HTTPSConnectionPool(host='www.baseballds.com', port=443): Max retries exceeded with url: /shop/shopbrand.html?type=X&xcode=007&page=1 (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.",
-          "meta": null,
-          "collected_at": null
+          "ok": true,
+          "count": 11,
+          "error": null,
+          "meta": {
+            "type": "makeshop",
+            "popular_supported": false,
+            "pages_fetched": 4,
+            "raw_found": 105,
+            "irrelevant_filtered": 55,
+            "fallback_unfiltered": false,
+            "detail_failed": 0,
+            "search_keywords": [],
+            "category_codes": [
+              "007",
+              "011"
+            ]
+          },
+          "collected_at": "2026-12-21T19:41:43+09:00"
         }
       },
-      "collected_at": null,
-      "last_success_at": null,
-      "last_attempt_at": "2026-12-21T19:07:25+09:00",
-      "error": "야구화: RuntimeError: 요청 실패 https://www.baseballds.com/shop/shopbrand.html?type=X&xcode=003&page=1: ConnectTimeout: HTTPSConnectionPool(host='www.baseballds.com', port=443): Max retries exceeded with url: /shop/shopbrand.html?type=X&xcode=003&page=1 (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.; 배팅장갑: RuntimeError: 요청 실패 https://www.baseballds.com/shop/shopbrand.html?type=X&xcode=005&page=1: ConnectTimeout: HTTPSConnectionPool(host='www.baseballds.com', port=443): Max retries exceeded ",
-      "duration_sec": 1571.5
+      "collected_at": "2026-12-21T19:41:43+09:00",
+      "last_success_at": "2026-12-21T19:41:43+09:00",
+      "last_attempt_at": "2026-12-21T19:41:43+09:00",
+      "error": null,
+      "duration_sec": 167.5
     }
   },
   "excluded_malls": [
